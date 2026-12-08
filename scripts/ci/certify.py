@@ -22,6 +22,9 @@ REQUIRED_LC_MODULES = [
     "OrbitalMasses.RiemannHypothesis",
     "GRH",
 ]
+EXPECTED_CON_RON_DECLARATIONS = 219149
+LOCAL_EXPORT_SHA256 = "97368e69364790e4453e4ab076245e3cc4ea6a23c2deea6c0e5c5ec3962d5647"
+LOCAL_EXPORT_BYTES = 4570728561
 
 
 def require(cond: bool, msg: str) -> None:
@@ -82,6 +85,89 @@ def parse_leanchecker(stage4_dir: Path) -> dict:
     }
 
 
+def parse_con_ron(
+    con_ron_dir: Path,
+    stage1_prov: dict,
+    stage2_prov: dict,
+    source_integrity: dict,
+) -> dict:
+    cr_s1_prov = load_json(con_ron_dir / "consumed-stage-1-provenance.json")
+    cr_s2_prov = load_json(con_ron_dir / "consumed-stage-2-provenance.json")
+    require(
+        cr_s1_prov["artifact_sha256"] == stage1_prov["artifact_sha256"],
+        "Stage 1 artifact mismatch between audits and con-ron replay",
+    )
+    require(
+        cr_s2_prov["artifact_sha256"] == stage2_prov["artifact_sha256"],
+        "Stage 2 artifact mismatch between audits and con-ron replay",
+    )
+
+    post_freeze = load_json(con_ron_dir / "post-replay-source-integrity.json")
+    require(post_freeze.get("status") == "pass", "Post-replay source freeze check failed")
+    require(post_freeze.get("checked_input_count") == 1261, "Unexpected post-replay frozen input count")
+    require(
+        post_freeze.get("math_source_tree_sha256") == source_integrity["math_source_tree_sha256"],
+        "Post-replay mathematical source tree SHA-256 mismatch",
+    )
+
+    replay = load_json(con_ron_dir / "replay.json")
+    con_ron_log_path = con_ron_dir / "con-ron.log"
+    require(con_ron_log_path.is_file(), f"Missing con-ron.log: {con_ron_log_path}")
+    con_ron_log = con_ron_log_path.read_text()
+
+    require(replay.get("module") == "GRH", f"Unexpected replay module: {replay.get('module')}")
+    require(replay.get("export_exit") == 0, f"leanexport failed: exit={replay.get('export_exit')}")
+    require(replay.get("replay_exit") == 0, f"con-ron failed: exit={replay.get('replay_exit')}")
+    require(
+        replay.get("kernel_mode") == "verified",
+        f"Weakened or invalid con-ron kernel_mode: {replay.get('kernel_mode')}",
+    )
+    require(
+        replay.get("roots") == REQUIRED_ROOTS,
+        f"Unexpected con-ron theorem roots: {replay.get('roots')}",
+    )
+    theorem_records = replay.get("theorem_records") or {}
+    require(
+        set(theorem_records.keys()) == set(REQUIRED_ROOTS),
+        f"Missing required theorem records in con-ron export: {sorted(theorem_records.keys())}",
+    )
+    accepted = replay.get("accepted_declarations")
+    require(
+        accepted == EXPECTED_CON_RON_DECLARATIONS,
+        f"Unexpected con-ron accepted_declarations: {accepted} (expected exact {EXPECTED_CON_RON_DECLARATIONS})",
+    )
+    expected_marker = f"accepted {EXPECTED_CON_RON_DECLARATIONS:,} declarations (--verified)"
+    require(
+        expected_marker in con_ron_log,
+        f"con-ron.log missing exact acceptance marker: {expected_marker}",
+    )
+    export_sha256 = replay.get("export_sha256")
+    export_bytes = replay.get("export_bytes", 0)
+    require(
+        isinstance(export_sha256, str) and len(export_sha256) == 64,
+        f"Invalid export_sha256 in replay.json: {export_sha256}",
+    )
+    require(export_bytes > 0, f"Invalid export_bytes in replay.json: {export_bytes}")
+
+    return {
+        "passed": True,
+        "kernel_mode": "verified",
+        "module": "GRH",
+        "roots": REQUIRED_ROOTS,
+        "theorem_records": theorem_records,
+        "accepted_declarations": accepted,
+        "expected_declarations": EXPECTED_CON_RON_DECLARATIONS,
+        "export_bytes": export_bytes,
+        "export_sha256": export_sha256,
+        "matches_local_export_bytes": export_bytes == LOCAL_EXPORT_BYTES,
+        "matches_local_export_sha256": export_sha256 == LOCAL_EXPORT_SHA256,
+        "export_seconds": replay.get("export_seconds"),
+        "con_ron_seconds": replay.get("con_ron_seconds"),
+        "tools": replay.get("tools"),
+        "result": replay.get("result"),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Fail-closed 6-stage final certification.")
     parser.add_argument("--artifacts-dir", type=Path, required=True)
@@ -90,6 +176,8 @@ def main() -> None:
     parser.add_argument("--stage2-result", required=True)
     parser.add_argument("--stage3-result", required=True)
     parser.add_argument("--stage4-result", required=True)
+    parser.add_argument("--con-ron-result", default="")
+    parser.add_argument("--require-con-ron", action="store_true")
     parser.add_argument("--resume-stage1-run-id", default="")
     parser.add_argument("--resume-stage2-run-id", default="")
     parser.add_argument("--out-json", type=Path, required=True)
@@ -108,6 +196,8 @@ def main() -> None:
         require(args.stage2_result == "success", f"Stage 2 did not succeed: {args.stage2_result}")
     require(args.stage3_result == "success", f"Stage 3 audits did not succeed: {args.stage3_result}")
     require(args.stage4_result == "success", f"Stage 4 leanchecker did not succeed: {args.stage4_result}")
+    if args.require_con_ron:
+        require(args.con_ron_result == "success", f"Independent con-ron replay did not succeed: {args.con_ron_result}")
 
     ad = args.artifacts_dir
     source_integrity = load_json(ad / "preflight-receipts/source-integrity.json")
@@ -145,6 +235,9 @@ def main() -> None:
 
     theorems_info = parse_theorems_log(stage3_dir / "theorems.log")
     leanchecker_info = parse_leanchecker(stage4_dir)
+    con_ron_info = None
+    if args.require_con_ron:
+        con_ron_info = parse_con_ron(ad / "con-ron-receipts", stage1_prov, stage2_prov, source_integrity)
 
     live_axioms = sorted(stage3_stats.get("axioms", []))
     require(set(live_axioms) <= ALLOWED_AXIOMS, f"Unauthorized axioms in closure graph: {live_axioms}")
@@ -207,7 +300,7 @@ def main() -> None:
         },
         "kernel_checkers": {
             "leanchecker": leanchecker_info,
-            "con_ron": None,
+            "con_ron": con_ron_info,
         },
         "durations_seconds": {
             "stage_1_lib_build": s1_metrics["elapsed_seconds"] if s1_metrics else None,
@@ -215,6 +308,8 @@ def main() -> None:
             "stage_3_statements": stmt_metrics["elapsed_seconds"],
             "stage_3_closure": closure_metrics["elapsed_seconds"],
             "stage_4_leanchecker": leanchecker_info["total_seconds"],
+            "con_ron_export": con_ron_info["export_seconds"] if con_ron_info else None,
+            "con_ron_verified": con_ron_info["con_ron_seconds"] if con_ron_info else None,
         },
         "artifact_digests": {
             "stage_1_lib_archive_sha256": stage1_prov["artifact_sha256"],
@@ -233,6 +328,20 @@ def main() -> None:
 
     s1_dur = f"{s1_metrics['elapsed_seconds']:.1f} s" if s1_metrics else f"reused from run {stage1_prov['workflow_run_id']}"
     s2_dur = f"{s2_metrics['elapsed_seconds']:.1f} s" if s2_metrics else f"reused from run {stage2_prov['workflow_run_id']}"
+
+    con_ron_md_line = ""
+    con_ron_dur_rows = ""
+    if con_ron_info:
+        con_ron_md_line = (
+            f"\n- **Independent `con-ron --verified` replay:** **PASSED** "
+            f"(`{con_ron_info['accepted_declarations']:,}` declarations accepted, "
+            f"`{con_ron_info['export_bytes']:,}` bytes, export SHA-256 `{con_ron_info['export_sha256']}`, "
+            f"matches local export SHA-256: `{con_ron_info['matches_local_export_sha256']}`)"
+        )
+        con_ron_dur_rows = (
+            f"\n| Independent export (`leanexport`) | {con_ron_info['export_seconds']:.1f} s |"
+            f"\n| Independent kernel (`con-ron --verified`) | {con_ron_info['con_ron_seconds']:.1f} s |"
+        )
 
     md = f"""# External CI Verification Certification Report
 
@@ -256,7 +365,7 @@ def main() -> None:
 - **Dirichlet GRH:** `OrbitalMasses.generalizedRiemannHypothesis : DirichletLZerosOnLine` — axioms `{theorems_info['axioms_by_root']['OrbitalMasses.generalizedRiemannHypothesis']}`
 - **`sorryAx` dependencies:** `0`
 - **Transitive closure:** `{stage3_stats['transitive_declarations']:,}` declarations (`{stage3_stats['local_reachable']:,}` local reachable of `{stage3_stats['local_module_declarations']:,}`); graph SHA-256 `{stage3_stats['graph_sha256']}`
-- **Independent `leanchecker` replay:** **PASSED** across all 3 endpoint modules sequentially ({leanchecker_info['total_seconds']:.1f} s total)
+- **Independent `leanchecker` replay:** **PASSED** across all 3 endpoint modules sequentially ({leanchecker_info['total_seconds']:.1f} s total){con_ron_md_line}
 
 ## Stage Durations
 
@@ -266,7 +375,7 @@ def main() -> None:
 | Stage 2 (`lake build GRH`) | {s2_dur} |
 | Stage 3 (`Statements.lean`) | {stmt_metrics['elapsed_seconds']:.1f} s |
 | Stage 3 (`Closure.lean`) | {closure_metrics['elapsed_seconds']:.1f} s |
-| Stage 4 (`leanchecker`, 3 modules) | {leanchecker_info['total_seconds']:.1f} s |
+| Stage 4 (`leanchecker`, 3 modules) | {leanchecker_info['total_seconds']:.1f} s |{con_ron_dur_rows}
 
 > *Note:* {report['disclaimer']}
 """
