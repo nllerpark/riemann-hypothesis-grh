@@ -3,14 +3,14 @@ message: "Please cite the manuscript by Park Junhu and identify the formal sourc
 type: software
 title: "Orbital Masses, Integral Determinants and Nonvanishing of Dirichlet L-Functions"
 authors:
-  - family-names: Park
-    given-names: Junhu
+  - family-names: Junhu
+    given-names: Park
 version: 1.1.0-rc.2
 preferred-citation:
   type: unpublished
   authors:
-    - family-names: Park
-      given-names: Junhu
+    - family-names: Junhu
+      given-names: Park
   title: "Orbital Masses, Integral Determinants and Nonvanishing of Dirichlet L-Functions"
   year: 2026
   month: 12
