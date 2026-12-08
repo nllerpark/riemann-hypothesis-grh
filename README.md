@@ -161,7 +161,22 @@ bash ./verify.sh
 
 ### Recorded Verification Status
 
-The final release candidate successfully completed a fresh, clean verification run on December 8, 2026, using Lean 4.35.0 and the pinned Mathlib revision.
+The frozen v1.1.0 mathematical source tree (`1,261` frozen inputs, `1,250` Lean 4 source files, `513,558` lines, mathematical source tree SHA-256 `67fc314f362bf23fa748b47a5136ef39d6307281601d97dc409caff605133668`) has been verified both locally on M3 Ultra and externally on ephemeral GitHub-hosted `ubuntu-24.04` runners using Lean 4.35.0 and pinned Mathlib (`56a005855ea17e0b0958f73ec801ae140b0a1679`).
+
+#### Verification Provenance Matrix
+
+| Verification Layer | Environment | Status | Recorded Evidence |
+|---|---|---|---|
+| **Local clean full pipeline (`bash ./verify.sh`)** | Local M3 Ultra (`arm64-apple-darwin24.6.0`) | **Passed** (`exit 0`, 37 min 19 s) | [resource-usage.json](verification/receipts/resource-usage.json) · [replay.json](verification/receipts/replay.json) |
+| **External GitHub Actions compilation** | Ephemeral GitHub-hosted `ubuntu-24.04` (`x86_64`) | **Passed** (Stage 1: 496 mods in run `48072144842`; Stage 2: 754 mods in run `48145220534`, 10,176.7 s) | [Run #4 (`48145220534`, `success`)](https://github.com/nllerpark/riemann-hypothesis-grh/actions/runs/48145220534) |
+| **External statement, axiom & transitive closure audits** | Ephemeral GitHub-hosted `ubuntu-24.04` (`Stage 3`) | **Passed** (`Statements.lean` 118.8 s; `Closure.lean` 118.0 s; `222,565` declarations; `0` `sorryAx`; standard 3 axioms only; `graph_sha256` identical to local) | [Run #4 (`48145220534`)](https://github.com/nllerpark/riemann-hypothesis-grh/actions/runs/48145220534) |
+| **External `leanchecker` kernel replay** | Ephemeral GitHub-hosted `ubuntu-24.04` (`Stage 4`) | **Passed** (219.0 s total across all 3 endpoint modules sequentially, all `exit 0`) | [Run #4 (`48145220534`)](https://github.com/nllerpark/riemann-hypothesis-grh/actions/runs/48145220534) |
+| **Independent `con-ron --verified` kernel replay** | Local M3 Ultra (not yet executed externally on GitHub Actions) | **Passed locally** (219,149 declarations, 4,570,728,561 B, SHA-256 `97368e69364790e4453e4ab076245e3cc4ea6a23c2deea6c0e5c5ec3962d5647`) | [con-ron.log](verification/receipts/con-ron.log) · [replay.json](verification/receipts/replay.json) |
+| **Final fail-closed CI certification (`Stage 5`)** | Ephemeral GitHub-hosted `ubuntu-24.04` | **CERTIFIED** (`2026-12-08T22:45:16Z`, GitHub conclusion `success`) | [Run #4 (`48145220534`)](https://github.com/nllerpark/riemann-hypothesis-grh/actions/runs/48145220534) · [CI_ARCHITECTURE.md](CI_ARCHITECTURE.md) |
+
+*Note on preserved Run #3 (`48141186341`):* Run #3 also completed every executed verification stage with green `success` and fail-closed `CERTIFIED` (`2026-12-08T22:32:28Z`), while its GitHub run-level conclusion remained `cancelled` due to an earlier cancellation request; Run #4 (`48145220534`) independently reproduced Stage 2–Stage 5 and achieved both `CERTIFIED` and GitHub conclusion `success`. Official precompiled Mathlib `.olean`s were fetched from `cache.mathlib.org` at the pinned revision; all 1,250 project Lean modules were compiled from frozen source on external runners.
+
+#### Local Clean Verification Timings (M3 Ultra, December 8, 2026)
 
 | Verification stage | Result | Execution time |
 |---|---|---:|
@@ -174,15 +189,15 @@ The final release candidate successfully completed a fresh, clean verification r
 | Independent kernel replay (`con-ron --verified`) | Passed | 109.084 s |
 | Complete verification pipeline | Passed (exit code 0) | 37 min 19 s |
 
-The independent Rust kernel accepted 219,149 declarations from a 4,570,728,561-byte export. The reproduced export is byte-for-byte identical to the previously verified export, with SHA-256:
+The independent Rust kernel (`con-ron --verified`, run locally) accepted 219,149 declarations from a 4,570,728,561-byte export. The reproduced export is byte-for-byte identical to the previously verified export, with SHA-256:
 
 ```text
 97368e69364790e4453e4ab076245e3cc4ea6a23c2deea6c0e5c5ec3962d5647
 ```
 
-The project inventory contains 69,320 declarations in the retained modules, of which 52,321 are reachable from the two theorem roots. The transitive dependency audit identifies 222,565 declarations and exactly three standard foundational axioms: `propext`, `Classical.choice`, and `Quot.sound`.
+The project inventory contains 69,320 declarations in the retained modules, of which 52,321 are reachable from the two theorem roots. The transitive dependency audit (matching identically between M3 Ultra and external GitHub Actions Run #4, `graph_sha256 = 210762ae8a9dcaaa9d095c12284ef4d93bce3e55593485dba4d2729e98136a40`) identifies 222,565 declarations and exactly three standard foundational axioms: `propext`, `Classical.choice`, and `Quot.sound`.
 
-All 1,261 proof and build inputs matched the verified source fingerprints. The final distribution passed all 1,344 recorded file checksums. [Source and closure counts](verification/receipts/core-scope.json) · [Theorem and axiom checks](verification/receipts/theorems.log) · [Independent replay](verification/receipts/replay.json) · [Resource usage](verification/receipts/resource-usage.json)
+All 1,261 frozen proof and build inputs matched the verified source fingerprints (`math_source_tree_sha256 = 67fc314f362bf23fa748b47a5136ef39d6307281601d97dc409caff605133668`). [Source and closure counts](verification/receipts/core-scope.json) · [Theorem and axiom checks](verification/receipts/theorems.log) · [Independent replay](verification/receipts/replay.json) · [Resource usage](verification/receipts/resource-usage.json) · [CI architecture](CI_ARCHITECTURE.md)
 
 ### Scope of Verification
 
