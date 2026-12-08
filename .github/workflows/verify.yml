@@ -69,13 +69,11 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$(df -Pk . | awk 'NR==2 {print $4}')" -lt 31457280 ]; then
-            sudo rm -rf -- /usr/local/lib/android/sdk
+            sudo rm -rf -- /usr/local/lib/android/sdk /usr/share/dotnet
           fi
           command -v zstd >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq zstd)
-          if [ "$(free -m | awk '/^Swap:/ {print $2}')" -lt 4096 ] && [ -d /mnt ]; then
-            sudo fallocate -l 4G /mnt/ci-swapfile && sudo chmod 600 /mnt/ci-swapfile && sudo mkswap /mnt/ci-swapfile && sudo swapon /mnt/ci-swapfile || true
-          fi
-          df -h .
+          df -h
+          findmnt -o TARGET,SOURCE,FSTYPE,AVAIL / /mnt 2>/dev/null || true
           free -h
       - name: Install elan and pinned Lean 4.35.0 toolchain
         shell: bash
@@ -134,7 +132,7 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           compression-level: 0
-          retention-days: 7
+          retention-days: 14
           path: |
             .verification/stage-1-artifact/stage-1-lib-build.tar.zst
             .verification/stage-1-artifact/stage-1-provenance.json
@@ -189,13 +187,11 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$(df -Pk . | awk 'NR==2 {print $4}')" -lt 31457280 ]; then
-            sudo rm -rf -- /usr/local/lib/android/sdk
+            sudo rm -rf -- /usr/local/lib/android/sdk /usr/share/dotnet
           fi
           command -v zstd >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq zstd)
-          if [ "$(free -m | awk '/^Swap:/ {print $2}')" -lt 4096 ] && [ -d /mnt ]; then
-            sudo fallocate -l 4G /mnt/ci-swapfile && sudo chmod 600 /mnt/ci-swapfile && sudo mkswap /mnt/ci-swapfile && sudo swapon /mnt/ci-swapfile || true
-          fi
-          df -h .
+          df -h
+          findmnt -o TARGET,SOURCE,FSTYPE,AVAIL / /mnt 2>/dev/null || true
           free -h
       - name: Install elan and pinned Lean 4.35.0 toolchain
         shell: bash
@@ -260,7 +256,7 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           compression-level: 0
-          retention-days: 7
+          retention-days: 14
           path: |
             .verification/stage-2-artifact/stage-2-grh-build.tar.zst
             .verification/stage-2-artifact/stage-2-provenance.json
@@ -463,10 +459,12 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$(df -Pk . | awk 'NR==2 {print $4}')" -lt 31457280 ]; then
-            sudo rm -rf -- /usr/local/lib/android/sdk
+            sudo rm -rf -- /usr/local/lib/android/sdk /usr/share/dotnet
           fi
           command -v zstd >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq zstd)
-          if [ "$(free -m | awk '/^Swap:/ {print $2}')" -lt 4096 ] && [ -d /mnt ]; then
+          df -h
+          findmnt -o TARGET,SOURCE,FSTYPE,AVAIL / /mnt 2>/dev/null || true
+          if [ "$(free -m | awk '/^Swap:/ {print $2}')" -lt 4096 ] && [ "$(df -Pk . | awk 'NR==2 {print $4}')" -ge 10485760 ] && [ -d /mnt ]; then
             sudo fallocate -l 4G /mnt/ci-swapfile && sudo chmod 600 /mnt/ci-swapfile && sudo mkswap /mnt/ci-swapfile && sudo swapon /mnt/ci-swapfile || true
           fi
           df -h .
