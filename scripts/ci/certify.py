@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Fail-closed final certification generator for external GRH verification.
+"""Fail-closed final certification generator for 6-stage external GRH verification.
 
-Succeeds ONLY when every mandatory stage succeeded and every verification
-receipt, provenance record, theorem statement, axiom closure, kernel replay,
-and source integrity check passes live inspection.
+Succeeds ONLY when every mandatory verification stage succeeded and every
+provenance manifest, theorem statement, axiom closure, dependency graph,
+independent leanchecker replay, and source integrity check passes live inspection.
 """
 import argparse
 import datetime
@@ -16,6 +16,11 @@ ALLOWED_AXIOMS = {"Classical.choice", "Quot.sound", "propext"}
 REQUIRED_ROOTS = [
     "OrbitalMasses.riemannHypothesis",
     "OrbitalMasses.generalizedRiemannHypothesis",
+]
+REQUIRED_LC_MODULES = [
+    "OrbitalMasses.GeneralizedRiemannHypothesis",
+    "OrbitalMasses.RiemannHypothesis",
+    "GRH",
 ]
 
 
@@ -50,96 +55,107 @@ def parse_theorems_log(path: Path) -> dict:
     return {"verified_roots": REQUIRED_ROOTS, "axioms_by_root": axiom_sets}
 
 
-def parse_leanchecker_log(path: Path) -> dict:
-    require(path.is_file(), f"Missing leanchecker.log: {path}")
-    text = path.read_text()
-    for mod in ("GRH", "OrbitalMasses.RiemannHypothesis", "OrbitalMasses.GeneralizedRiemannHypothesis"):
+def parse_leanchecker(stage4_dir: Path) -> dict:
+    lc_log = stage4_dir / "leanchecker.log"
+    require(lc_log.is_file(), f"Missing leanchecker.log: {lc_log}")
+    text = lc_log.read_text()
+    per_mod = {}
+    total_sec = 0.0
+    for mod in REQUIRED_LC_MODULES:
         require(f"replaying {mod}" in text, f"leanchecker.log missing module replay: {mod}")
-    return {"passed": True, "replayed_modules": ["GRH", "OrbitalMasses.RiemannHypothesis", "OrbitalMasses.GeneralizedRiemannHypothesis"]}
+        mfile = stage4_dir / f"leanchecker-{mod}-metrics.json"
+        if mfile.is_file():
+            mdata = load_json(mfile)
+            require(mdata.get("exit_code") == 0, f"leanchecker failed for {mod}: exit={mdata.get('exit_code')}")
+            per_mod[mod] = {
+                "exit_code": 0,
+                "elapsed_seconds": mdata["elapsed_seconds"],
+                "end_mem_used_mib": mdata.get("end_mem_used_mib"),
+            }
+            total_sec += float(mdata["elapsed_seconds"])
+    return {
+        "passed": True,
+        "invocation_mode": "sequential_per_module_equivalent",
+        "replayed_modules": REQUIRED_LC_MODULES,
+        "total_seconds": round(total_sec, 3),
+        "per_module": per_mod,
+    }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Fail-closed final certification.")
+    parser = argparse.ArgumentParser(description="Fail-closed 6-stage final certification.")
     parser.add_argument("--artifacts-dir", type=Path, required=True)
     parser.add_argument("--preflight-result", required=True)
     parser.add_argument("--stage1-result", required=True)
     parser.add_argument("--stage2-result", required=True)
-    parser.add_argument("--resume-run-id", default="")
+    parser.add_argument("--stage3-result", required=True)
+    parser.add_argument("--stage4-result", required=True)
+    parser.add_argument("--resume-stage1-run-id", default="")
+    parser.add_argument("--resume-stage2-run-id", default="")
     parser.add_argument("--out-json", type=Path, required=True)
     parser.add_argument("--out-md", type=Path, required=True)
     args = parser.parse_args()
 
     # 1. Fail-closed job result checks
-    require(args.preflight_result == "success", f"preflight did not succeed: {args.preflight_result}")
-    if args.resume_run_id:
-        require(
-            args.stage1_result in ("success", "skipped"),
-            f"stage-1-lib invalid state under resume_run_id: {args.stage1_result}",
-        )
+    require(args.preflight_result == "success", f"Stage 0 preflight did not succeed: {args.preflight_result}")
+    if args.resume_stage1_run_id or args.resume_stage2_run_id:
+        require(args.stage1_result in ("success", "skipped"), f"Stage 1 invalid state: {args.stage1_result}")
     else:
-        require(args.stage1_result == "success", f"stage-1-lib did not succeed: {args.stage1_result}")
-    require(args.stage2_result == "success", f"stage-2-grh-verify did not succeed: {args.stage2_result}")
+        require(args.stage1_result == "success", f"Stage 1 did not succeed: {args.stage1_result}")
+    if args.resume_stage2_run_id:
+        require(args.stage2_result in ("success", "skipped"), f"Stage 2 invalid state: {args.stage2_result}")
+    else:
+        require(args.stage2_result == "success", f"Stage 2 did not succeed: {args.stage2_result}")
+    require(args.stage3_result == "success", f"Stage 3 audits did not succeed: {args.stage3_result}")
+    require(args.stage4_result == "success", f"Stage 4 leanchecker did not succeed: {args.stage4_result}")
 
     ad = args.artifacts_dir
     source_integrity = load_json(ad / "preflight-receipts/source-integrity.json")
     require(source_integrity.get("status") == "pass", "Source freeze check did not pass")
     require(source_integrity.get("checked_input_count") == 1261, "Unexpected frozen input count")
 
-    stage1_prov = load_json(ad / "stage-2-receipts/consumed-stage-1-provenance.json")
-    stage2_env = load_json(ad / "stage-2-receipts/environment.json")
-    stage2_stats = load_json(ad / "stage-2-receipts/statistics.json")
-    stage2_build_metrics = load_json(ad / "stage-2-receipts/stage-2-build-metrics.json")
-    stage2_lc_metrics = load_json(ad / "stage-2-receipts/stage-2-leanchecker-metrics.json")
+    stage3_dir = ad / "stage-3-receipts"
+    stage4_dir = ad / "stage-4-receipts"
+    stage1_prov = load_json(stage3_dir / "consumed-stage-1-provenance.json")
+    stage2_prov = load_json(stage3_dir / "consumed-stage-2-provenance.json")
+    stage4_s1_prov = load_json(stage4_dir / "consumed-stage-1-provenance.json")
+    stage4_s2_prov = load_json(stage4_dir / "consumed-stage-2-provenance.json")
 
-    stage1_metrics_path = ad / "stage-1-receipts/stage-1-build-metrics.json"
-    stage1_metrics = load_json(stage1_metrics_path) if stage1_metrics_path.is_file() else None
-
-    # 2. Cross-check provenance consistency across stages
+    # Cross-check identical provenance across Stage 3 and Stage 4
+    require(stage1_prov["artifact_sha256"] == stage4_s1_prov["artifact_sha256"], "Stage 1 artifact mismatch between Stage 3 and Stage 4")
+    require(stage2_prov["artifact_sha256"] == stage4_s2_prov["artifact_sha256"], "Stage 2 artifact mismatch between Stage 3 and Stage 4")
     require(
-        stage1_prov["math_source_tree_sha256"] == source_integrity["math_source_tree_sha256"],
-        "Stage 1 source tree digest disagrees with preflight",
-    )
-    require(
-        stage1_prov["lean_toolchain"] == source_integrity["lean_toolchain"],
-        "Stage 1 toolchain disagrees with preflight",
-    )
-    require(
-        stage1_prov["mathlib_rev"] == source_integrity["mathlib_rev"],
-        "Stage 1 Mathlib revision disagrees with preflight",
-    )
-    require(
-        stage2_env.get("packages", {}).get("mathlib") == source_integrity["mathlib_rev"],
-        "Stage 2 Mathlib revision disagrees with pinned lockfile",
+        (stage2_prov.get("parent_stage") or {}).get("artifact_sha256") == stage1_prov["artifact_sha256"],
+        "Stage 2 parent_stage digest disagrees with Stage 1",
     )
 
-    # 3. Theorem statements, axiom closure, dependency graph, and native kernel check
-    theorems_info = parse_theorems_log(ad / "stage-2-receipts/theorems.log")
-    leanchecker_info = parse_leanchecker_log(ad / "stage-2-receipts/leanchecker.log")
+    for label, prov in (("Stage 1", stage1_prov), ("Stage 2", stage2_prov)):
+        require(prov["math_source_tree_sha256"] == source_integrity["math_source_tree_sha256"], f"{label} source digest mismatch")
+        require(prov["lean_toolchain"] == source_integrity["lean_toolchain"], f"{label} toolchain mismatch")
+        require(prov["mathlib_rev"] == source_integrity["mathlib_rev"], f"{label} Mathlib revision mismatch")
+        require(prov["lockfile_sha256"] == source_integrity["lockfile_sha256"], f"{label} lockfile mismatch")
 
-    live_axioms = sorted(stage2_stats.get("axioms", []))
+    stage3_env = load_json(stage3_dir / "environment.json")
+    stage3_stats = load_json(stage3_dir / "statistics.json")
+    stmt_metrics = load_json(stage3_dir / "stage-3-statements-metrics.json")
+    closure_metrics = load_json(stage3_dir / "stage-3-closure-metrics.json")
+    require(stmt_metrics.get("exit_code") == 0, "Statements.lean exit_code != 0")
+    require(closure_metrics.get("exit_code") == 0, "Closure.lean exit_code != 0")
+    require(stage3_env.get("packages", {}).get("mathlib") == source_integrity["mathlib_rev"], "Stage 3 Mathlib mismatch")
+
+    theorems_info = parse_theorems_log(stage3_dir / "theorems.log")
+    leanchecker_info = parse_leanchecker(stage4_dir)
+
+    live_axioms = sorted(stage3_stats.get("axioms", []))
     require(set(live_axioms) <= ALLOWED_AXIOMS, f"Unauthorized axioms in closure graph: {live_axioms}")
     require("sorryAx" not in live_axioms, "sorryAx found in closure graph")
-    require(stage2_stats.get("roots") == REQUIRED_ROOTS, f"Unexpected roots: {stage2_stats.get('roots')}")
-    require(stage2_stats.get("transitive_declarations", 0) > 0, "Empty transitive closure")
-    require(stage2_build_metrics.get("exit_code") == 0, "Stage 2 build exit_code != 0")
-    require(stage2_lc_metrics.get("exit_code") == 0, "Stage 2 leanchecker exit_code != 0")
+    require(stage3_stats.get("roots") == REQUIRED_ROOTS, f"Unexpected roots: {stage3_stats.get('roots')}")
+    require(stage3_stats.get("transitive_declarations", 0) > 0, "Empty transitive closure")
 
-    # Optional con-ron replay receipt (present in kernel-replay workflow)
-    replay_path = ad / "stage-2-receipts/replay.json"
-    con_ron_info = None
-    if replay_path.is_file():
-        replay = load_json(replay_path)
-        require(replay.get("export_exit") == 0 and replay.get("replay_exit") == 0, "con-ron replay failed")
-        require(replay.get("kernel_mode") == "verified", "con-ron not in verified mode")
-        con_ron_info = {
-            "passed": True,
-            "kernel_mode": replay["kernel_mode"],
-            "accepted_declarations": replay["accepted_declarations"],
-            "export_bytes": replay["export_bytes"],
-            "export_sha256": replay["export_sha256"],
-            "export_seconds": replay["export_seconds"],
-            "con_ron_seconds": replay["con_ron_seconds"],
-        }
+    s1_metrics_path = ad / "stage-1-receipts/stage-1-build-metrics.json"
+    s2_metrics_path = ad / "stage-2-receipts/stage-2-build-metrics.json"
+    s1_metrics = load_json(s1_metrics_path) if s1_metrics_path.is_file() else None
+    s2_metrics = load_json(s2_metrics_path) if s2_metrics_path.is_file() else None
 
     repo = os.environ.get("GITHUB_REPOSITORY", "nllerpark/riemann-hypothesis-grh")
     run_id = os.environ.get("GITHUB_RUN_ID", "local")
@@ -162,7 +178,7 @@ def main() -> None:
         },
         "toolchain_and_dependencies": {
             "lean_toolchain": source_integrity["lean_toolchain"],
-            "lean_version": stage2_env.get("lean"),
+            "lean_version": stage3_env.get("lean"),
             "mathlib_rev": source_integrity["mathlib_rev"],
             "lockfile_sha256": source_integrity["lockfile_sha256"],
             "upstream_mathlib_cache_used": True,
@@ -174,30 +190,37 @@ def main() -> None:
             "runner_environment": stage1_prov.get("runner_environment", "github-hosted"),
             "stage1_origin_run_id": stage1_prov["workflow_run_id"],
             "stage1_origin_job_id": stage1_prov["job_id"],
-            "resumed_from_run_id": args.resume_run_id or None,
+            "stage2_origin_run_id": stage2_prov["workflow_run_id"],
+            "stage2_origin_job_id": stage2_prov["job_id"],
+            "resumed_stage1_run_id": args.resume_stage1_run_id or None,
+            "resumed_stage2_run_id": args.resume_stage2_run_id or None,
         },
         "verified_theorems": theorems_info,
         "dependency_closure": {
-            "proof_source_files": stage2_stats["proof_source_files"],
-            "proof_source_lines": stage2_stats["proof_source_lines"],
-            "local_module_declarations": stage2_stats["local_module_declarations"],
-            "local_reachable": stage2_stats["local_reachable"],
-            "transitive_declarations": stage2_stats["transitive_declarations"],
+            "proof_source_files": stage3_stats["proof_source_files"],
+            "proof_source_lines": stage3_stats["proof_source_lines"],
+            "local_module_declarations": stage3_stats["local_module_declarations"],
+            "local_reachable": stage3_stats["local_reachable"],
+            "transitive_declarations": stage3_stats["transitive_declarations"],
             "axioms": live_axioms,
-            "graph_sha256": stage2_stats["graph_sha256"],
+            "graph_sha256": stage3_stats["graph_sha256"],
         },
         "kernel_checkers": {
             "leanchecker": leanchecker_info,
-            "con_ron": con_ron_info,
+            "con_ron": None,
         },
         "durations_seconds": {
-            "stage_1_lib_build": stage1_metrics["elapsed_seconds"] if stage1_metrics else None,
-            "stage_2_grh_build": stage2_build_metrics["elapsed_seconds"],
-            "stage_2_leanchecker": stage2_lc_metrics["elapsed_seconds"],
+            "stage_1_lib_build": s1_metrics["elapsed_seconds"] if s1_metrics else None,
+            "stage_2_grh_build": s2_metrics["elapsed_seconds"] if s2_metrics else None,
+            "stage_3_statements": stmt_metrics["elapsed_seconds"],
+            "stage_3_closure": closure_metrics["elapsed_seconds"],
+            "stage_4_leanchecker": leanchecker_info["total_seconds"],
         },
         "artifact_digests": {
             "stage_1_lib_archive_sha256": stage1_prov["artifact_sha256"],
             "stage_1_lib_archive_bytes": stage1_prov["artifact_bytes"],
+            "stage_2_grh_archive_sha256": stage2_prov["artifact_sha256"],
+            "stage_2_grh_archive_bytes": stage2_prov["artifact_bytes"],
         },
         "disclaimer": (
             "External CI verification confirms independent machine reproducibility of the Lean 4 "
@@ -208,45 +231,42 @@ def main() -> None:
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(json.dumps(report, indent=2) + "\n")
 
-    s1_dur = f"{report['durations_seconds']['stage_1_lib_build']:.1f} s" if stage1_metrics else f"reused from run {args.resume_run_id}"
-    con_ron_line = (
-        f"Passed (`--verified`, {con_ron_info['accepted_declarations']:,} declarations, SHA-256 `{con_ron_info['export_sha256']}`)"
-        if con_ron_info
-        else "Not run in this workflow (available via manual `Independent Kernel Replay` workflow)"
-    )
+    s1_dur = f"{s1_metrics['elapsed_seconds']:.1f} s" if s1_metrics else f"reused from run {stage1_prov['workflow_run_id']}"
+    s2_dur = f"{s2_metrics['elapsed_seconds']:.1f} s" if s2_metrics else f"reused from run {stage2_prov['workflow_run_id']}"
 
     md = f"""# External CI Verification Certification Report
 
-- **Status:** CERTIFIED (fail-closed)
+- **Status:** CERTIFIED (fail-closed, 6-stage pipeline)
 - **Certified UTC:** `{report['certified_utc']}`
 - **Workflow Run:** {run_url}
 - **CI Infrastructure Commit:** `{report['ci_infrastructure_commit']}`
 - **Mathematical Source Tree SHA-256:** `{report['math_source_freeze']['math_source_tree_sha256']}`
 - **Frozen Inputs Verified:** {report['math_source_freeze']['checked_input_count']} / 1261 (`{report['math_source_freeze']['math_lean_file_count']}` Lean modules)
 
-## Toolchain & Runner Environment
+## Toolchain & External Provenance
 
 - **Lean:** `{report['toolchain_and_dependencies']['lean_version']}` (`{report['toolchain_and_dependencies']['lean_toolchain']}`)
-- **Mathlib:** `{report['toolchain_and_dependencies']['mathlib_rev']}` (official pinned cache used for upstream Mathlib; all 1,250 project modules compiled on external ephemeral runners)
-- **External Runner:** `{report['external_runner_environment']['runner_os']}` / `{report['external_runner_environment']['runner_arch']}` (`{report['external_runner_environment']['runner_environment']}`)
-- **Stage 1 Artifact Provenance:** run `{stage1_prov['workflow_run_id']}`, job `{stage1_prov['job_id']}`, SHA-256 `{stage1_prov['artifact_sha256']}` ({stage1_prov['artifact_bytes']:,} bytes)
+- **Mathlib:** `{report['toolchain_and_dependencies']['mathlib_rev']}` (official pinned cache; all 1,250 project modules compiled externally)
+- **Stage 1 Artifact (`Lib`, 496 modules):** run `{stage1_prov['workflow_run_id']}`, SHA-256 `{stage1_prov['artifact_sha256']}` ({stage1_prov['artifact_bytes']:,} bytes)
+- **Stage 2 Artifact (`GRH` delta, 754 modules):** run `{stage2_prov['workflow_run_id']}`, SHA-256 `{stage2_prov['artifact_sha256']}` ({stage2_prov['artifact_bytes']:,} bytes)
 
-## Verified Theorems, Axioms & Kernel Checks
+## Verified Theorems, Axioms & Independent Kernel Replay
 
 - **Riemann Hypothesis:** `OrbitalMasses.riemannHypothesis : RiemannHypothesis` — axioms `{theorems_info['axioms_by_root']['OrbitalMasses.riemannHypothesis']}`
 - **Dirichlet GRH:** `OrbitalMasses.generalizedRiemannHypothesis : DirichletLZerosOnLine` — axioms `{theorems_info['axioms_by_root']['OrbitalMasses.generalizedRiemannHypothesis']}`
 - **`sorryAx` dependencies:** `0`
-- **Transitive closure:** `{stage2_stats['transitive_declarations']:,}` declarations (`{stage2_stats['local_reachable']:,}` local reachable of `{stage2_stats['local_module_declarations']:,}` local declarations); graph SHA-256 `{stage2_stats['graph_sha256']}`
-- **Native kernel replay (`leanchecker`):** Passed ({stage2_lc_metrics['elapsed_seconds']:.1f} s)
-- **Independent Rust kernel (`con-ron`):** {con_ron_line}
+- **Transitive closure:** `{stage3_stats['transitive_declarations']:,}` declarations (`{stage3_stats['local_reachable']:,}` local reachable of `{stage3_stats['local_module_declarations']:,}`); graph SHA-256 `{stage3_stats['graph_sha256']}`
+- **Independent `leanchecker` replay:** **PASSED** across all 3 endpoint modules sequentially ({leanchecker_info['total_seconds']:.1f} s total)
 
-## Execution Durations
+## Stage Durations
 
 | Stage | Duration |
 |---|---:|
 | Stage 1 (`lake build Lib`) | {s1_dur} |
-| Stage 2 (`lake build GRH`) | {stage2_build_metrics['elapsed_seconds']:.1f} s |
-| Stage 2 (`leanchecker`) | {stage2_lc_metrics['elapsed_seconds']:.1f} s |
+| Stage 2 (`lake build GRH`) | {s2_dur} |
+| Stage 3 (`Statements.lean`) | {stmt_metrics['elapsed_seconds']:.1f} s |
+| Stage 3 (`Closure.lean`) | {closure_metrics['elapsed_seconds']:.1f} s |
+| Stage 4 (`leanchecker`, 3 modules) | {leanchecker_info['total_seconds']:.1f} s |
 
 > *Note:* {report['disclaimer']}
 """

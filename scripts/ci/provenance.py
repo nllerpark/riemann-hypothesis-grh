@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Pack and fail-closed verify/unpack intermediate external CI build artifacts.
 
-Every intermediate GRH artifact carries a 9-field provenance manifest bound to
-the frozen mathematical source tree, pinned toolchain/Mathlib/lockfile, runner
-OS/architecture, originating GitHub Actions run/job ID, and artifact SHA-256.
+Every intermediate GRH artifact carries a provenance manifest bound to the
+frozen mathematical source tree, pinned toolchain/Mathlib/lockfile, runner
+OS/architecture, originating GitHub Actions run/job ID, parent stage provenance
+(for delta artifacts), and artifact SHA-256.
 """
 import argparse
 import datetime
@@ -56,29 +57,52 @@ def cmd_pack(args: argparse.Namespace) -> None:
     if not lib_lean.is_dir():
         raise SystemExit(f"Missing build output directory: {lib_lean}")
 
-    # Collect all compiled library outputs (.olean, .ilean, .hash, .trace) and
-    # C outputs (.c, .c.hash), deliberately excluding transient *.setup.json files.
+    excluded: set[str] = set()
+    parent_info = None
+    if args.exclude_archive:
+        excluded = set(
+            subprocess.check_output(
+                ["tar", "-tf", str(args.exclude_archive), "--use-compress-program=zstd"],
+                text=True,
+            ).splitlines()
+        )
+    if args.parent_provenance:
+        pp = json.loads(args.parent_provenance.read_text())
+        parent_info = {
+            "stage": pp["stage"],
+            "workflow_run_id": pp["workflow_run_id"],
+            "job_id": pp["job_id"],
+            "artifact_sha256": pp["artifact_sha256"],
+        }
+
+    # Collect compiled library outputs (.olean, .ilean, .hash, .trace) and
+    # C outputs (.c, .c.hash), excluding transient *.setup.json and any parent files.
     rel_files: list[str] = []
     olean_count = 0
     for p in sorted(lib_lean.rglob("*")):
         if p.is_file():
-            rel_files.append(p.relative_to(ROOT).as_posix())
+            rel = p.relative_to(ROOT).as_posix()
+            if rel in excluded:
+                continue
+            rel_files.append(rel)
             if p.suffix == ".olean":
                 olean_count += 1
     if ir_root.is_dir():
         for p in sorted(ir_root.rglob("*")):
             if p.is_file() and (p.name.endswith(".c") or p.name.endswith(".c.hash")):
-                rel_files.append(p.relative_to(ROOT).as_posix())
+                rel = p.relative_to(ROOT).as_posix()
+                if rel in excluded:
+                    continue
+                rel_files.append(rel)
 
     if olean_count == 0:
-        raise SystemExit("Refusing to pack empty build artifact (0 .olean files)")
+        raise SystemExit("Refusing to pack empty build artifact (0 new .olean files)")
 
     args.archive.parent.mkdir(parents=True, exist_ok=True)
     args.provenance.parent.mkdir(parents=True, exist_ok=True)
     filelist = args.archive.parent / f"{args.stage}-files.txt"
     filelist.write_text("\n".join(rel_files) + "\n")
 
-    # Compress with zstd (fast, high ratio, deterministic file list)
     subprocess.run(
         ["tar", "-cf", str(args.archive), "--use-compress-program=zstd -T0 -9", "-T", str(filelist)],
         cwd=ROOT,
@@ -98,6 +122,7 @@ def cmd_pack(args: argparse.Namespace) -> None:
         "artifact_bytes": artifact_bytes,
         "file_count": len(rel_files),
         "olean_count": olean_count,
+        "parent_stage": parent_info,
         "upstream_mathlib_cache_used": True,
         "upstream_mathlib_cache_source": "https://cache.mathlib.org/mathlib4-master",
         **env,
@@ -137,13 +162,11 @@ def cmd_verify_and_unpack(args: argparse.Namespace) -> None:
     if missing:
         raise SystemExit(f"Provenance manifest missing required fields: {missing}")
 
-    # Enforce external hosted runner provenance when running on GitHub Actions
     if env["runner_environment"] == "github-hosted" and prov.get("runner_environment") != "github-hosted":
         raise SystemExit(
             f"Refusing artifact not built on github-hosted runner: got {prov.get('runner_environment')}"
         )
 
-    # Enforce exact match on source tree, toolchain, Mathlib, lockfile, and OS/arch
     for field in (
         "math_source_tree_sha256",
         "frozen_inputs_tree_sha256",
@@ -165,13 +188,21 @@ def cmd_verify_and_unpack(args: argparse.Namespace) -> None:
             f"Provenance run_id mismatch: artifact={prov['workflow_run_id']} vs expected={expected_run_id}"
         )
 
+    if args.parent_provenance:
+        pp = json.loads(args.parent_provenance.read_text())
+        parent = prov.get("parent_stage") or {}
+        if parent.get("artifact_sha256") != pp.get("artifact_sha256"):
+            raise SystemExit(
+                f"Parent artifact SHA-256 mismatch: child expects {parent.get('artifact_sha256')} "
+                f"vs unpacked parent {pp.get('artifact_sha256')}"
+            )
+
     actual_sha = sha256_file(args.archive)
     if actual_sha != prov["artifact_sha256"]:
         raise SystemExit(
             f"Artifact SHA-256 mismatch: expected {prov['artifact_sha256']}, got {actual_sha}"
         )
 
-    # Verify archive paths stay strictly inside .lake/build/
     listing = subprocess.check_output(
         ["tar", "-tf", str(args.archive), "--use-compress-program=zstd"],
         text=True,
@@ -200,12 +231,15 @@ def main() -> None:
     p_pack.add_argument("--source-integrity", type=Path, required=True)
     p_pack.add_argument("--archive", type=Path, required=True)
     p_pack.add_argument("--provenance", type=Path, required=True)
+    p_pack.add_argument("--exclude-archive", type=Path, default=None)
+    p_pack.add_argument("--parent-provenance", type=Path, default=None)
 
     p_unpack = sub.add_parser("verify-and-unpack")
     p_unpack.add_argument("--source-integrity", type=Path, required=True)
     p_unpack.add_argument("--archive", type=Path, required=True)
     p_unpack.add_argument("--provenance", type=Path, required=True)
     p_unpack.add_argument("--expected-run-id", default="")
+    p_unpack.add_argument("--parent-provenance", type=Path, default=None)
 
     args = parser.parse_args()
     if args.cmd == "pack":

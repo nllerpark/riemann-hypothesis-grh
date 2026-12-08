@@ -13,39 +13,36 @@ Run [`48010785859`](https://github.com/nllerpark/riemann-hypothesis-grh/actions/
   - `lake build GRH` compiled **`1,238 / 1,250` project modules (`[10284/10297]` targets) with zero compilation errors**, totaling `42,010.0` CPU-seconds (`11.67` CPU-hours) before hitting the 6-hour wall-clock ceiling with only 12 modules (~7–10 wall-minutes) remaining.
 - **Observability defect:** Redirecting `lake build GRH > .verification/build.log 2>&1` hid compilation progress for 6 hours until post-timeout artifact upload.
 
-## 2. Redesigned Pipeline Overview
+## 2. Redesigned 6-Stage Independently Recoverable Pipeline
 
-The replacement workflow ([`.github/workflows/verify.yml`](.github/workflows/verify.yml)) partitions verification into four fail-closed stages running exclusively on ephemeral GitHub-hosted `ubuntu-24.04` runners:
+Following run [`48072144842`](https://github.com/nllerpark/riemann-hypothesis-grh/actions/runs/48072144842)—in which Stage 0, Stage 1 (`Lib`, 496 modules), Stage 2 (`GRH`, remaining 754 modules), `Statements.lean`, `Closure.lean`, and `audit.py graph` all passed externally, while the combined 3-module `leanchecker` invocation exited with `code 143` (`SIGTERM`) after 94 s due to concurrent `.olean` environment mapping (`26.33 GiB` measured max RSS vs. 8 GB runner RAM)—the workflow ([`.github/workflows/verify.yml`](.github/workflows/verify.yml)) is structured into **six independently recoverable stages**:
 
 ```text
-Stage 0: preflight (~2 min)
-  ├─ scripts/ci/check_source_freeze.py (1,261 frozen inputs -> source-integrity.json)
-  ├─ verification/audit.py integrity
-  └─ verification/check_release_evidence.py
+Stage 0: preflight (~20 s)
+  └─ Source freeze (1,261 inputs), SHA256SUMS integrity, receipt provenance
          │
          ▼
-Stage 1: stage-1-lib (~2h 25m on 2 vCPU; ~1h 10m on 4 vCPU)
-  ├─ Official pinned Mathlib cache (.lake/packages only; never GRH binaries)
-  ├─ lake build Lib (496 modules, dependency-closed, real-time streamed + telemetry)
-  └─ scripts/ci/provenance.py pack -> stage-1-lib-build.tar.zst (~432 MB) + stage-1-provenance.json
-         │  (run-scoped GitHub Actions Artifact, 1-day retention, SHA-256 + 9-field provenance)
-         ▼
-Stage 2: stage-2-grh-verify (~3h 55m on 2 vCPU; ~1h 55m on 4 vCPU)
-  ├─ scripts/ci/provenance.py verify-and-unpack (fail-closed validation before extraction)
-  ├─ lake build GRH (remaining 754 modules: New + Portfolio + Statements + OrbitalMasses + GRH)
-  ├─ lake env lean verification/Statements.lean (exact RH & Dirichlet GRH types + axioms)
-  ├─ verification/Closure.lean + verification/audit.py graph (complete transitive closure)
-  ├─ lake env leanchecker --verbose OrbitalMasses.GeneralizedRiemannHypothesis OrbitalMasses.RiemannHypothesis GRH
-  ├─ verification/audit.py integrity + post-verify source-freeze check
-  └─ Upload compact (<5 MB) verification receipt bundle (90-day retention)
+Stage 1: stage-1-lib (~2–3.5 h on 2 vCPU; reusable via resume_stage1_run_id)
+  └─ lake build Lib (496 modules) -> stage-1-lib-artifact (7-day retention)
          │
          ▼
-Stage 3: certify (~1 min, if: always(), fail-closed)
-  ├─ scripts/ci/certify.py (rejects any failed/cancelled/skipped/timed-out mandatory stage)
-  └─ Emits certification-report.json + CERTIFICATION_REPORT.md (+ $GITHUB_STEP_SUMMARY)
+Stage 2: stage-2-grh-build (~2 h on 2 vCPU; reusable via resume_stage2_run_id)
+  └─ Verify Stage 1 -> lake build GRH (754 modules) -> stage-2-grh-artifact (delta, 7-day retention)
+         │
+    ┌────┴───────────────────────────────┐
+    ▼                                    ▼
+Stage 3: stage-3-audits (~5 min)    Stage 4: stage-4-leanchecker (~5 min)
+  ├─ Statements.lean                  ├─ Clean runner + optional 4 GiB swap headroom
+  ├─ Closure.lean + audit.py graph    └─ Sequential leanchecker --verbose per module
+  └─ audit.py integrity + freeze         (5.56 GiB RSS vs 26.33 GiB combined; 4.73x lower)
+    │                                    │
+    └────┬───────────────────────────────┘
+         ▼
+Stage 5: certify (if: always(), fail-closed)
+  └─ scripts/ci/certify.py -> certification-report.json + CERTIFICATION_REPORT.md
 ```
 
-A companion manually triggered workflow ([`.github/workflows/kernel-replay.yml`](.github/workflows/kernel-replay.yml)) executes the same staged architecture plus `lake env python3 verification/replay.py` (`leanexport` + `con-ron --verified`).
+Each expensive build stage publishes its provenance-bound artifact (`retention-days: 7`) immediately upon completion before any downstream audit runs. Both Stage 1 (`resume_stage1_run_id`) and Stage 2 (`resume_stage2_run_id`) support verified cross-run recovery via `workflow_dispatch`.
 
 ## 3. Real-Time Observability
 
