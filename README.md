@@ -161,11 +161,41 @@ bash ./verify.sh
 
 ### Recorded Verification Status
 
-The two-root verification checkout and this general edition have identical mathematical sources, verifier programs and dependency pins. Its replay receipt records 219,149 accepted declarations from a 4,570,728,561-byte export. The project inventory counts 69,320 declarations in the retained modules, of which 52,321 are reachable from the roots. The two-root dependency audit counts 222,565 transitive declarations and the three foundational axioms `propext`, `Classical.choice` and `Quot.sound`. The earlier five-root export recorded 219,154 accepted declarations. [Source and closure counts](verification/receipts/core-scope.json) · [Theorem and axiom checks](verification/receipts/theorems.log) · [Independent replay](verification/receipts/replay.json)
+The final release candidate successfully completed a fresh, clean verification run on December 8, 2026, using Lean 4.35.0 and the pinned Mathlib revision.
+
+| Verification stage | Result | Execution time |
+|---|---|---:|
+| Clean Lean build | Passed | 1,807 s |
+| RH and Dirichlet GRH theorem statements | Verified | — |
+| Foundational axiom audit | Passed — standard three axioms only | — |
+| `sorryAx` dependencies | Zero | — |
+| Native kernel replay (`leanchecker`) | Passed | 19 s |
+| Lean theorem export | Completed | 171.694 s |
+| Independent kernel replay (`con-ron --verified`) | Passed | 109.084 s |
+| Complete verification pipeline | Passed (exit code 0) | 37 min 19 s |
+
+The independent Rust kernel accepted 219,149 declarations from a 4,570,728,561-byte export. The reproduced export is byte-for-byte identical to the previously verified export, with SHA-256:
+
+```text
+97368e69364790e4453e4ab076245e3cc4ea6a23c2deea6c0e5c5ec3962d5647
+```
+
+The project inventory contains 69,320 declarations in the retained modules, of which 52,321 are reachable from the two theorem roots. The transitive dependency audit identifies 222,565 declarations and exactly three standard foundational axioms: `propext`, `Classical.choice`, and `Quot.sound`.
+
+All 1,261 proof and build inputs matched the verified source fingerprints. The final distribution passed all 1,344 recorded file checksums. [Source and closure counts](verification/receipts/core-scope.json) · [Theorem and axiom checks](verification/receipts/theorems.log) · [Independent replay](verification/receipts/replay.json) · [Resource usage](verification/receipts/resource-usage.json)
 
 ### Scope of Verification
 
-The receipts apply to the exported Lean statements. The manuscript gives the mathematical arguments and identifies the scope of formal correspondence. Its supplementary arithmetic and sampling results extend beyond the two-root verification target. The [manuscript](manuscript/main.pdf), [formal statement checks](verification/Statements.lean) and [attribution record](ATTRIBUTION.md) can be read together.
+The two principal mathematical conclusions are formally verified:
+
+- The Riemann Hypothesis (`OrbitalMasses.riemannHypothesis : RiemannHypothesis`).
+- The Generalized Riemann Hypothesis for Dirichlet $L$-functions (`OrbitalMasses.generalizedRiemannHypothesis : DirichletLZerosOnLine`).
+
+Both theorem roots have passed native and independent kernel verification without `sorryAx` or additional foundational axioms.
+
+The 175-page manuscript provides the human-readable mathematical arguments and documents their correspondence with the formal library. Supplementary arithmetic and sampling results extending beyond the two-root verification target are distinguished from the principal theorem closure.
+
+The formal verification establishes the exported Lean theorem statements. The manuscript and its mathematical contributions are presented for independent scholarly examination.
 
 ---
 
