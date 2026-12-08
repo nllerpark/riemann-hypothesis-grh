@@ -1,0 +1,139 @@
+\section{Fourth-power sampling of the signed determinant}\label{sec:sampling}
+
+Keep \(q,d\) fixed as in Section~\ref{sec:zeros}. Write \(\phi=\varphi(q)\),
+\(R=R_{d,q}\), \(x_k=k^4\) for \(k\ge1\), and \(t_+=\max(t,0)\).
+At the nodes where the Hermitian construction is available set
+\[
+ W_k=\frac{T}{ma|\Phi_b|}\bigg|_{x=x_k}.
+\]
+Set the finitely many initial undefined values to zero. The estimates below
+are insensitive to any finite change in these values. Section~\ref{app:calcs}
+gives, for each fixed \(0<\delta\le\alpha<1/100\), eventually
+\begin{equation}\label{eq:node-error}
+ |W_k-R(x_k)|\le (1+x_k^\delta)x_k^{-2}.
+\end{equation}
+Indeed the difference is \(-R_{d,q}(x_1)+(|\Phi_a|/|\Phi_b|)R_{d,1}(x_1)\).
+The high cutoff belongs to the datum at that node.
+
+\begin{proposition}[Upper interpolation in the reciprocal cutoff]\label{prop:fourth-interpolation}
+For \(1\le A\le y\le B\), \(A<B\), take \(t\in[0,1]\) with
+\(1/y=(1-t)/A+t/B\). Then
+\[
+ R(y)\le(1-t)R(A)+tR(B)+\frac{(B-A)^2}{8\phi A^2}.
+\]
+On consecutive fourth powers the error is at most \(900y^{-1/2}/(8\phi)\).
+\end{proposition}
+\begin{proof}
+In the variable \(z=1/y\), the prime sum is a finite sum of convex
+hinges \(\lambda_{d,q}(n)(1/n-z)_+\) on the closed cell, since the
+weights are nonnegative. The only curved centering term is
+\(\phi^{-1}\log z\). Its second derivative has absolute value at most
+\(B^2/\phi\). The excess above its chord is at most
+\(B^2t(1-t)(1/A-1/B)^2/(2\phi)\) by Taylor's theorem at the interpolation
+point. For \(A=k^4,B=(k+1)^4\), \((B-A)/A\le15/k\) and
+\(\sqrt y\le4k^2\). These give both estimates.
+\end{proof}
+
+Let \(h_k(y)\) be the continuous nodal hat of height one at \(x_k\),
+affine in \(1/y\) on each adjacent cell and zero outside them. At \(k=1\)
+there is only a right cell. Put \(p_k(\sigma)=\int_1^\infty h_k(y)y^{-\sigma}\,dy\).
+These nonnegative hats sum to one. For \(\sigma\ge u>1/2\),
+\[
+ 0\le p_k(\sigma)\le p_k(u)\ll_u k^{3-4u}.
+\]
+Indeed for \(k\ge2\) the support has length \(O(k^3)\), and its left
+endpoint is at least \(k^4/16\).
+
+\begin{theorem}[Summable sampled mass]\label{thm:sampled-mass}
+For every \(u>1/2\) both series
+\[
+ \sum_{k\ge1} k^{3-4u}R(x_k)_+,\qquad
+ \sum_{k\ge1} k^{3-4u}(W_k)_+
+\]
+converge. In particular the actual determinant satisfies
+\begin{equation}\label{eq:sampled-abel}
+ \lim_{\sigma\downarrow u}(\sigma-u)
+      \sum_{k\ge1}p_k(\sigma)(W_k)_+=0 .
+\end{equation}
+The same limit holds for upper errors added at the nodes whose absolute
+values \(e_k\) satisfy \(\sum_{k\ge1}k^{3-4u}e_k<\infty\).
+\end{theorem}
+\begin{proof}
+Choose \(0<\eta<u-1/2\). Lemma~\ref{lem:exp} with \(\beta=1/2+\eta\)
+gives \(R(x_k)_+\le k^{-2+4\eta}\) eventually. The exponent
+\(1-4u+4\eta\) is less than \(-1\).
+Taking a positive part changes the error in \eqref{eq:node-error} by at
+most its absolute value. Its weighted majorant is
+\(O(k^{3-4u-8+4\delta})\), which is summable. The bound for \(p_k\)
+now gives a finite uniform majorant as \(\sigma\downarrow u\);
+multiplication by \(\sigma-u\) proves the limit and the error assertion.
+\end{proof}
+
+\begin{proposition}[Mass forced by an order difference]\label{prop:sampled-residue}
+Let \(1/2<u<1,\ \rho=u+i\gamma\), and suppose
+\(B_{q,d}(x)\le B_q(x)\) for \(u\le x<1\). Define
+\(C_z=(B_q(z)-B_{q,d}(z))/(\phi z(1-z))\) in the strip. With the
+normalization \eqref{eq:node-error} one has
+\[
+ \liminf_{\sigma\downarrow u}(\sigma-u)
+      \sum_{k\ge1}p_k(\sigma)(W_k)_+
+ \ \ge\ \frac{C_u+|C_\rho|}{2}.
+\]
+\end{proposition}
+\begin{proof}
+Work first with \(P(\sigma)=\int_1^\infty R(y)_+y^{-\sigma}\,dy\).
+If this is infinite on a right neighborhood of \(u\), the corresponding
+lower bound on \(P\) holds at once. Otherwise monotonicity gives
+absolute convergence in \(\Re z>u\), defining a holomorphic transform
+\(P(z)\). Let \(F(z)\) be the meromorphic transform of \(R\) computed in
+Lemma~\ref{lem:order}. The transform \(Q(z)\) of \((-R)_+\) equals
+\(P-F\) on \(\Re z>1\). Both parts converge there since
+\(|R(y)|\ll_{d,q}1+\log^2(2y)\).
+If the real convergence abscissa of \(Q\) were \(a>u\), it would be
+at most one. By the positive-integral argument of
+Section~\ref{app:orders}, it must be a singularity. At \(1\) the transform
+\(F\) is regular. At \(u<a<1\) the only possible singularity is a simple
+pole of residue \(-C_a\le0\), whereas a positive integral approaching a
+simple pole from the right has positive residue. Hence both integrals
+converge for \(\Re z>u\). The triangle inequality yields
+\[
+ |F(\sigma+i\gamma)|\le P(\sigma)+Q(\sigma)=2P(\sigma)-F(\sigma).
+\]
+Multiplying by \(\sigma-u\) and using the two Laurent expansions proves
+the lower bound for \(P\), also for \(\gamma=0\).
+Proposition~\ref{prop:fourth-interpolation} gives
+\(R(y)_+\le\sum_k h_k(y)R(x_k)_++O_q(y^{-1/2})\).
+The interpolation error has uniformly bounded integral against
+\(y^{-\sigma}\) for \(\sigma\ge u\). Tonelli's theorem and
+\eqref{eq:node-error} therefore give
+\(P(\sigma)\le\sum_kp_k(\sigma)(W_k)_++O_{d,q,\alpha,\delta,u}(1)\).
+This also covers the divergent case above.
+\end{proof}
+
+For a prospective zero choose \(q,d\) exactly as in the proof of
+Theorem~\ref{thm:nonvanishing}. The selector gives \(B_{q,d}(\rho)=0\)
+and the required real-axis sign. A base zero would give \(B_q(\rho)\ge1\),
+so the lower bound would be at least \(1/(2\phi|\rho(1-\rho)|)>0\).
+Thus the strictly weaker requirement that the left side lie below this
+threshold suffices for the contradiction. Theorem~\ref{thm:sampled-mass}
+proves the stronger zero limit from the determinant. This argument tests
+only \(\lfloor X^{1/4}\rfloor\) cutoffs up to \(X\); it covers real zeros
+and repeated zeros without a spacing assumption.
+
+\subsection*{Which prime powers contribute to the sampled mass?}
+For \(p\ne d\), even powers have weight zero. At first powers \(p\ne d\)
+the weight is \(2\log p\) precisely at \(p\equiv1\bmod q\) with
+\((p/d)=-1\). Let \(R^{(1)}\) keep these primes only, and subtract
+\(\Re G_{d,q}(1)-\sum_{n}\lambda^*(n)/n\) as its constant, where
+\(\lambda^*\) is the discarded weight. Then
+\[
+ |R(y)-R^{(1)}(y)|\ll_d y^{-2/3}+y^{-1}\log(2y).
+\]
+Indeed the Chebyshev estimate used in \eqref{eq:rounding-calc} bounds the
+mass of powers of exponent at least three up to \(y\) by
+\(O(y^{1/3}+y^{1/4}\log(2y))=O(y^{1/3})\).
+The powers of \(d\) contribute \(O(\log(2y))\).
+With \(A_*(y)=\sum_{n\le y}\lambda^*(n)\), the centered difference
+is \(-A_*(y)/y-\sum_{n>y}\lambda^*(n)/n\). Partial summation proves
+the estimate, including convergence of the centering constant. It gives
+the same sampled Abel limit after passing to the positive part.

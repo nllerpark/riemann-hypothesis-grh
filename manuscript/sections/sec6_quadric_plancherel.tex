@@ -1,0 +1,163 @@
+\section{Valuation tuples and the noncompact mass of one orbit}
+\label{sec:single-orbit-shells}
+
+Let $S$ be an admissible filling over $E$ of Bessel shape $\mathfrak{s} = (\varrho, \kappa)$, with frame size $n = \varrho + 1$, middle rank $k = |\kappa|$, and full Bessel rank $r = k + 2\varrho + 1$. Fix an unselected CM star-orbit $U = \{w, \bar{w}\}$ ($\#U \le 2$), write $A = \prod_{u \in U} E_u$ and $\OO_U = \prod_{u \in U} \OO_u$, and equip $A$ with normalized additive Haar measure $\vol(\OO_U) = 1$. Let $F_0$ be large-lattice place data on $U$ with middle index type of cardinality $k - (6\varrho + 13)$ and floor parameter $m_0 + 1 = 3\varrho + 6$, and let $G_U = \mathrm{U}(J_{\mathrm{split}})(A)$.
+
+\subsection*{Away-level congruence group and nonunit volume}
+Away from the selected places of $S$ and their conjugates, the local level unit $g_U$ of $F_0$ lies in $\OO_U^\times$. Consequently, for $x \in G_U \cap \mathrm{GL}(\OO_U)$, integrality of $g_U^{-1}(x - I)$ is automatic, so the principal congruence subgroup coincides with the full integral unitary subgroup. Thus
+\[
+  K_U(g_U) = K_U := G_U \cap \mathrm{GL}(\OO_U).
+\]
+The compact Bessel identity on the congruence subgroup now gives the compact integral \(\mu_U(K_U)^2\mu_U(C_U)=\mu_U(K_U)^3\), where \(C_U=K_U(g_U)\). We use this integrated identity with its original measure.
+
+\begin{lemma}[Nonunit volume on a single star-orbit]\label{lem:nonunits-vol}
+Let $U = \{w, \bar{w}\}$ be a CM star-orbit with residue cardinality $q_w \ge 4096$, and put $Q := q_w / 2 \ge 2048$. Then $Q \ge 2$ and
+\[
+  \vol(\OO_U \setminus \OO_U^\times) \le \frac{2}{q_w} = Q^{-1}.
+\]
+In particular, every unit $c \in A^\times \cap \OO_U$ with $c^{-1} \notin \OO_U$ satisfies $|c|_U \le Q^{-1}$.
+\end{lemma}
+
+\begin{proof}
+Almost every element of $\OO_U$ belongs to $A^\times$. Any $y \in (A^\times \cap \OO_U) \setminus \OO_U^\times$ has $y_u\in\varpi_u\OO_u$ at some $u\in U$, meaning $\varpi_u^{-1} y_u \in \OO_u$ for a uniformizer $\varpi_u$ of $E_u$. Because $q_{\bar{w}} = q_w$, each inverse image of the residue-zero class $\{x \in \OO_U : \varpi_u^{-1} x_u \in \OO_u\}$ has Haar measure $q_u^{-1} = q_w^{-1}$. Since $\#U \le 2$, union bound gives $\vol(\OO_U \setminus \OO_U^\times) \le \#U \cdot q_w^{-1} \le 2/q_w = Q^{-1}$. If $c \in A^\times \cap \OO_U$ has $c^{-1} \notin \OO_U$, then $c\OO_U \subseteq \OO_U \setminus \OO_U^\times$, so $|c|_U = \vol(c\OO_U) \le Q^{-1}$.
+\end{proof}
+
+\subsection*{Valuation-tuple shell certificate}
+For $x \in \mathrm{Positions}(F_0)$, the common denominators in $\OO_U$ of $1$ and the entries of $g_U^{-1}(x - I)$ form a principal ideal $J_x = c\OO_U$ ($c \in A^\times \cap \OO_U$) of finite quotient cardinality $[\OO_U : J_x] = |c|_U^{-1} \ge 1$. For each integer $t \ge 0$, define the active dyadic shell on $U$ by restricting to nonempty ideal shells:
+\[
+  \mathcal{S}_t^{\mathrm{orb}}(F_0) := \bigcup_{\substack{J \triangleleft \OO_U : \, \mathrm{Shell}_{F_0}(J) \neq \emptyset \\ \lceil \log_2 [\OO_U : J] \rceil = t}} \mathrm{Shell}_{F_0}(J).
+\]
+Recall that for a gauge $\Gamma$ on $F_0$ of loss $\Lambda(\Gamma) \ge 2$, heads $p, q$ of length $j \le \varrho$, and cut Bessel vector $W$, a set $\mathcal{S} \subseteq G_U$ is a certified shell of height $H \ge 1$ if (i) $\mathcal{S}$ is covered by the position balls of at most $2 H^{9n}$ gauges $\Gamma'$ satisfying $\Lambda(\Gamma') \le \Lambda(\Gamma) H^2$, and (ii) whenever $x \in \mathcal{S}$, $\sigma \in (0,1)$, and $\Lambda(\Gamma)^{1200 n^2} \le \sigma^{400 n^2} H$, every active point at $x$ possesses a floor vector of depth at least $\sigma^{-2}$ after floor $j$.
+
+\begin{theorem}[Single-orbit valuation-tuple shell certificate]\label{thm:single-orbit-shell}
+Let $U = \{w, \bar{w}\}$ satisfy $q_w \ge 4096$, and let $K_U(g_U) \le Z \le K_U$ be an intermediate subgroup for $F_0$. For every self-adjoint scale $\alpha \in A^\times \cap \OO_U$, gauge $\Gamma = \mathrm{gauge}(\alpha)$, index $j \le \varrho$, and $\Gamma$-heads $p, q$ of length $j$ (with $g_U^{-1} \text{ in the unit ball of }\Gamma$ if $j \neq 0$), each $\mathcal{S}_t^{\mathrm{orb}}(F_0)$ ($t \ge 0$) is a certified shell of height $2^t$ without any ideal-zeta assumption.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal{A}_t$ be the set of ideals $J \triangleleft \OO_U$ with $\mathrm{Shell}_{F_0}(J) \neq \emptyset$ and $1 \le [\OO_U : J] \le 2^t$. Picking a point in $\mathrm{Shell}_{F_0}(J)$ furnishes a generator $c_J \in A^\times \cap \OO_U$ with $[\OO_U : J] = |c_J|_U^{-1}$ and
+\[
+  J = \bigl\{ \varepsilon \in \OO_U : c_J^{-1} \varepsilon \in \OO_U \bigr\}.
+\]
+At each \(u\in U\) write \((c_J)_u=\pi_u^{k_J(u)}\epsilon_u\) with \(\epsilon_u\in\mathcal O_u^\times\). The integer \(k_J(u)\ge0\) depends only on the component ideal \(J_u\). Since $q_u = q_w$, the local norm is $\|(c_J)_u\|_u = q_w^{-k_J(u)}$, giving the exact integer factorization
+\[
+  [\OO_U : J] = |c_J|_U^{-1} = \prod_{u \in U} \|(c_J)_u\|_u^{-1} = \prod_{u \in U} q_w^{k_J(u)}.
+\]
+Because $q_w \ge 4096 \ge 2$ and every factor $q_w^{k_J(u)} \ge 1$, the bound $[\OO_U : J] \le 2^t$ forces
+\[
+  2^{k_J(u)} \le q_w^{k_J(u)} \le \prod_{u' \in U} q_w^{k_J(u')} = [\OO_U : J] \le 2^t \implies k_J(u) \le t
+\]
+for every $u \in U$. We thus obtain a well-defined map $\varphi : \mathcal{A}_t \to \{0, 1, \dots, t\}^U$, $J \mapsto k_J$. If $\varphi(J_1) = \varphi(J_2)$, then the two local generators differ by a unit at every \(u\in U\), whence $c_{J_1}^{-1} \varepsilon \in \OO_U \Leftrightarrow c_{J_2}^{-1} \varepsilon \in \OO_U$ for every $\varepsilon \in A$, so $J_1 = J_2$. By injectivity of $\varphi$ and $\#U \le 2$, $\mathcal{A}_t$ is finite with
+\[
+  \#\mathcal{A}_t \le (t + 1)^{\#U} \le (t + 1)^2 \le 2 \cdot (2^t)^2 \le 2 \cdot (2^t)^{9n} \qquad (n \ge 1).
+\]
+For an active \(J=c\OO_U\), take the gauge with scale \(\bar c c\).
+For any \(x\) on this ideal shell every entry of \(c(x-I)/g_U\)
+is integral by the defining property of \(J\). Multiplication by
+the integral element \(\bar c\) gives size index one in the new
+gauge. Its loss is \(2/|c|_U^2=2[\OO_U:J]^2\). Thus for each
+\(J\in\mathcal A_t\) we obtain a gauge $\Gamma_J$ whose position ball covers $\mathrm{Shell}_{F_0}(J)$ with loss $\Lambda(\Gamma_J) \le \Lambda(\Gamma)[\OO_U : J]^2 \le \Lambda(\Gamma)(2^t)^2$. Taking the image of the active ideals in the set of gauges can only decrease cardinality. Finally, for $x \in \mathrm{Shell}_{F_0}(J)$ with $\lceil \log_2 [\OO_U : J] \rceil = t$, one has $2^t \le 2[\OO_U : J]$, so one factor of $\Lambda(\Gamma) \ge 2$ turns $\Lambda(\Gamma)^{1200 n^2} \le \sigma^{400 n^2} 2^t$ into $\Lambda(\Gamma)^{990 n^2} \le \sigma^{400 n^2}[\OO_U : J]$, as required in the following argument.
+
+Fix an active \(y\), so the Bessel pairing at \(y,yx\) is nonzero
+and both translated heads are near. Let \(\mathfrak d_i\) be the
+ideal of pairings with \(e_i\) of vectors stable for these two
+positions, namely the possible \(e_i^*\)-coordinates of common
+lifts on floor \(i\). Integrality in the two frames and the level
+condition are lattice conditions on the vector and its correction.
+Eliminating the earlier coordinates and taking the image in one
+coordinate yields a fractional ideal in each local DVR. The
+integral box representative of \(y\) makes this image integral.
+Write \(\mathfrak d_i=d_i\OO_U\), so its volume is \(|d_i|_U\);
+its reciprocal is the depth. If every \(i\ge j\) had
+\(|d_i|_U>\sigma^2\), then
+\[
+ C=\prod_{j\le i<\varrho}d_i\bar d_i,\qquad
+ |C|_U\ge\sigma^{4n}
+\]
+would be integral, self-adjoint and divisible by each of these
+generators. In the gauge of scale \(\alpha^{10n}C\) their inverses
+have size one. The earlier floors have the same bound there from
+the two adapted heads, whose earlier inverse coordinates have size
+\(10n\) in the original gauge. The short dual obtained by dividing
+a stable lift by its generator has size index \(5\). On the last
+quotient the two integral representatives differ at index \(9\).
+Lifting across a hyperbolic plane with these duals adds
+\(4\cdot5+12\) to the comparison index, hence on the whole space
+\(9+32\varrho\le99n\) suffices. In particular
+\((\alpha^{10n}C)^{99n}\) clears every entry of \((x-I)/g_U\).
+It is divisible by \(c\) by definition of \(J\). Taking moduli
+and using \(\Lambda=2/|\alpha|_U\) gives
+\[
+ \sigma^{396n^2}\le |C|_U^{99n}
+ \le |c|_U\Lambda^{990n^2}\le \sigma^{400n^2}.
+\]
+This contradicts \(0<\sigma<1\). Thus some floor \(i\ge j\) has
+depth at least \(\sigma^{-2}\) at the specified active point.
+\end{proof}
+
+\begin{remark}[Where the single-orbit argument enters]
+For a conjugation-fixed place the tuple has one coordinate; for a split pair it has two. The index bound restricts the sum of these coordinates, so counting the whole box already allows tuples that need not occur. The proof uses its cardinality only to meet the cover bound \(2H^{9n}\). This replaces the multi-place ideal count on the unselected orbit. Proposition~\ref{prop:complement} below then obtains the complement estimate by integrating over these very shells. Each ideal uses the same gauge comparison and deep-vector test. Section~\ref{app:local} supplies the integral bound on its position ball. The uniform Euler estimate of Section~\ref{sec:euler-supply} still has its separate use elsewhere in the argument.
+\end{remark}
+
+\subsection*{Integration of the shell majorant}
+Section~\ref{app:local} gives the two single-frame inequalities, the change in the quotient measure, and the cancellation of the head moduli before summing over any denominator ideals. We apply the resulting estimate separately on each ball of the cover.
+We give the analytic input from the two-frame calculation in the form used by the summation. At floor \(j\), let \(D_j\) be the head density, \(W_Z\) the cut Bessel vector, \(B_j\) its nonnegative form majorant and \(P_j(x)\) the weighted product of the two squared frame responses for the chosen heads. Denote the volume exponent by \(s_v\), the gauge loss by \(\Lambda\ge2\), and the shell normalization by \(N_Z\). Here \(N_Z\le\mathcal M(Z)\), the intermediate-group mass ratio, by the pairing-norm bound. If \(f\le B_j\) and \(e<1\), the gain required on positions is the pointwise estimate
+\[
+                  f(x)^2\le (e^{s_v})^2P_j(x).
+\]
+For \(e\ge1\) the majorant supplies the unit-gain estimate with the floor mass constant. These conditions specify how a statement about vectors becomes a statement about integration.
+
+\begin{lemma}[Summation of the certified shells]\label{lem:int-shell}
+Put \(V=2^{99(13n)}\). For \(m_0<9n,\ j\le\varrho,\ r_0+10^8n^4\le k\), the above hypotheses on the fixed heads, gauge, and majorant give
+\[
+      D_j\int_{G_U}f\,d\mu_U
+        \le \min(1,e)^{r_0}\mathcal M(Z)\Lambda^{10^9n^4}.
+\]
+\end{lemma}
+\begin{proof}
+Every point with \(f(x)>0\) lies in the positions: otherwise \(B_j(x)=0\). Its denominator ideal has finite positive index, so \(x\) belongs to the active shell with \(t=\lceil\log_2[\OO_U:J_x]\rceil\). Hence these shells cover the support, even if we use only subadditivity in integrating over them.
+
+The valuation-tuple count above changes the number of denominator ideals to be summed. On each ball use the fixed-position estimate of Section~\ref{app:local}, with its original measured product and head moduli. The two-frame inequality on the certified shell, for \(H=2^t\) and \(e'=\min(1,e)\), gives
+\[
+ D_j\int_{\mathcal S_t^{\rm orb}} f\,d\mu_U
+  \le H^{-1}V(e')^{r_0}\Lambda^{3\cdot10^8n^4}N_Z
+ \quad\text{if}\quad 9\cdot10^7 n^4+r_0\le s_v .
+\]
+It uses the head hypothesis on both frames, the cut property of \(W_Z\), the certified cover and deep-vector property of Theorem~\ref{thm:single-orbit-shell}, and a unit-scale floor mass bounded by \(V\). In the single-position-ball inequality Cauchy--Schwarz separates the two frame responses and the one-frame bound prices each norm. Summing over the at most \(2H^{9n}\) gauges gives the preliminary factor \(\Lambda^{2\cdot10^6n^3}H^{10^5n^2}\). On a remote shell \(H>\Lambda^{2400n^2}\), put \(\tau=H^{-1/(800n^2)}\). Then \(\tau^{400n^2}H=H^{1/2}>\Lambda^{1200n^2}\). The certified deep vector supplies the additional power \(\tau^{s_v}\). The inverse-height inequality above is the single-position-ball estimate summed with this decay and the pointwise gain. Its volume-exponent requirement follows from the rank reserve and the free-index dimension in these place data. The choice \(V\ge1\) also allows \(V e^{s_v}\) in the pointwise bound if \(e<1\).
+
+No cancellation between shells is used. Sum \(H^{-1}=2^{-t}\) over \(t\ge0\), obtaining \(2\). Absorb \(2\) in \(\Lambda^{10^8 n^4}\) and \(V=2^{1287n}\) in \(\Lambda^{1287n}\). Since \(1287n+4\cdot10^8n^4\le10^9n^4\) for \(n\ge1\), the asserted inequality follows on replacing \(N_Z\) by \(\mathcal M(Z)\).
+\end{proof}
+
+\begin{proposition}[Complement at floor zero]\label{prop:complement}
+If \(t_0+2\cdot10^9n^4\le k\), \(Q\ge2\), and every integral \(c\in A^\times\) with nonintegral inverse has modulus at most \(1/Q\), then
+\[
+       \int_{G_U\setminus C_U} B_0(x)\,d\mu_U(x)
+               \le Q^{-t_0}\mathcal M(Z).
+\]
+\end{proposition}
+\begin{proof}
+Use the unit gauge, \(j=0\), and both heads equal to one. The density is one and the loss is two. Apply Lemma~\ref{lem:int-shell} to \(f={\bf1}_{C_U^c}B_0\). On \(C_U\) its square is zero. Outside \(C_U\), a position has a deep vector by the modulus hypothesis, and the two-frame pointwise inequality gives the gain \(e=Q^{-1}\). Put \(N_0=10^9n^4\) and \(r_0=t_0+N_0\); the required reserve holds. The indicator integrates to the set integral because \(C_U\) is measurable. The right side is
+\(Q^{-t_0}\mathcal M(Z)(2/Q)^{N_0}\), which is at most the stated bound.
+\end{proof}
+
+\subsection*{Measured unselected orbit}
+We now evaluate the concrete tail at an unselected star-orbit of an admissible filling.
+
+\begin{theorem}[Unselected single-orbit $L^2$ bound]\label{thm:measured-orbit}
+Let $S$ be an admissible filling satisfying $b^{10} \le 2^\varrho$ and $b \ge 1000$. For every unselected star-orbit $U = \{w, \bar{w}\}$ and compatible place data $F_0$ on $U$, the integral unitary group $K_U$ satisfies
+\[
+  \mathcal{I}_{F_0}(K_U) \le \left( \int_{K_U} \left| \int_{K_U} \chi_{g_U}(y x y^{-1})\, d\mu_U(y) \right|^2 d\mu_U(x) \right) \left( 1 + b^{-101} p(w)^{-2} \right),
+\]
+where $p(w)$ denotes the least prime factor of $q_w$.
+\end{theorem}
+
+\begin{proof}
+By the away-level identity and Lemma~\ref{lem:nonunits-vol}, $K_U(g_U) = K_U$, the compact integral over $K_U$ equals $\mu_U(K_U)^3$, and $Q = q_w / 2 \ge 2048$ bounds nonunit moduli by $Q^{-1}$. Set $t_0 := n + 11\varrho + 2$. Since $t_0 \le 14 n \le 14 n^4$, the polynomial rank chain $10^{10} n^4 \le n^6 \le 3n^6 + 12 \le \tfrac{1}{2} n^7 \le k$ implies $t_0 + 2 \cdot 10^9 n^4 \le k$. For clarity, let \(u_F\) denote the unipotent mass in the filling. The frame pairing at floor zero gives the pointwise comparison
+\(|A_{K_U}(x)|^2\le B_0(x)u_F^2\). Its normalization satisfies
+\(\mathcal M(K_U)u_F^2=\mu_U(K_U)\mu_U(C_U)\). Apply Proposition~\ref{prop:complement} with \(Q=q_w/2\), justified by Lemma~\ref{lem:nonunits-vol}, then multiply by \(u_F^2\). This gives the complement bound \(Q^{-t_0}\mu_U(K_U)^2\).
+
+Next, compact volume lower bounds give $\mu_U(K_U) \ge 2^{-n} \ge Q^{-n}$. Since $b \ge 1000$, one has $4 \le b^9$, whence $4 b^{101} \le b^9 b^{101} = (b^{10})^{11} \le (2^\varrho)^{11} = 2^{11\varrho}$, so $Q^{-11\varrho} \le 2^{-11\varrho} \le \tfrac{1}{4} b^{-101}$. Meanwhile $Q^{-2} = 4 q_w^{-2} \le 4 p(w)^{-2}$. Multiplying gives
+\[
+  Q^{-t_0} = Q^{-n} Q^{-11\varrho} Q^{-2} \le \mu_U(K_U) \cdot b^{-101} p(w)^{-2},
+\]
+and adding the main term on $K_U$ yields $\mathcal{I}_{F_0}(K_U) \le \mu_U(K_U)^3(1 + b^{-101}p(w)^{-2})$.
+\end{proof}

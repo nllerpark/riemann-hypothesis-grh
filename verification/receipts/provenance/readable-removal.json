@@ -1,0 +1,16 @@
+{
+  "case": "readable",
+  "producer": "New.Reduction.OneSidedBound",
+  "consumer": "Main",
+  "deleted": "grh",
+  "producer_source_sha256": "125f8fca0ff5e6e10da9a61c4ce0ad00b8ab42d7ebbafb9853ab4e6c22ba1004",
+  "consumer_source_sha256": "40da180aea415129d3f2c2f374c6ba4606be91a199871efc84a1d19a67a17c6d",
+  "edited_source_sha256": "9a1184a43772415ec47f5468d7a36c5bcb827f435e14cc72e4934f13056f81e7",
+  "producer_exit": 0,
+  "consumer_exit": 1,
+  "diagnostic": [
+    "Main.lean:5:72: error(lean.unknownIdentifier): Unknown identifier `New.grh`",
+    "Main.lean:13:79: error(lean.unknownIdentifier): Unknown identifier `New.grh`",
+    "Main.lean:17:74: error(lean.unknownIdentifier): Unknown identifier `New.grh`"
+  ]
+}

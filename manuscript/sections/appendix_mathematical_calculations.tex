@@ -1,0 +1,35 @@
+\section{Choosing the occupied columns}\label{sec:translates}
+\subsection*{Centered selection and the stopping rule}
+For Hilbert--Schmidt operators the scalar direction and the traceless response are orthogonal; in the SPADES framework \cite[Theorem~3.1]{parkspades}, this characterizes the response-preserving subspace for self-adjoint tests. Here the observable is explicitly the overlap with an occupied projection. Its arithmetic stopping bound follows below from its actual group mean and variance. We apply it to the group average of the actual Poincaré columns. Its mean and second moment were bounded on the same datum in Proposition~\ref{prop:common-map}. We use the centered projection while the missing dimension is large and an uncentered estimate near the stopping threshold.
+In the current application \(v=x^{-63}\). Fix the allowable missing fraction at \(z=v\) for both comparisons. The mixed stopping rule admits \(e=z/4\), and the actual energy error comes from Proposition~\ref{prop:common-map}.
+For \(z=v\), the calculation below gives the normalized cost \(66\log x\) on that same family of translates.
+
+Here is the selection argument with the loss on a proper subspace retained. Write \(u=s_0,\ D=D_0,\ e=v/4,\ q'=u/D\). Compress the positive group average \(C\) of the finite trace identity to the range of \(E_0\), and call the resulting operator \(C_0\). Its trace is at least \((1-e)u\) by~\eqref{eq:near} on the whole source and commutation with the group action. Compression does not increase the Hilbert--Schmidt norm. Therefore~\eqref{eq:mixed} gives
+\begin{equation}\label{eq:select-center}
+ \operatorname{tr} C_0^2\le (1+e)u^2/D,\quad
+ \operatorname{tr} C_0\le u\sqrt{1+e},\quad
+ \|C_0-(u/D)I\|_{\rm HS}^2\le 3eu^2/D.
+\end{equation}
+Indeed \(\operatorname{tr}(C_0-(u/D)I)^2
+=\operatorname{tr} C_0^2-2(u/D)\operatorname{tr} C_0+u^2/D\);
+the upper bound on the second moment and the lower bound on the
+first give \(((1+e)-2(1-e)+1)u^2/D\).
+Let the occupied space have projection \(P\) and dimension \(\alpha D\); set \(y=1-\alpha\). Some translate has squared projected norm at most its mean \(\operatorname{tr}(PC_0)\). On the preimage of the occupied space under that translated map, projecting onto the occupied space is the identity on the image. Applying~\eqref{eq:near} to this preimage bounds its dimension by \(\operatorname{tr}(PC_0)+eu\). Write \(P=\alpha I+(P-\alpha I)\); since the second summand has trace zero and squared norm \(D\alpha y\), the normalized preimage dimension is at most
+\[
+        \alpha\sqrt{1+e}+\sqrt{3e\alpha y}+e .
+\]
+To see that the dimension estimate buys actual new columns, denote
+the selected map by \(A_g=E_0\rho_\Gamma(g)\Pi\).
+Its preimage of the occupied space is precisely
+\(\ker((1-P)A_g)\). The dimension of the image in the quotient by
+the occupied space is therefore \(u-\dim\ker((1-P)A_g)\).
+If \(y_{\rm new}\) is the next missing fraction, then
+\[
+ D(y-y_{\rm new})=u-\dim\ker((1-P)A_g).
+\]
+This uses one translate for both the loss estimate and the rank
+increment. When \(y>32768v\), use \(\sqrt{1+e}\le1+e/2\) and \(e/y<1/131072\). The excess above \(\alpha\), divided by \(y\), is at most \(3/(2\cdot131072)+\sqrt{3/131072}<3/400\). Adjoining this translate therefore contracts the missing dimension by a factor at most \(1-(397/400)q'\).
+
+For the final steps use the uncentered inequality
+\(\operatorname{tr}(PC_0)/u\le\sqrt{\alpha(1+e)}\le(\alpha+1+e)/2\).
+The preimage share is now at most \(1-y/2+3e/2\). As long as \(y>15v/16\), the codimension of the preimage is at least \(yu/10\), so adjoining the translate contracts by a factor at most \(1-q'/10\). These statements include the case in which the first translate already reaches the stopping threshold. For each positive rate \(z<1\) one has \((1-z)^j\le e^{-jz}\); a rate at least one ends that phase immediately whenever a step is possible. Thus the first phase takes at most \(\lceil\log(v^{-1})/((397/400)q')\rceil\) steps and the second at most \(\lceil10\log(65536)/q'\rceil\). Indeed \(32768/65536=1/2<15/16\). At the zero occupied space the kernel dimension is at most \(eu\), so \(D\ge(1-e)u\) and \(q'\le2\). The two roundings add at most \(2q'\le4\) to normalized cost, and \(\log(65536)\le16\). Hence the number of translates times \(q'\) is at most \(63(400/397)\log x+164\le66\log x\) for \(\log x\ge1000\). The stopping deficiency is \(15v/16\) of the full target. Restricting one translate to the ramified source can remove at most \(ub^{-8}\) image dimensions. In target units all selected translates therefore cost an additional \(66b^{-8}\log x\le v/16\). The occupied ramified columns have rank at least \((1-v)D\), at the same translate cost.

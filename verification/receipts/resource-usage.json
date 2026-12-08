@@ -1,0 +1,20 @@
+{
+  "command": "/usr/bin/time -l bash ./verify.sh",
+  "date_kst": "2026-12-08",
+  "host_platform": "arm64-apple-darwin24.6.0",
+  "toolchain": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "stage_seconds": {
+    "lake_build_grh": 1807,
+    "leanchecker": 19,
+    "leanexport": 171.694,
+    "con_ron_verified": 109.084
+  },
+  "total_wall_seconds": 2239.23,
+  "user_cpu_seconds": 15472.71,
+  "sys_cpu_seconds": 21975.04,
+  "max_resident_set_size_bytes": 16460742656,
+  "page_reclaims": 589357448,
+  "page_faults": 117232,
+  "swaps": 0,
+  "exit_code": 0
+}

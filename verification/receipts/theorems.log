@@ -1,0 +1,77 @@
+theorem OrbitalMasses.riemannHypothesis : RiemannHypothesis :=
+OrbitalMasses.Nonvanishing.rh
+theorem OrbitalMasses.generalizedRiemannHypothesis : DirichletLZerosOnLine :=
+OrbitalMasses.Nonvanishing.grh
+def RiemannHypothesis : Prop :=
+∀ (s : ℂ), riemannZeta s = 0 → (¬∃ n, s = -2 * (↑n + 1)) → s ≠ 1 → s.re = 1 / 2
+def DirichletLZerosOnLine : Prop :=
+∀ (N : ℕ) [inst : NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
+  0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2
+'OrbitalMasses.generalizedRiemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitalMasses.riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+@New.Data.exists_colengthDvd_gaugeLe_compositeLift : ∀ {P : New.Parameters} {D : New.Data P} {p : ℕ}
+  [hp : Fact (Nat.Prime p)] [inst : New.PadicPlace p],
+  ∃ l S,
+    ↑l ≤ D.allowedLoss p * ↑(Module.finrank ℂ ↥D.SourceForm) ∧
+      New.ColengthDvd New.Data.integralSourceForms S (↑p ^ l) ∧
+        ∀ (ϑ : D.Twist) (Ψ : New.Data.Translations →₀ ℂ),
+          New.Data.IsChainDatum ϑ Ψ →
+            p.Coprime ϑ.normQ →
+              ∀ φ ∈ S,
+                φ ∈ D.ramifiedSourceForms →
+                  New.GaugeLe 1 (↑p ^ (D.allowedLoss p - D.gain p)) (New.Data.compositeLift ϑ.toTameChar Ψ φ)
+@New.Data.exists_err_gaugeLe_compositeLift : ∀ {P : New.Parameters} (D : New.Data P),
+  ∃ err,
+    (∀ (p : ℕ), 0 ≤ err p) ∧
+      (∀ (p : ℕ), p ≠ D.N → (New.chiK P.d) ↑p = 1 ∨ D.x₁ ≤ ↑p → err p = 0) ∧
+        (∀ (U : Finset ℕ), ∑ p ∈ U, err p * Real.log ↑p ≤ D.errorUnit) ∧
+          ∀ (p : ℕ) [inst : Fact (Nat.Prime p)] [inst_1 : New.PadicPlace p],
+            ∃ l S,
+              ↑l ≤ err p * ↑(Module.finrank ℂ ↥D.SourceForm) ∧
+                S ≤ New.Data.integralSourceForms ⊓ Submodule.restrictScalars (↥New.embValRing) D.ramifiedSourceForms ∧
+                  New.ColengthDvd
+                      (New.Data.integralSourceForms ⊓ Submodule.restrictScalars (↥New.embValRing) D.ramifiedSourceForms)
+                      S (↑p ^ l) ∧
+                    ∀ (ϑ : D.Twist) (Ψ : New.Data.Translations →₀ ℂ),
+                      New.Data.IsChainDatum ϑ Ψ →
+                        p.Coprime ϑ.normQ →
+                          ∀ φ ∈ S, New.GaugeLe 1 (↑p ^ (err p - D.gain p)) (New.Data.compositeLift ϑ.toTameChar Ψ φ)
+@New.Selmer.normLength_dualDefect_le_of_isSummandClass : ∀ {P : New.Parameters} {ℓ : ℕ} {Γ : Type} {D : New.Data P}
+  [hp : New.ThePrime ℓ] [inst : New.PadicIso ℓ] [inst_1 : Group Γ] [𝒥 : New.Period.OverGp Γ ℓ]
+  [inst_2 : TopologicalSpace Γ] {e : D.E →+* PadicAlgCl ℓ} {r t : ℕ} {J : (D.E →+* ℂ) → Multiset ℤ},
+  New.Selmer.IsMainSummandWeights D r t J →
+    New.Selmer.IsCompletionGroup e New.Period.toGp →
+      ∀ᶠ (O : New.CoeffRing ℓ) in Filter.atTop,
+        ∀ {L : Option (Fin t) → New.Lift.GalLattice (↥↑O) Γ} {F : Filter Γ} {K : Γ → Polynomial ↥↑O → Prop}
+          {U : (↥↑O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) → Finset ℤ},
+          New.Selmer.IsSummandClass D r (fun g => J (New.Selmer.complexEmbeddingOf e g)) L F K U →
+            ∀ (c : Option (Fin t)),
+              New.Lift.InClass F K U (L c) →
+                New.CoeffRing.normLength (New.Lift.dualDefect (New.Lift.InClass F K U) (L c).tateDual) ≤
+                  ↑New.Period.toGp.range.index *
+                    ↑(↑(Module.finrank (↥↑O) (L c).Carrier) *
+                        (New.Selmer.defectBound D ℓ / ↑(if c = none then 1 else D.t)))
+@New.Selmer.summand_defect_le_at_place : ∀ {P : New.Parameters} {ℓ : ℕ} {Γ : Type} {D : New.Data P}
+  [hp : New.ThePrime ℓ] [inst : New.PadicIso ℓ] [inst_1 : Group Γ] [𝒥 : New.Period.OverGp Γ ℓ]
+  [inst_2 : TopologicalSpace Γ] {e : D.E →+* PadicAlgCl ℓ} {r t : ℕ} {J : (D.E →+* ℂ) → Multiset ℤ},
+  New.Selmer.IsMainSummandWeights D r t J →
+    New.Selmer.IsCompletionGroup e New.Period.toGp →
+      ∀ᶠ (O : New.CoeffRing ℓ) in Filter.atTop,
+        ∀ {L : Option (Fin t) → New.Lift.GalLattice (↥↑O) Γ} {F : Filter Γ} {K : Γ → Polynomial ↥↑O → Prop}
+          {U : (↥↑O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) → Finset ℤ},
+          (∃ n,
+                ℓ = D.levelPrime n ∧
+                  ∀ (s : Γ),
+                    New.Period.IsWeilPair (New.Period.toGp s) 0 → New.Lift.IsTameType ℓ D.r ((D.r + D.t) * D.r) (K s)) ∨
+              F = ⊤ ∧ K = ⊥ →
+            (∀ (γ : ↥↑O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]), ∀ u ∈ U γ, ∃ i, New.Period.jump (L i).ρ γ u ≠ 0) →
+              (∀ (i : Option (Fin t)) (g : New.Gp ℓ),
+                  New.Period.HasJumps (L i).ρ (New.Selmer.coefficientEmbedding O g)
+                    (i.elim (J (New.Selmer.complexEmbeddingOf e g)) fun c => {↑↑c})) →
+                Module.finrank (↥↑O) (L none).Carrier = r →
+                  ∀ (c : Option (Fin t)),
+                    New.Lift.InClass F K U (L c) →
+                      New.CoeffRing.normLength (New.Lift.dualDefect (New.Lift.InClass F K U) (L c).tateDual) ≤
+                        ↑New.Period.toGp.range.index *
+                          ↑(↑(Module.finrank (↥↑O) (L c).Carrier) *
+                              (New.Selmer.defectBound D ℓ / ↑(if c = none then 1 else D.t)))

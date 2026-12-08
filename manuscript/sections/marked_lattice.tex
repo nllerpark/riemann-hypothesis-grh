@@ -1,0 +1,35 @@
+\begin{lemma}[Average with a marked residue row]\label{lem:marked-average}
+For an admissible filling over the CM field \(E\) containing a primitive
+\(5040\)-th root of unity, put \(H=b^{n^3 f}\) and \(\tau=b^{kf/4}\).
+Let \(g_c\) represent the left class \(c\),
+\(K_c=g_c\widehat{\OO}_E^k\), and let
+\(\lambda_c(v)=(g_c^{-1}v)_{k_0}\bmod\pi_N\) on \(K_c\).
+Here \(\pi_N\) denotes the chosen finite generator in the middle
+coordinate test, with quotient of size \(N^f\); conjugating the convention
+conjugates both the generator and the row. For \(0\le l\le k\),
+\[
+ \sum_{c\in\mathcal C}
+ \sum_{\substack{L\subseteq K_c,\ {\rm rk}\,L=k-l,\ {\rm disc}(L)\le H\\
+                  \lambda_c(L)=0}}{\rm disc}(L)^{-k}
+ \ \le\ |\mathcal C|N^{-kf}\tau^{\,l+1}.
+\]
+The inner sum is over finite adelic lattices in a rational subspace;
+the discriminant is computed with the induced metric.
+\end{lemma}
+\begin{proof}
+The middle-coordinate inclusion defining the class lattice tests
+integrality of \(g_c^{-1}v\) and divisibility of its \(k_0\)-coordinate
+by \(\pi_N\). Thus its domain of integral vectors is
+\(K_c^0=\ker\lambda_c\). In the averaging calculation write
+\(g_c=\eta u y\), with \(\eta\) rational unitary and \(y\) integral
+unitary. Moving \(L\) by \(\eta^{-1}\) preserves its rank and
+discriminant. Its image belongs to \(u\widehat{\OO}_E^k\), and
+the row that must vanish there is \(e_{k_0}^{\,t}y^{-1}u^{-1}\)
+modulo \(\pi_N\). The preceding multiplicity bound counts precisely
+the positions of this row which kill the given image lattice.
+Dividing the resulting stabilizer sum by the orbit size gives the
+displayed class average. The row is surjective on \(K_c\), as is
+seen by testing \(g_c e_{k_0}\). Thus even in full rank only
+sublattices of \(K_c^0\) enter. In rank zero the zero lattice
+satisfies the row condition.
+\end{proof}

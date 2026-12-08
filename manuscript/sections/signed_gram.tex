@@ -1,0 +1,307 @@
+\subsection*{The signed estimate on the occupied columns}
+
+\begin{lemma}[Signed Gram estimate on the selected columns]\label{lem:selected-signed-gram}
+Put \(L=\log b,\ U=faL^3,\ S=faL^4,\ T=m\,{\rm rem}\).
+For a finite selected translate set \(\mathcal T\), put
+\(j=\dim\sum_{s\in\mathcal T}{\rm im}\,\mathfrak p_s\), where
+\(\mathfrak p_s\) is the normalized ramified Poincaré map.
+There are independent columns \(y_1,\ldots,y_j\) in these images,
+each from an everywhere integral ramified source form, such that at
+every coefficient embedding \(\sigma\)
+\[
+ \det {\rm Gram}_{\sigma}(\Theta_1 y_1,\ldots,\Theta_1 y_j)
+       \le \exp\{j(\mathcal A-T+S)\}.
+\]
+The same family has logarithmic index at most
+\(2U|\mathcal T|\dim X_{\rm ram}\).
+\end{lemma}
+\begin{proof}
+\emph{The two orders in the prime sum.}
+Write \(a_\tau=a\,1_{\Phi_a}(\tau)\), \(b_o=a/x_1\), and
+\(\kappa_\tau=b=a/x\) on \(\Phi_b\), \(b_o\) elsewhere.
+Let \(J(y)=\log(y!)+y\log(M/\Omega)\) for integer \(0\le y\le2a\).
+At \(\tau\) put
+\[
+ P_\tau(y)=\sum_{1\le n\le a}\Lambda(n)(1-\chi_K(n))
+                   (y/n-\kappa_{[-n]\tau})_+,\qquad
+ s_0=a(\log a-\bar w+c_1),\quad
+ \bar w=f^{-1}\sum_{\tau\in\Phi}\log\kappa_\tau ,
+\]
+Here \(c_q\) is the real logarithmic-derivative mean at \(1\) in the
+definition of \(R_q=R_{d,q}\). For \(p\) inert, take the odd positive
+integers \(e\) and weight their terms by \(1\); for \(p\) ramified,
+take all positive \(e\) and weight by \(1/2\); for a split \(p\)
+take no terms. Let \(s_{p,\tau}(y)\) be this weighted sum of
+\((y/p^e-\kappa_{[-p^e]\tau})_+\). Since \(\kappa_\tau\ge a/x_1\)
+and \(y\le a\), only \(p^e<x_1\) can contribute. At each prime power
+twice the indicated weight is \(1-\chi_K(p)^e\). Consequently
+\[
+\begin{split}
+ g_p&=m\left(\sum_{\tau\in\Phi_a}s_{p,\tau}(a)
+                    +k\sum_{\tau\in\Phi}s_{p,\tau}(\kappa_\tau)\right),\\
+ 2\sum_p g_p\log p
+   &=m\sum_{\Phi_a}P_\tau(a)+mk\sum_\Phi P_\tau(\kappa_\tau).
+\end{split}
+\]
+The direction amount uses the base weight at each place:
+\(\mathcal A=mk\sum_\Phi(J(\kappa_\tau)-P_\tau(\kappa_\tau))\).
+The remainder uses the long order:
+\(T=m\sum_{\Phi_a}(P_\tau(a)-s_0)\). Substitution, before making
+any size estimate, gives
+\[
+ \mathcal A-T+2\sum_p g_p\log p
+      =m|\Phi_a|s_0+mk\sum_\Phi J(\kappa_\tau).
+\]
+\phantomsection\label{local:prime-support}
+To identify this \(T\) arithmetically, put
+\(W_q(z)=\sum_{n\equiv1\bmod q}\Lambda(n)(1-\chi_K(n))
+(1/n-1/z)_+\). By the definition of the remainder,
+\(W_q(z)=R_q(z)+(\log z)/\varphi(q)+c_q\).
+Using the default weight \(a/x_1\) gives
+\(a|\Phi_a|W_1(x_1)\). For a unit \(n\), the map
+\(\tau\mapsto[-n]\tau\) carries the coset \(\Phi_a\) bijectively
+to the coset of \(-n\); it meets \(\Phi_b\) in exactly
+\(|\Phi_b|\) places when \(n\equiv1\bmod q\) and in none otherwise.
+For a nonunit modulo \(q_1\) the designated place is the identity,
+whose class \(1\) differs from \(-1\) modulo \(q\). Such \(n\) cannot
+be \(1\bmod q\). Indeed \(q=q_0\),
+\(q_1/q=3^{\lfloor\log_3s\rfloor+5}2^s\) at tower exponent \(s\),
+and \(6\mid q\). Thus \(\operatorname{rad}(q_1)=\operatorname{rad}(q)\).
+The correction is \(a|\Phi_b|(W_q(x)-W_q(x_1))\).
+Since \(f=\varphi(q)|\Phi_a|\) and
+\(\bar w=\log(a/x_1)-|\Phi_b|\log(x/x_1)/f\), subtraction of
+\(m|\Phi_a|s_0\) gives exactly
+\[
+ T=ma\{|\Phi_b|(R_q(x)-R_q(x_1))+|\Phi_a|R_1(x_1)\}.
+\]
+
+\emph{The cost of every row.} Write \(n_i=k+i(t+1)\), \(H_0=r^8\)
+and \(\Delta=2H_0\). In the lift from \(n_i\) to \(n_{i+1}\), let
+\(d_{i\tau u}\) be the length of row \(u\), numbered from zero;
+it counts columns of heights \(h\) with \(u<h<n_{i+1}\).
+For the initial diagram the height-one excess contributes
+\(a_\tau\) only to row zero, and the other block contributes at
+most the first lift weight \(\kappa_{1,\tau}\) to rows \(u<k\).
+In passing to the next diagram the new block of columns at the
+old terminal rank adds at most \(\Delta\) to any row; rows beyond
+the new column heights receive zero. Induction bounds the length by
+\(1_{u=0}a_\tau+1_{u<k}\kappa_{1,\tau}+i\Delta\).
+As \(\kappa_{i+1,\tau}=\kappa_{1,\tau}+i\Delta
+\le\kappa_\tau+m\Delta+H_0\), the three row bounds are
+\(a_\tau+\kappa_{i+1,\tau}\), \(\kappa_{i+1,\tau}\), and \(m\Delta\)
+for \(u=0,\ 0<u<k,\ u\ge k\), respectively. Put
+\[
+ h_{\tau u}=a_\tau1_{u=0}+\kappa_\tau1_{0<u<k},\qquad
+ e_u=H_0^2+(b+b_o)1_{u=0}.
+\]
+The scale inequalities \(m\Delta+H_0\le H_0^2\),
+\(\kappa_\tau\le b+b_o\), and \(b+b_o+H_0^2\le a\) give
+\(d_{i\tau u}\le h_{\tau u}+e_u\le2a\).
+A box up to this order costs at most
+\(\log(2a+1)+\log(M/\Omega)\le25L\), since
+\(2a+1\le b^2\) and \(0\le\log(M/\Omega)\le23L\).
+Thus \(J(d_{i\tau u})\le J(h_{\tau u})+25Le_u\). Summing over
+the \(n_i\) input rows and all places gives
+\[
+ R_i:=\sum_{\tau\in\Phi}\sum_{u<n_i}J(d_{i\tau u})\le
+ |\Phi_a|J(a)+(k-1)\sum_\Phi J(\kappa_\tau)
+        +25fL(b+b_o+n_iH_0^2).
+\]
+Since \(J(\kappa_\tau)\ge0\),
+\(b_o\le b,\ n_mH_0^2\le b,\ m\le2\sqrt{x}\), and
+\(150/\sqrt{x}\le L^2/2\) at the admissible scales, we obtain
+\[
+ \sum_{i<m}R_i\le C+U/2,\qquad
+ C=m\bigl(|\Phi_a|J(a)+k\sum_\Phi J(\kappa_\tau)\bigr).
+\]
+
+\emph{Restriction and the upper composite.}
+In restriction to \(Y_m\) the branching map is multiplied by
+\(\prod_\tau \tau(\bar\pi_N)^{-d_\tau}\). The exponent is
+\(d_\tau=a_\tau-mH_0\). Indeed, half the sum of the doubled parameters on \(X_m\)
+is \(a_\tau-(t+1)\sum_{i=1}^m w_i\), the corresponding half-sum on \(Y_m\) is
+\(-\sum_{i=1}^m(w_i-H_0)-t\sum_{i=1}^m w_i\), with \(w_i\)
+the lift weights at \(\tau\); the symmetric shifts have sum zero.
+Their difference is \(d_\tau\). The squared modulus of every
+conjugate of \(\tau(\bar\pi_N)\) is \(N\). Hence the squared
+restriction estimate includes the integral interlacing operator:
+each source column keeps its height or loses one box, with no
+kept columns below \(k\). In its integral Young symmetrization
+only the retained boxes in heights \(k,\ldots,n_m-2\) enter the
+norm bound. Their number is at most \(l=fn_m^2\Delta\), by summing
+the at most \(\Delta\) columns per such height and place. Indeed, remove the common first \(k-1\) rows in the extremal
+filling of the interlacing diagrams. Up to a signed row permutation,
+the product of its two flag minors is the leading wedge of the
+remaining filling. Row symmetrization and column alternation put
+its hook multiple in the integral Weyl lattice. The hook-number
+bound for a diagram with at most \(l\) contributing boxes gives
+\(0<c\le(l^l)^3\). Unitary equivariance and the extremal-vector
+norm bound give squared operator norm at most \(c^2\). Thus its squared norm is at most
+\(l^{6l}\le e^{x^{70}}\). Its integer entries commute with
+\(\sigma\). Multiplying by the squared scalar gives
+\[
+ \exp\{x^{70}-(|\Phi_a|a-fmH_0)\log N\}.
+\]
+For \(G=\log(M\,{\rm rd}_E/(2\pi))\) the period formula gives
+\(\log(M/\Omega)=1+c_1+G\). Integrating the chords of the concave
+function \(\log t\) on \([1,a]\) gives
+\(\log(a!)\le a\log a-a+1+\frac12\log a\). Since
+\(\log N\ge m(\bar w+G)-G-\frac{15}{2}L,\ G\le23L\), we obtain
+\[
+ m(J(a)-s_0)-a\log N
+ \le m(1+\tfrac12\log a)+a(G+\tfrac{15}{2}L)\le32aL.
+\]
+Using \(|\Phi_a|\le f\) and the signed identity above yields
+\(C-|\Phi_a|a\log N\le\mathcal A-T+2\sum g_p\log p+32faL\).
+
+Suppose the squared norm of every source value after \(\sigma\)
+is at most \(\exp B\). For one translated vacuum the Schur jet
+bound with growth parameter \(a+1\) gives operator norm at most
+\(\exp(x^{50}+R_i/2)\). More explicitly its logarithm in excess
+of \(R_i/2\) is bounded by
+\[
+ C_P(q_0 d_{\rm tow} h+1)^2+
+ f h\log(2(a+1)+2)+\tfrac12\sum_{\tau\in\Phi}\sum_{u<n_i}d_{i\tau u}/(a+1)
+ \le x^{50},
+\]
+where \(h=n_i n_{i+1}\) and \(d_{\rm tow}=q_1/q_0\) denotes
+the tower multiplier. Here is the estimate in the Weyl metric. Pair the Schur polynomial
+with a unit dual vector. Singular-value decomposition bounds its
+squared modulus, divided by the squared input norm, by
+\(\prod\rho_{\tau u}^{d_{i\tau u}}\), with \(\rho_{\tau u}\) the
+squared singular values; their sum is the squared coordinate norm.
+Put \(A=a+1,\ v=\log(M/\Omega)+1/A\). For each row use
+\(\rho^d\le d!\exp(dv+\rho e^{-v})\), obtained from the
+\(d\)-th term of the exponential series. In the conjugate
+Gaussian jet integral the sum of the \(\rho\)'s is at most
+\((M/\Omega)\|z\|^2\), since the places are permuted and
+the squared period scaling is \(M/\Omega\).
+As \(e^{1/A}\ge1+1/A\), taking square roots and multiplying
+by the vacuum Gaussian \(e^{-\|z\|^2/2}\) leaves at most
+\(e^{-\|z\|^2/(2A+2)}\) times the row factors. Its integral
+in the normalized complex measure is \((2A+2)^{fh}\).
+The finite translated vacuum contributes the uniform Gaussian
+lattice bound \(\exp\{C_P(q_1h+1)^2\}\); conjugate translations
+have coefficient norm sum at most one. Taking the supremum over
+the unit dual vectors proves the stated Weyl norm estimate.
+The factorial and period part is precisely \(R_i/2\), since
+\(|\sigma(\bar\pi_M)|^2=M\); substituting \(d_{i\tau u}\le2a\)
+and the rank bounds of Section~\ref{sec:seesaw-parameters}
+gives the last inequality. The glued tensor is a sum of translated
+vacua. In expanding the composite by multilinearity one may use
+the following weak chain datum. Replace the glued vacuum at \(x'\)
+by its sum of ordinary vacua translated by \(x'+t_y\), with \(y\)
+running over the boundary gluing classes. Collect equal translates.
+The sum of absolute coefficients at each embedding is bounded by
+\(M^{3fmn_m^2}N^{fmn_m}\le e^{x^{60}}\). The resulting plain
+tensor equals the original glued tensor; it inherits invariance,
+and convolving the pure tensors through the stages gives the
+same map on every source form. Multiplying the \(m\) kernel bounds, then summing over
+at most \(e^{mx^{30}}\) tuples of classes and over \(t\), gives
+squared logarithmic cost at most
+\(B+\sum_iR_i+2(mx^{30}+x^{60}+mx^{50})\) before restriction.
+The remaining allowance is
+\[
+ x^{70}+fmH_0\log N+2(mx^{30}+x^{60}+mx^{50})+32faL\le U/2.
+\]
+Indeed \(\log N\le25mL,\ m\le2\sqrt{x},\
+H_0\le(3x^5)^8,\ b\ge x^{10^{12}}\) at these scales and \(L\ge100\).
+Combining with the row and restriction estimates gives, for the
+actual trivial-twist composite \(B_{1,\Psi}\), uniformly in the
+target point,
+\[
+ \|(\sigma B_{1,\Psi}\phi)(y)\|^2
+ \le\exp\{B+\mathcal A-T+2\sum_p g_p\log p+U\}.
+\]
+
+\emph{The normalized Poincaré maps.}
+Apply Proposition~\ref{prop:seesaw} with the fixed Bessel functional
+and point defining \(\mathcal P\). Its proof sums the chain over
+class representatives, evaluates the upper and lower pairings of
+the glued translated tensor, and divides by the covering
+multiplicities on the Bessel orbits. Thus there is one
+\(c_{\rm ss}\ne0\) and, for the trivial twist, one admissible \(\Psi\)
+such that for every ramified \(\phi\)
+\[
+ z=c_{\rm ss}^{-1}\mathcal P\phi,\qquad L_1 z=B_{1,\Psi}\phi .
+\]
+In particular the operator on the preceding display is the one
+whose norm was just bounded. Let \(\bar G\) be the finite group on
+the target and \(e_0\) its good central idempotent. At a point \(g\)
+the lift of \(|\bar G|e_0s z\) is the sum over \(t\in\bar G\) of
+\(|\bar G|e_0(t)\) times \(L_1 z\) at the right translate of \(g\)
+by the first-block lift of \(ts\). Since \(|\bar G|e_0(t)\) is a
+character value (up to inversion) of a summand of the regular
+representation, \(|\sigma e_0(t)|\le1\). The triangle inequality,
+squaring, and summing over classes give an extra factor at most
+\(e^{x^{30}}|\bar G|^4\le e^{x^{99}}\); stabilizer weights are
+at most one. This holds for all \(s,\sigma\).
+
+Write \(e_p\) for the local divisibility error of the chain and
+\(\mathcal S\) for the small nonsplit primes together with \(N\).
+The actual rational multiplier is
+\(c_B=\prod_{p\in\mathcal S}p^{-\lfloor g_p-e_p\rfloor}>0\);
+\(\mathfrak p_s\phi=c_B|\bar G|e_0s z\). Here \(g_N=0\), since
+\(N\ge x_1\). The finite-place error bound
+\(\sum_{\mathcal S}e_p\log p\le U\) and
+\(\sum_{\mathcal S}\log p\le\lceil x_1\rceil x_1+\log N\le b\)
+give
+\[
+ 2\log c_B\le -2\sum_p g_p\log p+2U+2b.
+\]
+The factor two is required by the squared norm; \(c_B\) is fixed by
+every \(\sigma\). For a source short with \(B=U\) the gains now
+cancel, leaving
+\[
+ \log\|\Theta_1\mathfrak p_s\phi\|_\sigma^2
+ \le\mathcal A-T+x^{99}+4U+2b\le\mathcal A-T+S
+\]
+for nonzero images; the exponential bound includes zero images.
+
+\emph{One integral family for all the bounds.}
+At the initial free level take the delta forms on each definite
+class, with Weyl evaluations of root-of-unity matrices in the
+short class frames as in the short-vector construction. The frame
+values in class coordinates and their determinant-weight factors
+are integral. These vectors span: a linear functional vanishing
+on all the evaluations gives a polynomial vanishing on the
+Cartesian product of the roots of unity, hence is zero by successive
+univariate interpolation. The invertible frame changes preserve
+the span. At rank \(k\), the different contains \(q_1d\), and the
+initial diagrams have at most \(fa\) boxes. The simultaneous
+squared norm bound on this family is therefore
+\[
+ \{6q_1d(fk)^2\}^{6(kf+fa)}\le e^U/4^f .
+\]
+The inequality follows by taking logarithms with the admissible
+rank and conductor bounds. The ramified source is the image of
+\(\prod_{w\mid\pi_N}(1-z_w)\), where \(z_w\) are the commuting
+central scaling generators. On their joint character spaces the
+product is zero on the trivial local characters and invertible
+on the component with every character nontrivial. Each difference
+preserves finite-place integrality and costs at most four in
+squared norm by translation and the triangle inequality. There
+are \(f\) factors. The image family spans \(X_{\rm ram}\), is
+integral at every finite realization, and is \(e^U\)-short
+at every embedding. In particular the estimate just proved holds
+on this family for all translations and embeddings at once.
+
+The union of the images of this spanning family under the selected
+\(\mathfrak p_s\) spans \(\sum_s{\rm im}\,\mathfrak p_s\) by
+linearity. Extract \(j\) independent members of the union as the
+columns \(y_i\), without changing representatives after applying
+\(\sigma\). In the rational positive Hermitian metric used in
+Proposition~\ref{prop:long}, Hadamard's inequality gives at every
+embedding
+\[
+  \det{\rm Gram}_{\sigma}(\Theta_1y_i)
+   \le\prod_{i=1}^j\|\Theta_1y_i\|_\sigma^2
+   \le e^{j(\mathcal A-T+S)} .
+\]
+The determinant for the empty family is one. The local source modules and the
+clearing matrices for these preimages are constructed immediately below
+(pp.~\pageref{local:theta-coordinates}--\pageref{local:theta-integrality}).
+Their index estimate charges \(2U\dim X_{\rm ram}\)
+per selected translate. Applying its simultaneous clearing to
+these same integral preimages proves the index assertion.
+\end{proof}

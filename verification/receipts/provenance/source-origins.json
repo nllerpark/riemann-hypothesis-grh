@@ -1,0 +1,301 @@
+{
+  "readable_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "readable_tree": "5eb1240f03e791edd3fc7aa84a3a7d8dc3997b7f",
+  "readable_source_configuration_blob_count": 808,
+  "readable_extracted_blobs_checked": 808,
+  "a30_commit": "4ef2309584cb5b3c34ddd0104b9718972d1483f7",
+  "frozen_release_commit": "4ba7d1a740573ac329f1b6f41392fa40479c8f08",
+  "readable_public_source_sha256": "40da180aea415129d3f2c2f374c6ba4606be91a199871efc84a1d19a67a17c6d",
+  "readable_selected_files": [
+    {
+      "path": "src/New/UpperBound/Seesaw/SeesawIdentity.lean",
+      "selected_declaration": "seesaw_identity",
+      "readable_sha256": "bd82a71de68e561c33c993630fcf8889f3fe74cdec7e9f079246405b39daaf98",
+      "frozen_sha256": "bd82a71de68e561c33c993630fcf8889f3fe74cdec7e9f079246405b39daaf98",
+      "pruned_sha256": "bd82a71de68e561c33c993630fcf8889f3fe74cdec7e9f079246405b39daaf98",
+      "frozen_contains_entire_readable_blob": true,
+      "frozen_equals_readable": true
+    },
+    {
+      "path": "src/New/Congruences/Selmer/TwistingTheorem.lean",
+      "selected_declaration": "exists_mFoldTwist_hasDivisibleSelmerLengthLe",
+      "readable_sha256": "4c51eb23e7f2816ffe4ee6bdc028f528b7612f35f985728175897d138f6dacd2",
+      "frozen_sha256": "4c51eb23e7f2816ffe4ee6bdc028f528b7612f35f985728175897d138f6dacd2",
+      "pruned_sha256": "4c51eb23e7f2816ffe4ee6bdc028f528b7612f35f985728175897d138f6dacd2",
+      "frozen_contains_entire_readable_blob": true,
+      "frozen_equals_readable": true
+    },
+    {
+      "path": "src/New/Congruences/FitTwistsExist.lean",
+      "selected_declaration": "exists_isRegularFamily",
+      "readable_sha256": "64d85cb6a065cc3bf1ef442472956240b60f61ca3aac0f504fba18c6130d144c",
+      "frozen_sha256": "64d85cb6a065cc3bf1ef442472956240b60f61ca3aac0f504fba18c6130d144c",
+      "pruned_sha256": "64d85cb6a065cc3bf1ef442472956240b60f61ca3aac0f504fba18c6130d144c",
+      "frozen_contains_entire_readable_blob": true,
+      "frozen_equals_readable": true
+    },
+    {
+      "path": "src/New/OneLift/LiftVolumeHeight.lean",
+      "selected_declaration": "heightLe_liftDeterminant_ratio",
+      "readable_sha256": "1e21d272619650067be57b0967309a2ac76a3eb98fb607358137e48c6efe627d",
+      "frozen_sha256": "1e21d272619650067be57b0967309a2ac76a3eb98fb607358137e48c6efe627d",
+      "pruned_sha256": "1e21d272619650067be57b0967309a2ac76a3eb98fb607358137e48c6efe627d",
+      "frozen_contains_entire_readable_blob": true,
+      "frozen_equals_readable": true
+    },
+    {
+      "path": "src/New/Determinant/Twist/LongForms.lean",
+      "selected_declaration": "exists_chainDeterminant_one_div_eq",
+      "readable_sha256": "5362af78145743ae817599d98ecd64fe8de952c6493b255ddb17385bbed9d55a",
+      "frozen_sha256": "bc545905153053da49da81906940e768f8cf2149fc37eec5cac1ec0b4700a4d8",
+      "pruned_sha256": "b04e8bb156c382e6f7c53745a271b05ff6cdccea14c77fda42e578eeb746d5e4",
+      "frozen_contains_entire_readable_blob": false,
+      "frozen_equals_readable": false
+    },
+    {
+      "path": "src/Statements.lean",
+      "selected_declaration": "public statement definitions",
+      "readable_sha256": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf",
+      "frozen_sha256": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf",
+      "pruned_sha256": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf",
+      "frozen_contains_entire_readable_blob": true,
+      "frozen_equals_readable": true
+    }
+  ],
+  "a30_source_files": [
+    {
+      "path": "src/New/A30/Arithmetic.lean",
+      "a30_sha256": "524ec7eb54aa70158f1836fa8b633888e083986313526b1421587e07ac21c318",
+      "frozen_sha256": "524ec7eb54aa70158f1836fa8b633888e083986313526b1421587e07ac21c318",
+      "frozen_contains_entire_a30_blob": true,
+      "frozen_extra_prefix_bytes": 0,
+      "frozen_extra_suffix_bytes": 0,
+      "pruned_sha256": "d62045e2719336e9c968280eb55bd62ff4cdc926643a12efb0d124ad55688941"
+    },
+    {
+      "path": "src/New/A30/AveragedIncidence.lean",
+      "a30_sha256": "50f409189c2b673e1baba780e8e837404433c6b61e086d431a197bb2fd4a4de1",
+      "frozen_sha256": "623945db734aeeed8ef8fd6e51bb3c99330b58c25ffb9396b8e823879fd381e6",
+      "frozen_contains_entire_a30_blob": true,
+      "frozen_extra_prefix_bytes": 343,
+      "frozen_extra_suffix_bytes": 0,
+      "pruned_sha256": "623945db734aeeed8ef8fd6e51bb3c99330b58c25ffb9396b8e823879fd381e6"
+    },
+    {
+      "path": "src/New/A30/CentralVariation.lean",
+      "a30_sha256": "bf3b34fd42f79b32317bd050ed9ee73384a38752e104b896d95f51ad55c1549c",
+      "frozen_sha256": null,
+      "frozen_contains_entire_a30_blob": false,
+      "frozen_extra_prefix_bytes": null,
+      "frozen_extra_suffix_bytes": null,
+      "pruned_sha256": null
+    },
+    {
+      "path": "src/New/A30/ConductorCut.lean",
+      "a30_sha256": "d324d7acdfc1cd68dc0a0297a3df949739b608d5968323e0d4a718b161edec47",
+      "frozen_sha256": "c954e46feed220cc1f5b8238b45e178f02bbfdeda5ecda69389505845266a880",
+      "frozen_contains_entire_a30_blob": true,
+      "frozen_extra_prefix_bytes": 343,
+      "frozen_extra_suffix_bytes": 0,
+      "pruned_sha256": "c954e46feed220cc1f5b8238b45e178f02bbfdeda5ecda69389505845266a880"
+    },
+    {
+      "path": "src/New/A30/ConductorFinal.lean",
+      "a30_sha256": "69587c2916d89faa6647e79cdf8c6cbf17911144789d260d6c5fc318e581f431",
+      "frozen_sha256": "69587c2916d89faa6647e79cdf8c6cbf17911144789d260d6c5fc318e581f431",
+      "frozen_contains_entire_a30_blob": true,
+      "frozen_extra_prefix_bytes": 0,
+      "frozen_extra_suffix_bytes": 0,
+      "pruned_sha256": "d4520c64bb48a444add2bc1e14b4e8ff6f4d3c74bcb8eb5565f49cc0b996f7c8"
+    },
+    {
+      "path": "src/New/A30/ConductorShell.lean",
+      "a30_sha256": "8a7378fca1b80cd568a0bdcf07796a0c7040555b3f067b728b7252a9c5e456ab",
+      "frozen_sha256": "ff597f6f1b56f271ce8fe97f14bd706ce03282929b8f35d7d3e68d40928baacf",
+      "frozen_contains_entire_a30_blob": true,
+      "frozen_extra_prefix_bytes": 343,
+      "frozen_extra_suffix_bytes": 0,
+      "pruned_sha256": "ff597f6f1b56f271ce8fe97f14bd706ce03282929b8f35d7d3e68d40928baacf"
+    },
+    {
+      "path": "src/New/A30/ConvolutionTrace.lean",
+      "a30_sha256": "8518f144731fb614f08b792261de953ec261c60231542bff04407c7e77eafb55",
+      "frozen_sha256": "8518f144731fb614f08b792261de953ec261c60231542bff04407c7e77eafb55",
+      "frozen_contains_entire_a30_blob": true,
+      "frozen_extra_prefix_bytes": 0,
+      "frozen_extra_suffix_bytes": 0,
+      "pruned_sha256": "8518f144731fb614f08b792261de953ec261c60231542bff04407c7e77eafb55"
+    },
+    {
+      "path": "src/New/A30/Final.lean",
+      "a30_sha256": "f70d5728d9e3a6d7848e51fa1f5324155e80758edbf63595fddf2ba21587f5f7",
+      "frozen_sha256": null,
+      "frozen_contains_entire_a30_blob": false,
+      "frozen_extra_prefix_bytes": null,
+      "frozen_extra_suffix_bytes": null,
+      "pruned_sha256": null
+    },
+    {
+      "path": "src/New/A30/FlagSupply.lean",
+      "a30_sha256": "ac57f6073bc8175eb34b7d3c155b11cf7835f801bcc781e0b8421c1261fa28af",
+      "frozen_sha256": "4a845806565525381e12ebd1b64bcd4d941360fa633c136c2010a4af8705e6e8",
+      "frozen_contains_entire_a30_blob": true,
+      "frozen_extra_prefix_bytes": 343,
+      "frozen_extra_suffix_bytes": 0,
+      "pruned_sha256": "eb5a7f27859ab02441cb08b6d5d3981886f71004cc0a154647bd8272860e9a66"
+    },
+    {
+      "path": "src/New/A30/JointMinors.lean",
+      "a30_sha256": "f6d7e2e2085d942aa9d720db04bb6cdd5092d41f523f56b1962aee4ce6d23772",
+      "frozen_sha256": "d239635b7810dd8bb6d9204c9f3e8da5e21579c7f93c11a4cf4e02f2ece4fe68",
+      "frozen_contains_entire_a30_blob": true,
+      "frozen_extra_prefix_bytes": 343,
+      "frozen_extra_suffix_bytes": 0,
+      "pruned_sha256": "78cd7073c302aa024c691a46b82ab3680f37b7014d9213ecabd15795a501b697"
+    },
+    {
+      "path": "src/New/A30/LabelMass.lean",
+      "a30_sha256": "e89d218c62ec63cbfaebfcd837d3205d9eb7be07da36d0b3d337eaea4d1864cb",
+      "frozen_sha256": "e89d218c62ec63cbfaebfcd837d3205d9eb7be07da36d0b3d337eaea4d1864cb",
+      "frozen_contains_entire_a30_blob": true,
+      "frozen_extra_prefix_bytes": 0,
+      "frozen_extra_suffix_bytes": 0,
+      "pruned_sha256": "e89d218c62ec63cbfaebfcd837d3205d9eb7be07da36d0b3d337eaea4d1864cb"
+    },
+    {
+      "path": "src/New/A30/LeviTrace.lean",
+      "a30_sha256": "5233ba6b13d22fb6ad8a103c6dc2d09cf10549dc120cc9e41516c9fcfba30846",
+      "frozen_sha256": "5233ba6b13d22fb6ad8a103c6dc2d09cf10549dc120cc9e41516c9fcfba30846",
+      "frozen_contains_entire_a30_blob": true,
+      "frozen_extra_prefix_bytes": 0,
+      "frozen_extra_suffix_bytes": 0,
+      "pruned_sha256": "f686cd5c920087b1f9e07e2d9d726beeaca87f71ff115986c40e9b129a4cdbe4"
+    },
+    {
+      "path": "src/New/A30/LinkSeparation.lean",
+      "a30_sha256": "d20665efc744848a2a04278067a0a1cfedc5639102e0560dd90c05109ba289e9",
+      "frozen_sha256": null,
+      "frozen_contains_entire_a30_blob": false,
+      "frozen_extra_prefix_bytes": null,
+      "frozen_extra_suffix_bytes": null,
+      "pruned_sha256": null
+    },
+    {
+      "path": "src/New/A30/LocalTracePrice.lean",
+      "a30_sha256": "05bdaf54d09979c5e71517d118b8caf53ac52dbd33bc81cc9eab57a202f8e5e7",
+      "frozen_sha256": "0ee66d3ff571e4b06d09f7c7156d0cd86af4807eee6b2c03a7e4923c56163991",
+      "frozen_contains_entire_a30_blob": true,
+      "frozen_extra_prefix_bytes": 343,
+      "frozen_extra_suffix_bytes": 0,
+      "pruned_sha256": "0ee66d3ff571e4b06d09f7c7156d0cd86af4807eee6b2c03a7e4923c56163991"
+    },
+    {
+      "path": "src/New/A30/Mixed.lean",
+      "a30_sha256": "a628e12e7ec2cf1478cc9afd42c954120c6b6749d2d338bb5533c07f849b79a8",
+      "frozen_sha256": "3b7d939b937813ebf9f52dac969b3c1db3f5d0365a375c8f83021de40e0537d9",
+      "frozen_contains_entire_a30_blob": true,
+      "frozen_extra_prefix_bytes": 343,
+      "frozen_extra_suffix_bytes": 0,
+      "pruned_sha256": "69d41d17386242ed9a65609c5c4be2cb8c1cf92d3faaea6a786eccb5cddacf16"
+    },
+    {
+      "path": "src/New/A30/RationalCells.lean",
+      "a30_sha256": "a23acb6025cc7d4d2949dc7a65f235c910fa3025fb8e15e76cf84a43bac5d1a2",
+      "frozen_sha256": null,
+      "frozen_contains_entire_a30_blob": false,
+      "frozen_extra_prefix_bytes": null,
+      "frozen_extra_suffix_bytes": null,
+      "pruned_sha256": null
+    },
+    {
+      "path": "src/New/A30/RationalResidual.lean",
+      "a30_sha256": "721ed50cd0b3ed89693f0a7159f341b297e7990527ffb547390c49d174f29b49",
+      "frozen_sha256": null,
+      "frozen_contains_entire_a30_blob": false,
+      "frozen_extra_prefix_bytes": null,
+      "frozen_extra_suffix_bytes": null,
+      "pruned_sha256": null
+    },
+    {
+      "path": "src/New/A30/Residual.lean",
+      "a30_sha256": "0dd5771ffedcfea665493223f583ee65481f9ebac09b9c7762d9463864430876",
+      "frozen_sha256": "bf18339356b1ebfeebd3d23ce15f30c0df64b58acfd1338b3870f528386f1af5",
+      "frozen_contains_entire_a30_blob": true,
+      "frozen_extra_prefix_bytes": 343,
+      "frozen_extra_suffix_bytes": 0,
+      "pruned_sha256": "8adef7ec1dbd0ff08226bb19f05765778befc37655e23991e93cb2d52586fda2"
+    },
+    {
+      "path": "src/New/A30/ResidualClosure.lean",
+      "a30_sha256": "c537f950c43efdab4a30a2b71b8c956c982d1a5dd2727698c06dad103ac67e23",
+      "frozen_sha256": null,
+      "frozen_contains_entire_a30_blob": false,
+      "frozen_extra_prefix_bytes": null,
+      "frozen_extra_suffix_bytes": null,
+      "pruned_sha256": null
+    },
+    {
+      "path": "src/New/A30/SharedLocal.lean",
+      "a30_sha256": "4221ad3bebc6fa654c4a2b2180ca5d41d78d4d30e4fcb2e898ac7878ac03b33a",
+      "frozen_sha256": null,
+      "frozen_contains_entire_a30_blob": false,
+      "frozen_extra_prefix_bytes": null,
+      "frozen_extra_suffix_bytes": null,
+      "pruned_sha256": null
+    },
+    {
+      "path": "src/New/A30/SharpBudget.lean",
+      "a30_sha256": "518f211d63669641f54a07bebc14abaad96fa130cb6f8d53c739eece8f59a355",
+      "frozen_sha256": "518f211d63669641f54a07bebc14abaad96fa130cb6f8d53c739eece8f59a355",
+      "frozen_contains_entire_a30_blob": true,
+      "frozen_extra_prefix_bytes": 0,
+      "frozen_extra_suffix_bytes": 0,
+      "pruned_sha256": "8adaedc07097daf00976b38b0d62915725d0581449cfb87d9eec5ef3c455bc81"
+    },
+    {
+      "path": "src/New/A30/Source.lean",
+      "a30_sha256": "c150897315ba42c68a30f1566bd188d47bba5a6444616ae8ddbc0a57428d7d44",
+      "frozen_sha256": "4bf6b004cdc1594574696630b07132b38b3f7e50dfd9b2d073fa9475856cf106",
+      "frozen_contains_entire_a30_blob": true,
+      "frozen_extra_prefix_bytes": 343,
+      "frozen_extra_suffix_bytes": 0,
+      "pruned_sha256": "36654d5776d4a6276758c5e6218a21729b7289b830a42d357cfb2db8a8dbe06d"
+    },
+    {
+      "path": "src/New/A30/SourceIdentity.lean",
+      "a30_sha256": "c544e2f593b3674a377f9e7ffdce0dc1aaeca4e1bc1b2f94b3812cc9d47abadc",
+      "frozen_sha256": "0e850eea8117f09ab3e5123af301e67135a99ac7b23d3dc726a532b506a08f83",
+      "frozen_contains_entire_a30_blob": true,
+      "frozen_extra_prefix_bytes": 343,
+      "frozen_extra_suffix_bytes": 0,
+      "pruned_sha256": "01ebb2888f4b21a6a6517910ce20e70d29bdd82f666a22e7f72e4b6a08d38759"
+    },
+    {
+      "path": "src/New/A30/SourceTracePrice.lean",
+      "a30_sha256": "c34af21f5fedcdc211bffe821fc4a1466e757d73d67e4ff8e7f4ff8b8cdbaeba",
+      "frozen_sha256": "44720f94bec930169952c4bfbf2bf4a35e772953dd84ae02a8a29bfff3c3d5ee",
+      "frozen_contains_entire_a30_blob": true,
+      "frozen_extra_prefix_bytes": 343,
+      "frozen_extra_suffix_bytes": 0,
+      "pruned_sha256": "44720f94bec930169952c4bfbf2bf4a35e772953dd84ae02a8a29bfff3c3d5ee"
+    },
+    {
+      "path": "src/New/A30/Supply.lean",
+      "a30_sha256": "7f40faaa6d49c17c80ae8b68545af6cd4a3fd66d89f18421261e8d58674cf0d2",
+      "frozen_sha256": "7f40faaa6d49c17c80ae8b68545af6cd4a3fd66d89f18421261e8d58674cf0d2",
+      "frozen_contains_entire_a30_blob": true,
+      "frozen_extra_prefix_bytes": 0,
+      "frozen_extra_suffix_bytes": 0,
+      "pruned_sha256": "59b4aeabc67c24ac65aca36521cae90c8b91ea3ffa71ff942201206b5bb8e0fc"
+    },
+    {
+      "path": "src/New/A30/TraceCompression.lean",
+      "a30_sha256": "1b398695d238ca25185df8fc4ec3cfac236429e1855e7fd1279e5aa2f9a16de2",
+      "frozen_sha256": "1b398695d238ca25185df8fc4ec3cfac236429e1855e7fd1279e5aa2f9a16de2",
+      "frozen_contains_entire_a30_blob": true,
+      "frozen_extra_prefix_bytes": 0,
+      "frozen_extra_suffix_bytes": 0,
+      "pruned_sha256": "7db419f58dd308796307a4ff43fd6f71651f00289f14856c1253716c4fe6a168"
+    }
+  ]
+}

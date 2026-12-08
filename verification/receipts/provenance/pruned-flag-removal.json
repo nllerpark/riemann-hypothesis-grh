@@ -1,0 +1,14 @@
+{
+  "case": "flag",
+  "producer": "New.A30.FlagSupply",
+  "consumer": "New.A30.FlagSupply",
+  "deleted": "joint_failure_of_child_price",
+  "producer_source_sha256": "eb5a7f27859ab02441cb08b6d5d3981886f71004cc0a154647bd8272860e9a66",
+  "consumer_source_sha256": "eb5a7f27859ab02441cb08b6d5d3981886f71004cc0a154647bd8272860e9a66",
+  "edited_source_sha256": "01dd9cb27f72fcfd9df5f8a3ceddaa1d9cf30d32f9cc1423c0eb73e3ef49d48e",
+  "producer_exit": 1,
+  "consumer_exit": 1,
+  "diagnostic": [
+    "New/A30/FlagSupply.lean:132:18: error(lean.unknownIdentifier): Unknown identifier `joint_failure_of_child_price`"
+  ]
+}

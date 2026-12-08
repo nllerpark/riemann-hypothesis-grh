@@ -1,0 +1,115 @@
+\subsection*{Clearing the projected tests in the original residue field}
+At a fixed coefficient embedding let \(Z\) be the good image, \(I\) its
+integral forms and \(J\) the projections of the integral tests orthogonal to
+the false lifts. The local denominator assertion asks for an endomorphism
+sending \(J\) into \(I\), together with its determinant price. Once the
+individual integral maps in the proof of Proposition~\ref{prop:regular}
+are available, there are two ways to assemble this endomorphism.
+
+\begin{proposition}[Separate output rows and a diagonal alternative]\label{prop:output-rows}
+Suppose \(G_1,\ldots,G_m\) carry \(J\) into \(I\) and act on a common
+basis of \(Z\) by scalars \(g_{ib}\), with repeated eigenlines included.
+Write \(s=\dim Z\), \(v=v_\ell\), \(v(\ell)=1\), and
+\(a_b=\min_i v(g_{ib})<\infty\). One can choose a local clearing
+endomorphism \(G\) with \(v(\det G)\le\sum_b a_b\).
+If an integer linear combination of the given maps is required, one
+can take \(G=\sum_i n_iG_i\) with \(n_i\ge0,\ \sum_i n_i\le s\) and
+\(v(\det G)\le\sum_ba_b+v_\ell(s!)\).
+\end{proposition}
+\begin{proof}
+Use all Weyl coordinates on the finite definite level classes, taken
+integral above \(\ell\), as in the integral gauge of
+Section~\ref{app:simultaneous-data}. In this embedding the integral
+condition is coordinatewise, so \(I=Z\cap O^N\), with \(O\) the local
+valuation ring. In a basis matrix for \(Z\) select a maximal absolute
+\(s\)-row minor. Right-multiply by its inverse. The pivot rows are now
+the identity and Cramer's rule makes every remaining entry integral.
+Thus the chart identifies \(I\) with \(O^s\), also for a nondiscrete
+valuation. Take the empty determinant to be one for \(s=0\).
+
+In this chart put \(P(X)=\det(\sum_i X_iG_i)=
+\prod_b\sum_i g_{ib}X_i\). Divide each linear factor by a coefficient
+of least valuation. Its reduction is a nonzero polynomial, and the
+polynomial ring over a field is a domain. Consequently a coefficient
+of \(P\) has valuation \(\sum_ba_b\). By multilinearity in output rows
+that coefficient is a sum of mixed-row determinants. At least one has
+valuation at most the valuation of the coefficient. Its rows each send
+every test to an integral coordinate. This proves the first assertion.
+
+For the second assertion divide \(P\) by a coefficient of smallest
+valuation. The resulting integral polynomial has a unit coefficient in
+the product falling-factorial basis, since the change from monomials is
+unitriangular over the integers. If this coefficient is indexed by
+\(\nu\), then its product with \(\prod_i\nu_i!\) is the mixed forward
+difference \(\Delta^\nu P_{\rm norm}(0)\). This is an integral combination
+of values at \(0\le n_i\le\nu_i\). One value has valuation at most
+\(v_\ell(\prod_i\nu_i!)\le v_\ell(s!)\), since \(\sum\nu_i\le s\).
+Restore the normalization. Integrality is preserved under this combination.
+\end{proof}
+The first price requires neither a scalar avoiding every hyperplane nor a
+field extension. Where the definite class pairing is also tested,
+multiply by the common multiple of the class stabilizer orders used in
+that pairing: each summand is then integral, and its determinant charge is
+\(s\) times the valuation of this scalar. At rank one a single minimizing
+map suffices. If \(s\le D\), the extra price of the diagonal alternative,
+per output dimension and summed over all primes even with varying \(s\),
+is at most \(4\log D\) for \(D\ge2\). Indeed
+\(v_\ell(s!)/s\le1/(\ell-1)\) vanishes for \(\ell>s\), and
+\(1/(\ell-1)\le 4v_\ell(D!)/D\) for primes \(\ell\le D\).
+Here and below a rank-zero test costs zero. These arguments use the
+individual maps with the valuations supplied by the arithmetic
+specialization.
+
+For scalar tests over a prescribed global number order \(R\) there is
+an exact alternative to enlarging the residue field. Group the finitely
+many reduction maps by their distinct maximal kernels \(\mathfrak m\).
+On \(k=R/\mathfrak m\), each map acts by its specified embedding.
+For each nonvanishing test expressed over a finite extension, identify
+the image of \(k\) using that embedding, take the field norm of the test
+polynomial (the product of its coefficient conjugates), and transport the
+coefficients back to \(k\). Evaluation at \(k\)-points preserves
+nonvanishing under this norm. Multiply all tests at the same kernel,
+including denominators required to be units. The common scalar test is
+feasible exactly when this product has nonzero remainder modulo
+\((X_1^{|k|}-X_1,\ldots,X_m^{|k|}-X_m)\). Division gives degrees
+less than \(|k|\) separately; successive univariate root bounds prove
+that a reduced polynomial vanishing at every point is zero. This also
+handles repeated embeddings. A disjunction of nonzero minors \(f_i\)
+over \(k\) is represented by \(1-\prod_i(1-f_i^{|k|-1})\).
+The Chinese remainder theorem combines the successful vectors at distinct
+kernels. Higher congruences use their specified prime powers and must
+first be solved in those quotient rings.
+
+Here is an explicit global price for this last lift. If \(I_0\) is the
+product of the distinct required ideal powers, \(d_0=[\operatorname{Frac}R:\Q]\)
+and \(D_0=|\operatorname{disc}R|[R:I_0]\), each prescribed coordinate
+has an integral lift of absolute logarithmic height at most
+\[
+ d_0^{-1}\log D_0+\tfrac12\log5 .
+\]
+Use the Euclidean Minkowski embedding \(j\) scaled so that
+\(\|j(a)\|^2=\sum_\sigma|\sigma a|^2\).
+Up to complex conjugation \(j(I_0)^*\) is \(j(I_0^\vee)\), where the
+dual on the right uses the trace. For \(0\ne z\in I_0^\vee\),
+\(zI_0\subseteq R^\vee\), so the index comparison gives
+\(|N(z)|D_0\ge1\). Hence the first dual minimum \(\lambda\) is at least
+\(\sqrt{d_0}D_0^{-1/d_0}\). For completeness the covering radius of
+any rank-\(d_0\) Euclidean lattice with this dual minimum is at most
+\(2d_0/\lambda\). Put \(s_0=2\sqrt{d_0}/\lambda\).
+Disjoint dual balls of radius \(\lambda/2\) bound the number of dual
+points in the shell \([k\lambda,(k+1)\lambda)\) by \((2k+3)^{d_0}\).
+Thus the nonconstant Fourier coefficients of the periodized Gaussian
+\(S_s(x)=\sum_v e^{-\pi\|x-v\|^2/s^2}\) have total absolute value
+less than one tenth of its constant coefficient at \(s=s_0,\sqrt2s_0\):
+divide by that coefficient and sum
+\(\sum_{k\ge1}(5e^{-4\pi})^{kd_0}<1/10\), by the Gaussian Fourier
+transform. The constant coefficient is \(s^{d_0}/\operatorname{covol}(j(I_0))\).
+For distance \(h\) to the lattice,
+\(S_{s_0}(x)\le e^{-\pi h^2/(2s_0^2)}S_{\sqrt2s_0}(x)\).
+These bounds give \(h^2\le s_0^2d_0\).
+Subtract a nearest lattice point from an arbitrary integral lift.
+Jensen's inequality now gives
+\(h_{\rm Weil}(a)\le\tfrac12\log(1+\|j(a)\|^2/d_0)
+\le\tfrac12\log(1+4D_0^{2/d_0})\), as required.
+The estimate prices a specified finite system; the signed family height
+in Proposition~\ref{prop:long} also tests the common multiplier.

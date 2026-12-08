@@ -1,0 +1,118 @@
+\section{The CM datum, its two levels and the sparse weight set}
+\label{sec:seesaw-parameters}
+
+\subsection*{Scales, weights and levels}
+Write \(q_0\) for the modulus in the arithmetic reduction of a putative zero to the right of the critical line. Choose a prime \(d\) with
+\[
+ 18480\mid q_0,\qquad q_0\mid 2(d+1),\qquad q_0\nmid d+1 .
+\]
+Thus the ground field of the construction is \(K=\mathbb Q(\sqrt{-d})\). At tower exponent \(s\), put
+\[
+ D_s=3^{\lfloor\log_3 s\rfloor+5}2^s,\quad
+ q_1=q_0D_s,\quad q_2=(q_0d)^{s+6},\quad
+ E=K(\boldsymbol\mu_{q_1}),\quad f=[E:\mathbb Q]/2 .
+\]
+Here \(s\) is positive in the datum. The \(f\) archimedean places are represented by the CM type \(\Phi\). Denote the three positive integer scales by \(x,x_1,b\). Their simultaneous constraints are
+\[
+\begin{gathered}
+ 10^{12}C_P\le\log\log b,\qquad
+ 100\log\log b\le\log x,\qquad
+ 10^6\log x\le\log x_1,\\
+ 10^6\log x_1\le\log b,\qquad
+ 6\log\log x_1\le\log\log b,\qquad q_1 x_1\mid b .
+\end{gathered}
+\]
+Here \(C_P\) is the fixed constant of the pair \(P=(q_0,d)\). It is the sum of the vacuum bound for \(P\), \(2d+6\), \(q_0\), the absolute Chowla--Selberg constant in the logarithmic normalization of the datum, and
+\(\sum_{\zeta\ {\rm primitive}\ q_0}|\log|\Phi'_{q_0}(\zeta)||\), where \(\Phi_{q_0}\) is the cyclotomic polynomial.
+
+The chain length \(m\), target rank \(r\), and middle rank \(k\) satisfy
+\[
+ \begin{gathered}
+ \sqrt{x}\le m\le2\sqrt{x},\qquad m=2^{e+1},\qquad s=22(e+1)\le32\log x,\\
+ x^5\le r\le3x^5,\qquad r=3^{e'+1},\qquad k=r+1-m .
+ \end{gathered}
+\]
+A Bessel shape has \(\varrho\) hyperbolic planes, a finite middle index set of size \(k\), and a distinguished middle index. Its frame size is \(n=\varrho+1\) and its full rank is \(2\varrho+1+k\). We use \(n(j)=k+j(5r+1)\) only for the dimensions indexed by the lifting chain. Keeping \(n(j)\) distinct from the frame size matters in applying a rank reserve to a floor estimate.
+
+Put \(a=xb\). On a distinguished subset \(\Phi_b\subset\Phi\) the weight \(\kappa_\tau\) is \(b\), and elsewhere it is \(a/x_1\). The classes of the distinguished places are \(-1\bmod q_0\) and \(D_s\le |\Phi_b|\log b\). Their sparsity up to \(5rk\) has the following meaning. For every prime \(\ell\le5rk\) and \(0<i<j<\ell_0(s)\), there are no \(\sigma,\tau,\nu\in\Phi_b\) for which the classes of \(\tau/\sigma,\nu/\sigma\) in the prime-to-\(\ell\) part of \(q_1\) are respectively \(\pm\ell^i,\pm\ell^j\); the two signs are independent. The digit construction and the two residue-characteristic cases are given at the end of this section.
+
+The distinct principal-level primes \(p_0,p_1\) satisfy
+\[
+ b^{10}\le p_i\le b^{11},\qquad p_i\equiv1\pmod{q_2^2}.
+\]
+Their product \(M=p_0p_1\) is the norm of the specified element of \(\mathcal O_K\). The further prime \(N\equiv1\bmod q_2^2\) is supplied with \(\pi_N\in\mathcal O_E\) satisfying \(\pi_N\overline{\pi_N}=N\). With \({\rm rd}(E)\) the root discriminant, its window is
+\[
+ \begin{split}
+ L_-&=\frac m f\sum_{\tau\in\Phi}\log\kappa_\tau
+       +(m-1)\log\!\left(\frac{M{\rm rd}(E)}{2\pi}\right)
+       -\frac{15}{2}\log b,\\
+ L_-&\le\log N\le L_-+\sqrt{\log b}.
+ \end{split}
+\]
+The roles of \(d,M,N\) can already be distinguished here: \(d\) determines the quadratic field, \(M\) the two principal levels, and \(N\) the norm at the junction of the lift.
+
+In the application one fixes \(q_0,d\) and \(0<\delta\le\varepsilon<1/100\) before choosing the integer \(x\). For every sufficiently large \(x\) the admissible data used in the remainder argument are chosen with
+\[
+ x^\varepsilon\le\log b\le x^\varepsilon+1,\qquad
+ \log x_1\ge x^{\varepsilon/12},\qquad
+ |\Phi_a|\le|\Phi_b|\,x^\delta .
+\]
+Here \(\Phi_a\) consists of the places of class \(1\bmod q_0\). There are two scales in this selection: \(W=x^{\varepsilon/6}\) controls the level and \(x^{\delta/6}\le W\) controls the support. The lattice datum is formed from the same sparse seed, two principal levels and junction prime in the stipulated window. Then \(x_1=\lfloor e^W\rfloor\) and \(W^6\le\log b\le W^6+1\); for large \(x\), \(\log\lfloor e^W\rfloor\ge W-1\ge x^{\varepsilon/12}\). This quantifier order permits eventual estimates depending on the fixed modulus, prime and exponents.
+
+We give the simultaneous construction of the three level primes.
+Write \(L=\log b\) and let \(h_K\) be the class number of \(K\).
+Since \(s\le32\log x\), \(Q=q_2^2\) is at most a fixed power of
+\(L\) on this trajectory. If \(U\ge L\), put \(X=e^U\).
+The Siegel--Walfisz theorem \cite[\S22]{davenport} gives, for
+\(Q\le(\log X)^A\),
+\[
+ \sum_{\substack{X<n\le2X\\n\equiv1\bmod Q}}\Lambda(n)
+ = X/\varphi(Q)+O_{A,B}(X(\log X)^{-B}).
+\]
+Choose \(B>A+1\); higher prime powers contribute at most
+\(O(\sqrt X(\log X)^2)\). The remaining sum is positive for
+every sufficiently large \(x\), uniformly in these \(U\).
+In particular each interval \([U,U+W]\) contains the logarithm of
+a prime \(1\bmod Q\), since \(W\ge\log 2\).
+
+Use \(U_i=10L+2iW\) for \(0\le i\le h_K\).
+The windows are disjoint and lie in \([10L,11L]\) because
+\((2h_K+2)W\le L\) eventually. Each resulting prime splits as
+\(\mathfrak p_i\overline{\mathfrak p}_i\) in \(K\):
+\(Q\) is divisible by the quadratic conductor. Two of the
+\(\mathfrak p_i\) have the same ideal class.
+The product of one with the conjugate of the other is therefore
+an integral principal ideal. The norm of its generator is
+positive and equals the product \(M\) of the two distinct primes.
+
+For the last window, \(1\le{\rm rd}(E)\le q_1d\le b\) by the
+cyclotomic discriminant bound and the conductor of \(E\).
+Thus \(19L\le\log(M{\rm rd}(E)/(2\pi))\le23L\).
+The mean logarithmic weight is in \([0,L]\), so
+\(mL\le L_-\le24mL\) for \(m\ge2\) and \(L\ge7\).
+Apply the same prime estimate at \(U=L_-\). Since \(W^2\le L\),
+its window is contained in the required junction interval.
+As \(4\mid Q\), the new prime is a sum of two squares, say
+\(N=u^2+v^2\). The element \(u+iv\) belongs to
+\(\mathcal O_E\) because \(4\mid q_1\); it has the required
+relative norm. This construction chooses \(N\) after \(M\),
+as its lower endpoint requires.
+
+\begin{lemma}[Compatibility of the dimensions and levels]\label{lem:scale-book}
+For the Bessel shape of this datum \(n=m/2\), and
+\(M\in[b^{20},b^{22}]\). Each weight \(a/x_1\) is integral.
+\end{lemma}
+\begin{proof}
+Equating \(r=k+2\varrho+1\) and \(k=r+1-m\) gives
+\(m=2\varrho+2=2n\). Multiplying the two principal-level intervals gives the asserted bounds on \(M\). Since \(q_1x_1\mid b\), \(x_1\) divides \(xb\). This last divisibility permits using the same weight both as a jet order and in a finite-place divisibility estimate.
+\end{proof}
+
+\subsection*{A single sparse set for all coefficient primes}
+We give the sparse seed used for the weights. Put \(l_0=3^{\lfloor\log_3s\rfloor+4}\), so that \(D_s=3l_0 2^s\). Let \(d_*>0\) be the dimension of a digit box, \(W\ge1\), and \(L\) the largest prime to be tested. Assume
+\[
+ W\le2^s\le W^{d_*},\quad (2l_0)^{d_*}\le W,\quad
+ 3l_0d_*2^{d_*}\le W^3,\quad 2l_0(L+1)<2^s .
+\]
+Choose the largest dyadic integer \(H\) with \(H^{d_*}W\le2^s\). Then \(H\le W\), \((2l_0H)^{d_*}\le2^s<(2H)^{d_*}W\). In the box \(\{0,\ldots,H-1\}^{d_*}\), some sphere of constant squared Euclidean norm contains at least \(H^{d_*}/(d_*H^2)\) vectors, by counting the possible integer squared norms. Encode these vectors in base \(2l_0H\), with the coordinates as digits. If \((A+B)e_2=Ae_1+Be_3\bmod 2^s\) for \(A,B>0,\ A+B\le2l_0\), both sides have digits below the base and lie in \([0,2^s)\). The equality is therefore coordinatewise. Writing \(v_i\) for the three digit vectors, expand \(AB\|v_1-v_3\|^2\) using \((A+B)v_2=Av_1+Bv_3\). Equality of the three squared lengths forces this quantity to vanish, and \(v_1=v_2=v_3\).
+
+Now set \(g=1+3l_0q_0\). With \(v=v_2(q_0)\ge2\) the image of \(g\) modulo \(2^{s+v}\) has order \(2^s\): successive squaring of \(1+2^v u\) for \(u\) odd increases the valuation of its difference from one by exactly one. Map the encoded exponents to the classes \(-g^e\); these are distinct and all are \(-1\bmod q_0\). At an odd prime \(\ell\le L\), two forbidden ratios with exponents \(0<i<j<l_0\) would, on squaring and eliminating \(\ell\), give \(2je_2=2(j-i)e_1+2ie_3\bmod 2^s\). Thus all three exponents coincide, whence \(\ell^{2i}=1\bmod 2^{s+1}\). For odd \(\ell\), factoring \(\ell^{2i}-1\) gives \(v_2(\ell^{2i}-1)=v_2(\ell-1)+v_2(\ell+1)+v_2(i)\). One of \(\ell-1,\ell+1\) has valuation one, so \(2^s\le(\ell+1)2i\), contrary to \(2l_0(L+1)<2^s\). At \(\ell=2\) all ratios are one modulo \(3l_0\), whereas \(4\) has order \(l_0\) modulo \(3l_0\), by successive cubing of \(1+3\). Thus \(4^i=1\bmod 3l_0\) is impossible. Lastly \(3l_0 2^s\le |T|\cdot 3l_0d_*2^{d_*}WH^2\le |T|W^6\), where \(T\) is the set of places obtained. This proves both the size and the simultaneous sparsity used on the fixed trajectory.

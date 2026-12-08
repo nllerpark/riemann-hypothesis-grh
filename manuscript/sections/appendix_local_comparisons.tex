@@ -1,0 +1,154 @@
+\section{Fourier restriction on a quadric and the one-frame estimate}\label{app:quadric-bridge}
+
+\subsection*{The two solved blocks}
+Write \(A\) for the finite product of local fields at the chosen places, with its CM involution, \(R\) for the product of integer rings, and \(|u|\) for the modulus of multiplication by \(u\) on additive Haar measure. Give \(R\) volume one. The additive character is trivial on \(x+\bar x\); the skew coordinate has its dual measure. The floor basis gives a hyperbolic plane, the earlier hyperbolic pairs, and an orthonormal block. There are \(d'\) free orthonormal coordinates and two further, mutually disjoint, sets of \(b_0\) orthonormal coordinates reserved for solving the two norm equations. The rank reserve in the filling guarantees this disjointness.
+
+For a compact coordinate box \(R_l\) of scale \(l\), to solve a measure in a block means to write it in coordinates \((o,w,z)\) as
+\[
+                 do\,dw\, d\kappa_{o,w}(z),
+\]
+where \(w\in A^{d'}\), the \(b_0\) coordinates of \(z\) are the solved block, and the box mass of every conditional measure is at most \(M_l\). For ordinary volume this is product integration. For the quadric measure fix all coordinates off the block and subtract their contribution from the prescribed norm. The remaining equation is the standard \(b_0\)-variable norm equation with this translated right hand side. In a hyperbolic pair its equation is linear in the trace of the second coordinate after fixing the first nonzero coordinate; the skew part is free. Changing variables with the corresponding multiplicative modulus gives the fibre measure. In a product of fields the complement of the invertible first coordinate has additive measure zero.
+
+We give the estimate on this kernel, since bounding an ambient box volume would give the wrong power. Let \(b_0=2\mu+4\). For frequency of conductor ideal \(I\subset R\) and \(Q_I=[R:I]\), the absolute norm of the normalized quadratic integral in \(b_0\) variables is at most \(Q_I^{-b_0/2}\). Indeed, in its absolute square put \(y'=y+h\). Integration in \(y\) kills the linear character unless \(h\) belongs to the annihilator of every integral \(y\). The unimodular Gram matrix identifies that annihilator with \(I^{b_0}\), of probability \(Q_I^{-b_0}\). The remaining phase has modulus one. There are at most \(Q_I\) frequency classes of conductor \(I\) modulo the annihilator of \(R\), since they inject into the character group of \(R/I\). Thus their absolute integrals on the unit box sum to at most \(\sum_I Q_I^{1-b_0/2}\le\zeta_R(\mu)\). This absolute summability also justifies evaluating the Fourier inversion on shrinking norm slabs, first for compact step tests and then for their fibre densities. At a dilated box \(u^{-1}R^{b_0}\) the vector volume changes by \(|u|^{-b_0}\); the norm coordinate changes by the scalar \(u\bar u\) on the fixed field, with modulus \(|u|\). The density bound on that box is consequently \(\zeta_R(\mu)|u|^{-(b_0-1)}\) uniformly in the right hand side. Section~\ref{sec:euler-supply} supplies the ideal sum in the required range. Including the gauge scale gives \(M_l\le \Lambda^{b_0(l+1)}\). The ordinary-volume alternative has the same bound.
+
+\begin{lemma}[Fourier comparison on a floor]\label{lem:solved-block}
+Let \(\rho\) be the floor quadric measure and let \(\rho'\) be either floor volume or that same quadric measure. For \(\xi\in A^\times\) and an integrable measurable \(\phi\) supported in the size-\(j\) box, put
+\[
+ \mathcal F_\xi\phi(v)=\int\psi(\xi v^*J y)\phi(y)\,d\rho(y),
+\]
+where \(J\) is the split Gram matrix in the original basis. In the floor gauge,
+\[
+ \int_{\mathrm{size}(i)}|\mathcal F_\xi\phi(v)|^2\,d\rho'(v)
+ \le \Lambda^{99n(i+6)+99n(j+6)}(c/|\xi|)^{d'}
+                      \int|\phi|^2\,d\rho .
+\]
+Here \(c\) is the one-coordinate Fourier square-norm constant for the given Haar measures.
+\end{lemma}
+\begin{proof}
+Pass to floor coordinates on each side. This enlarges each box index by four and transforms \(J\) by congruence to the plane-sum Gram matrix. Solve in different blocks on the source and frequency sides. The rows at the reserved and free orthonormal coordinates are coordinate rows. Thus the phase involving the free variables \(w,w'\) is \(\psi(\xi {w'}^*w)\). The term from the solved frequency block depends only on the source outer coordinates \(o\). For fixed frequency outer coordinates all the remaining source-dependent terms can be included as unit-modulus factors in \(\phi\).
+
+Integrate first over the source solved block and call the result \(f(o,w)\), with those phases included. Cauchy--Schwarz gives
+\[
+             |f(o,w)|^2\le M_{j+4}
+                    \int|\phi(o,w,z)|^2\,d\kappa_{o,w}(z).
+\]
+Apply Cauchy--Schwarz in \(o\), at cost the volume of its box. The phase depending on the solved frequency block and \(o\) disappears at this step. Integrate the resulting nonnegative bound over the frequency solved block, at cost \(M_{i+4}\). In the free frequency variables extend the domain to all of \(A^{d'}\), then apply ordinary additive Plancherel in these coordinates, at cost \((c/|\xi|)^{d'}\). Finally integrate the frequency outer variables over their box. These operations can first be made on bounded step tests. Tonelli for the squares and truncation in \(L^1\cap L^2\) give the stated inequality; an infinite right hand side requires no approximation. In each box of index \(l+4\), at most \(99n\) coordinates lie outside the free coordinates, including its solved block. Their volume and block losses together are at most \(\Lambda^{99n(l+6)}\). Multiplication yields the claim.
+\end{proof}
+
+The pushforward measure in this argument can also be checked directly.
+Write \(e_a^*\) for the opposite isotropic basis vector,
+\(dn_a\) for Haar measure on the floor Heisenberg group, and
+\(c\) for the leading scalar. The point of the quadric in these
+coordinates is \(c n_a^{-1}e_a^*\). For a nonnegative measurable \(F\),
+with \(r_a=k+1+2(\varrho-a-1)\), the section formula is
+\[
+  \int F\,d\rho_a
+    =\int_A |c|^{r_a}\int F(cn_a^{-1}e_a^*)\,dn_a\,dc .
+\]
+Indeed the floor measure is convolution of the Weyl-coordinate
+measure and \(dn_a\). In the inverse action on the distinguished
+vector, the Weyl factor gives \(c e_a^*\), while its coordinate
+measure has density \(|c|^{r_a}\) against additive \(dc\).
+The complement of \(A^\times\) is a finite union of null coordinate
+hyperplanes. Integrating the convolution first on \(A^\times\) and
+then extending across this null set gives the formula. Thus \(\rho_a\)
+is the specific measure seen by the correlation, including its
+scalar density.
+
+\subsection*{The correlation on one frame}
+Let \(\sigma\) range over the floor group at a pivot, with its prescribed measure \(d\theta\). Let \(w(\sigma)\) be the inverse image of the distinguished floor vector. The next partial correlation \(K(\sigma g,\sigma y)\) is invariant on the left by the stabilizer of this vector in the floor group. It therefore factors through \(w(\sigma)\). Multiplying the orbit point by the isometry \(t\) used in centering preserves its quadric law. If the centered first argument has matrix size \(j\), its nonzero correlation has \(tw(\sigma)\) of size at most \(j+6\). Write \(f_0\) for the factored correlation and put
+\(w=t\sigma^{-1}e_a^*\). Before the free Fourier transform the
+function of \(w\) is
+\[
+ {\bf1}_{\mathrm{size}(j+6)}(w)\,f_0(t^{-1}w)\,
+                    \psi(\xi v_0^*Jw),
+\]
+where \(v_0\) is the shift. On the support the characteristic function
+is one, and the additional phase has modulus one. By the pushforward
+formula its squared norm for \(\rho\) is precisely
+\(\int|K(\sigma g,\sigma y)|^2\,d\theta\).
+Applying Lemma~\ref{lem:solved-block} with source index \(j+6\) and
+output index \(i\) costs \(\Lambda^{99n(j+12)+99n(i+6)}\) for
+either allowed output measure. This operation preserves the phases
+within the Fourier transform.
+
+In the Heisenberg change of variables on the preceding floor the Fourier frequency is \(-\xi\bar u\) and the vector shift is \(u^{-1}tz_1\), with \(z_1\) the vector component of the chosen center. The left and right translations of the radical and the conjugation by the floor isometry all preserve its Haar measure. The vector dilation contributes \(|u|^{r_a}\), the skew-coordinate dilation \(|u|^{1/2}\), in the convention of Section~\ref{app:local}. The remaining skew-coordinate box and the enlarged vector box give the bound \(\Lambda^{100n(i+j+31)}\) there. Taking the pivot center bounds \(i=1,j=17\) and \(\xi=u^{-1}\) gives \(100n(1+17+31)=4900n\). For a fixed pivot, the integrations through the later floors supply their floor constants; integration through the earlier unipotents supplies the complementary factors. The product is \(V\) from Section~\ref{app:local}. Summing the \(n\) possible pivots gives the one-frame factor \(nV\). This order explains why the entire product is paid once per term in the sum, even when the two frames coincide.
+
+
+\section{The two-frame integral on a position ball}\label{app:local}
+
+\subsection*{The common centre on a nonterminal floor}
+Write \(U_{<a}\) for the earlier unipotents, \(N_a\) for the
+Heisenberg radical at \(a\), and \(u\) for the level. A point \(z\)
+is close to \(g\) below \(a\) if \(g^{-1}\mu z\) belongs to the
+position ball for some \(\mu\in U_{<a}\). Fix a point \(n_0\in N_a\)
+of the active support and choose \(\nu_0\in U_{<a}\) with
+\(g^{-1}\nu_0 n_0y\) in that ball. Nearness at \(a+1\) supplies
+an earlier triangular multiplier that puts \(g\) in the integral
+box. Factor it as \(t\nu\), with \(t\) in the floor group at \(a\)
+and in the triangular group at \(a+1\), and \(\nu\in U_{<a}\).
+Then \(g'=t\nu g\) has matrix-size index \(1\). This choice is
+made before the other point \(n\) of the support varies.
+
+Put \(y'=t\nu\nu_0n_0y\) and \(n'=t n(t n_0)^{-1}\).
+The floor factor normalizes \(N_a\), so \(n'\in N_a\).
+Writing \(\delta=nn_0^{-1}\), choose \(\mu\in U_{<a}\) with
+\(g^{-1}\mu n y\) in the position ball. Then
+\(\kappa=t\nu\mu\delta(\nu\nu_0)^{-1}\delta^{-1}t^{-1}\)
+belongs to \(U_{<a}\) and \(\kappa n'y'=t\nu\mu n y\).
+Consequently both \(x_0=(g')^{-1}y'\) and
+\(x_1=(g')^{-1}\kappa n'y'\) belong to the ball.
+The difference of the two box representatives is measured by
+\[
+ u^{-1}\big(g'x_0(g'x_1)^{-1}-1\big)
+ =g'\big(u^{-1}(x_0-1)-u^{-1}(x_1-1)\big)(g'x_1)^{-1}.
+\]
+The two subtracted entries have size index \(1\).
+The first product has index \(4\), \(x_1\) has index \(3\),
+\(g'x_1\) has index \(5\), and its inverse has index \(9\)
+by the unitary inverse formula. Matrix multiplication costs one
+additional index, giving \(4+9+1=14\).
+The left side is \(u^{-1}(\mu'(n')^{-1}-1)\) for
+\(\mu'=(n')^{-1}\kappa^{-1}n'\in U_{<a}\).
+Its \(e_a^*\)-column therefore represents
+\(u^{-1}((n')^{-1}-1)e_a^*\) modulo the earlier wing coordinates.
+In particular the unscaled column representative divided by \(u\)
+has vector-size index at most \(17\). This proves the simultaneous
+centre estimate with matrix index \(1\) and vector index \(17\)
+in the order required by Lemma~\ref{lem:solved-block}.
+
+\subsection*{Two frames on one ball}
+Use the group Haar measure for \(x\); the two variables of a pairing kernel have the quotient measures obtained by successively removing the Heisenberg radicals. Write \(\Lambda,\Lambda'\ge2\) for the losses of the head gauge and of the position ball \(B\), respectively. If \(W\) is the cut Bessel vector and \(d\) a Weyl ratio, the kernel at that ratio is \((g,y)\mapsto\langle W(g),W(dy)\rangle\). Put \(\Pi_0=\iint|\langle W(g),W(y)\rangle|^2\,d\dot y\,d\dot g\). Write \(r_a=k+1+2(\varrho-a-1)\) for the vector rank of floor \(a\). Let \(\Delta_a=|u|^{r_a+1/2}\), where \(u\) is the level scale, and \(c^{d'}\) the kernel bound raised to the number of free coordinates. The full floor constant is
+\[
+       V=\prod_{a<\varrho}\big(\Delta_a c^{d'}(\Lambda')^{4900n}\big).
+\]
+The vector-coordinate Haar measure and the skew-coordinate Haar measure enter separately in \(\Delta_a\).
+
+For a pivot \(a\), form the squared partial correlation by integrating the later coordinates of the kernel with their characters and squaring the modulus. Cut it to the pairs \((g,y)\) for which the earlier unipotents can bring \(y\) within the position ball relative to \(g\) on a set of positive measure. Outside that set its contribution after integration of the earlier coordinates is zero by Tonelli. To climb one nonterminal floor, take a point \(n_0\) in the nonzero support on its Heisenberg radical. Recenter the coordinates by \(n=r^{-1}t^{-1}n(v)t r n_0\), with \(r\) in that radical and \(t\) in the next floor group. Translation preserves the radical measure and the change induced by \(t\) is the isometry change of vector coordinates. In these coordinates the partial correlation is the Fourier transform at the translated vector coordinate; the central coordinate restricts the integration to the quadric incidence box. The center bound on a position ball gives matrix-size index \(1\) and vector-size index \(17\) after division by \(u\). The one-floor quadric Fourier inequality has factor
+\[
+ \Delta_a(c/|\xi u|)^{d'}(\Lambda')^{100n(i+j'+31)}
+\]
+for these indices \(i,j'\) and frequency \(\xi\). Here the simple-root character has \(\xi=u^{-1}\), so this is exactly \(\Delta_a c^{d'}(\Lambda')^{4900n}\). An empty support contributes zero. At the final floor the radical measure is a point mass; the remaining stabilizer has mass at most one over a nonempty integral coset, and Cauchy--Schwarz costs at most one. The center bound and the quadric Fourier inequality are the local arithmetic inputs to this step.
+
+For the iteration write the Haar measure as the convolution of the earlier radical measures with the residual quotient measure. Removing one radical from this product replaces the residual measure by its convolution with that radical. In the new integral the next floor acts on both \(g\) and \(y\); left invariance of the earlier radical and constancy of the squared correlation on its fibres allow the action on \(y\) to be absorbed into the residual measure. All squared integrands here are measurable and nonnegative, so Tonelli applies at each interchange. Multiplication of the preceding bounds gives \(V\) per pivot, with at most \(n\) pivots. For the kernels at \(d=1\) and at the Weyl ratio of heads \(p,q\) of length \(j\), respectively, their weighted square integrals on \(B\) consequently satisfy
+\[
+ E_1\le nV\Pi_0,\qquad E_2\le nVJ\Pi_0,\qquad
+ J=\prod_{a<j}|p_a/q_a|^{r_a+1}.
+\]
+In the second integral left translation of the quotient coordinate acts by multiplication by \(p_a/q_a\) at floor \(a\). Its measure \(|s|^{r_a}\,ds\) acquires precisely the indicated modulus. The first kernel has no such translation.
+
+Put \(\kappa_j^2=\prod_{a<j}|p_aq_a|^{r_a}\) and \(D=\prod_{a<j}|p_a|^{-2r_a-1}\). For a nonnegative test with pointwise square gain \(e^2\) relative to the weighted product on a subset \(S\subseteq B\), use its measurable square-root majorant and enlarge \(S\) to \(B\). Cauchy--Schwarz gives
+\[
+ \left(\kappa_j\int_S f\right)^2
+ \le e^2\kappa_j^2D\,\Lambda^{3\cdot10^6 n^3}E_1E_2,\qquad
+ \kappa_j^2DJ=\prod_{a<j}|q_a|^{-1}\le\Lambda^2.
+\]
+The monomial identity follows by collecting exponents of \(p_a,q_a\); the inequality is the head condition of the gauge. Since \(n\le(\Lambda')^n\) and \(n+4900n\varrho\le25000n^2\), taking square roots gives
+\[
+ \kappa_j\int_S f\le
+ e\left(\prod_{a<\varrho}\Delta_a\right)c^{d'\varrho}\Pi_0\,
+       \Lambda^{1500000n^3+1}(\Lambda')^{25000n^2}.
+\]
+The factor multiplying the two powers of the gauge after omitting \(e\) is bounded by the intermediate-group mass ratio in the filling normalization. This applies before counting any denominator ideals.
+
+On a remote shell the two pointwise gains in Section~\ref{sec:single-orbit-shells} are \(e'^{\,s_v}\) and \(\tau^{s_v}\) after the square root, with the common factor \(V\), \(e'=\min(1,e)\) and \(\tau=H^{-1/(800n^2)}\). Their minimum is at most \(e'^{\,r_0}\tau^{s_v-r_0}\) by geometric interpolation. Since \((s_v-r_0)/(800n^2)\ge112500n^2\), this absorbs \(H^{100000n^2+1}\). For \(H\le\Lambda^{2400n^2}\) insert instead \(H^{100000n^2+1}\le\Lambda^{2400n^2(100000n^2+1)}\). Together with \(\Lambda^{2\cdot10^6n^3}\) this is within \(\Lambda^{3\cdot10^8n^4}\). This accounts for the single inverse power of height in the summable estimate.

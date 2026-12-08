@@ -1,0 +1,14 @@
+{
+  "case": "incidence",
+  "producer": "New.A30.AveragedIncidence",
+  "consumer": "New.A30.FlagSupply",
+  "deleted": "card_mul_sum_det_eq_zero_le_averaged",
+  "producer_source_sha256": "623945db734aeeed8ef8fd6e51bb3c99330b58c25ffb9396b8e823879fd381e6",
+  "consumer_source_sha256": "eb5a7f27859ab02441cb08b6d5d3981886f71004cc0a154647bd8272860e9a66",
+  "edited_source_sha256": "24287e983b8c585498f9787d930ad9b08748c2d6abfde153226e86424f17ac9f",
+  "producer_exit": 0,
+  "consumer_exit": 1,
+  "diagnostic": [
+    "New/A30/FlagSupply.lean:77:6: error(lean.unknownIdentifier): Unknown identifier `card_mul_sum_det_eq_zero_le_averaged`"
+  ]
+}

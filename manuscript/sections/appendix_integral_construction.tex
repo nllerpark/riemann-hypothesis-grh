@@ -1,0 +1,1475 @@
+\section{Two adjacent arrows and the determinant of the chain}\label{app:two-arrow}
+
+\begin{proposition}[Integral seesaw with a common scalar]\label{prop:seesaw}
+Let \(t\) be any complex linear functional on the archimedean Weyl value space for the initial member of the chain, and \(g\) any point of its archimedean isometry group. Write \(\mathcal P_{g,t}\) for the corresponding Poincaré map, \(L_\vartheta\) for the lower chain, and \(U_{\vartheta,\Psi}\) for the upper composite lift with translated vacuum coefficients \(\Psi\). Then
+\[
+ \exists c\in\mathbb C^\times\quad
+ \forall\vartheta\quad \exists\Psi_\vartheta\quad
+ \forall\phi\ \text{in the ramified source},\qquad
+ L_\vartheta(\mathcal P_{g,t}\phi)=c\,U_{\vartheta,\Psi_\vartheta}(\phi).
+\]
+Here \(\Psi_\vartheta\) is a finitely supported admissible chain datum. Its support is restricted to the admissible translations at \({\rm N}Q_\vartheta\) supported at level \(M{\rm N}Q_\vartheta\); its glued tensor is invariant for \(\vartheta\). \end{proposition}
+The scalar is chosen before the twist and the translation coefficients before the source form. The ordinary seesaw identity arises by evaluating a theta pairing in two orders \cite[\S1]{kudla}. For the chain used here the finite translated tensor and its realization on the ramified source are the additional ingredients, as specified in \eqref{eq:ramified-trace} and its upper-pairing condition. The identity asserts compatibility on the integral ramified chain as realized by these maps. The finite adjointness identity for a theta kernel alone would leave that compatibility to prove.
+
+\subsection*{The common fourth power}
+Write \(Q=|\mathcal O_E/(\pi_M)|=M^f\), \(R=n(m)\), and \(B=Q^{R^2}\). For \(0\le i\le\varrho\) let \(a_j=\dim Y_{2i+j}\), \(s_j=\dim X_{2i+j}\) for \(0\le j\le2\). All six numbers are at most \(R\). Integral Fourier inversion on a finite additive matrix space with \(u\) rows and \(v\) columns uses the factor \(Q^{-uv}\): sum the characters of the difference of two matrices and divide by \(Q^{uv}\). Thus the two translated point data cost \(Q^{a_0a_1}\) and \(Q^{a_1a_2}\). The bilinear arrow product takes a pair of vacuum translates to a single Heisenberg translate up to a root of unity. The reason is the translation law in the Schrödinger model: interchanging a translation and a modulation multiplies their product by the additive character of their pairing. This phase is integral with absolute value one in every complex embedding. In the empty twist the normalized sums have absolute coefficient sum at most one, and the product obeys the same bound by multiplication of the two sums.
+
+The remaining Fourier inversion is on the matrices from \(X_{2i+1}\) to \(X_{2i}\oplus X_{2i+2}\); it costs \(Q^{(s_0+s_2)s_1}\). Its use here requires the split, squarefree gluing at \(\pi_N\), \(\pi_N\bar\pi_N=N\), coprime to the twist conductor. The two outer blocks before evaluation have respective denominator multipliers \(\pi_M,\bar\pi_M\); after evaluation both output translation parameters have multiplier \(\bar\pi_M\) away from that conductor. The sign reversal of the first space in \(Y_{2i}^{-}\oplus Y_{2i+2}\) interchanges its modulus with the conjugate modulus. In the middle case the successive lattice scales satisfy
+\(L_{2i}=(A/\bar A)L_{2i+2}\), where \(A\) is the scaling idele. In the last case \(L_{2\varrho+2}=1\) since the last space is standard. Thus the two residue counts are taken at conjugate ideals of the same norm. The simple-pole sum at \(\pi_N\) is included in the glued vacuum itself; its cardinality is not a fourth matrix count. This computation clears the coefficients of the actual finite evaluation once the two-arrow kernel is identified with that glued vacuum. The identification is the finite pairing requirement in \eqref{eq:ramified-trace} below.
+
+Writing \(u=a_0a_1+a_1a_2+(s_0+s_2)s_1\) gives \(u\le R^2+R^2+2R^2=4R^2\). In particular \(Q^u\mid B^4\) as integers. This divisibility is what clears the coefficients at every prime away from the twist conductor; a real size comparison alone would not suffice. There are \(\varrho+1=m/2\) pairs, so the common integer for their product is \(B^{2m}\). The separate cut multiplicities and the normalization of the common scalar are calculated in the finite-cut formula below.
+
+\subsection*{The trace on the ramified source}
+Fix the initial archimedean translate \(g\), functional \(t\), a twist \(\vartheta\), and a path of \(a\ge1\) lower lifts. Let \(z\) be a conjugate test form on the terminal quotient \([G_a]\). Move it successively through the transposed theta kernels and call the resulting test on the original group \(z_0\). Each passage follows by inserting the one-arrow integral in the pairing, interchanging the two integrals by absolute convergence of the theta pairing with the test form, and collecting the integral in the first variable. Iteration therefore uses the same level indices as the original path. The last transposed test is invariant under the initial level \(J\). Let \(J_M\) be the level of the Poincaré seed, \(J_0=J\cap J_M\), \(R_0\) its period subgroup, and \(\mathcal W_{t,\phi}\) the seed attached to a ramified form \(\phi\). Unfold the initial Poincaré sum against \(z_0\). In the finite level variable the domain is the disjoint union of the \([J_M:J_0]\) cosets of \(J_0\); right invariance makes their measures equal. Thus with normalized level measure,
+\begin{equation}\label{eq:ramified-trace}
+ [J_M:J_0]\!\int_{[G_a]}z(x)(\mathcal L_{0:a}\mathcal P_{g,t}\phi)(x)\,dx
+ =\sum_{\gamma\in J_M/J_0}\int_{[R_0]}\mathcal W_{t,\phi}(r)\,
+                         z_0(r(g,\gamma))\,dr .
+\end{equation}
+Testing against every \(z\) recovers the target form by nondegeneracy. For a finite sum of separated integrable tests the archimedean factor can be pulled out of the finite sum and the finite integrals. This supplies a twist-independent scalar when the factor is fixed and nonzero. When \(t=0\) the source trace is identically zero. 
+For general \(t\) one must identify the finite tensor on the two sides of
+\eqref{eq:ramified-trace}. We give the calculation before composing the
+interchanges.
+
+\paragraph{The finite constant term.}
+Use \(X_-,X',X_+\) for the two outer index spaces and the middle index
+space on a pair of arrows; include the extra terminal line in each
+outer space. Write \(H(z)\) for finite Heisenberg translation, \(\Phi_0\)
+for the lattice vacuum, and \(\mathcal T\) for joining the two arrow
+tensors. Split the rows of \(z\) into \(z_-\) and \(z_+\), the first
+block having the reversed Hermitian form. With \(\eta\) the finite-adelic norm-minus-one unit of the lattice model,
+moving a translation through this joining gives
+\begin{equation}\label{eq:two-arrow-block-translation}
+ H(z)\Phi_0=\operatorname{sc}(z_-^{\,t})^2\,\mathcal T
+ \big(H(\eta\bar z_-^{\,t})\Phi_{01}\otimes H(z_+)\Phi_{12}\big).
+\end{equation}
+Here \(\Phi_{01},\Phi_{12}\) are the two standard vacua and
+\(\operatorname{sc}\) is the finite Heisenberg semicharacter in the
+lattice model. To check the phase, join the two untranslated vacua
+first. On the first block exchange row and column and conjugate the
+entries. This takes its translation parameter to \(\eta\bar z_-^{\,t}\).
+The translation cocycle and the cocycle for conversion to the opposite
+form each contribute the semicharacter of the transposed first block.
+The second block keeps its original translation law.
+
+Let \(P\) contain one place from each conjugate pair above \(N\).
+A residue column \(y\in(\prod_{w\in P}\mathbf F_N)^{X'}\) gives a
+translation \(n(y)\) with just two possibly nonzero rows, the last row
+of each block, equal respectively to \(\eta\bar y/N\) and \(-\bar y/N\)
+in the residue lift convention. The residue is lifted on \(P\), and
+conjugation moves its support to \(\bar P\).
+The idempotents of these two supports have product zero. Thus the
+self-pairing in the semicharacter is zero, and the first-block phase
+for \(n(y)\) is one. On the two arrows the resulting parameters are
+the last column \(-y/N\) and last row \(-\bar y/N\). Consequently if
+\(\mathcal G\) denotes summation over these paired column and row
+translates, then for every finite tensor \(u\)
+\[
+       \mathcal T\mathcal G u=\sum_y H(n(y))\mathcal T u .
+\]
+Checking on elementary tensors suffices by linearity. In particular
+the \emph{same} residue is summed on both arrows.
+
+Here is how this calculation enters the evaluation of a lattice vacuum.
+For the isotropic space \(I\) of the double lift and its input lattice
+\(\mathcal L\), the constant term uses the projection of
+\(\mathcal L\cap I^\perp\) to \(I^\perp/I\). The neighbour congruences
+are precisely integrality in the two joined last coordinates. On the
+middle pairs the inclusion keeps the two blocks and their denominator
+multipliers. On the last pair the additional basis vector is the last
+string vector divided by \(\pi_N\); its row scale \(\delta\) satisfies
+\(v_w(\bar\pi_M\delta)=v_w(\pi_M)\). In checking the reverse lattice
+inclusion, lift the columns of the neighbour matrix and multiply on the
+right by the grade-zero rows of the middle lattice basis. Each entry of
+the resulting tensor-product matrix is a product of an integral lifted
+entry and an integral middle-row entry. This realizes the neighbour
+columns in \(\mathcal L\cap I^\perp\); changes in isotropic coordinates
+do not change their projection.
+
+Modulo integral matrices the representatives of the projected lattice
+are \(n(y)+q^\circ\), with \(q^\circ\) representing a class vanishing
+above \(N\). Denote this away quotient by \(\mathcal Q\), with
+\(K=|\mathcal Q|\). Each fibre in the constant term is a translate
+of the same compact lattice. Its measure is a fixed nonzero scalar.
+The integral of a character on that lattice vanishes unless the
+character is trivial there: translation by an element on which it is
+nontrivial multiplies the integral by a factor different from one.
+In the trivial case the value is the measure times the phase at the
+representative. Since \(\pi_M\) and the twist conductor are prime to
+\(N\), an admissible input translate may be taken to vanish above
+\(N\), up to an integral translation acting on the vacuum by a root
+of unity. Its projected translate \(x\) commutes with \(H(n(y))\),
+as does \(H(q^\circ)\), by disjointness of their local supports. For
+a surviving term the finite vector is therefore, up to the fixed
+volume and a phase,
+\[
+       \sum_{q\in\mathcal Q}\sum_y
+          H(n(y))H(x)H(q^\circ)\Phi_0 .
+\]
+For fixed \(q\), combine the last two translations, apply
+\eqref{eq:two-arrow-block-translation}, and sum over \(y\). The result
+is one glued translate with coefficient a root of unity \(\zeta_q\).
+The adjoint in the first block changes its denominator multiplier
+from \(\pi_M\) to \(\bar\pi_M\); the second multiplier is already
+\(\bar\pi_M\). Write each coefficient as \(\zeta_q/K\) against the
+common multiple \(K\) of the glued tensor. Scaling the away classes
+by the row denominator embeds their quotient in the finite matrix
+module modulo that denominator, so its cardinality is divisible by
+\(K\). Hence the third matrix count above clears all these coefficients.
+Under every complex embedding their absolute sum is at most
+\(K/K=1\), also when equal output translates are combined. This yields
+the finite evaluation to which the \(B^4\) divisibility applies.
+
+\paragraph{Identifying the upper pairing.}
+Fix the real arguments \(\xi=(\xi_j)\) of the successive period
+integrals and finite cut representatives \(y=(y_j)\), with terminal
+representative one. At stage zero the tested function is evaluation
+by \(t\) on the original ramified form. On going from stage \(2i\)
+to stage \(2i+2\), contracting the next two theta kernels first in
+their common variable takes the finite constant term just computed;
+at infinity it composes the preceding linear functional with the
+two real kernel evaluations. Denote these outputs by \(E_i(y)\)
+and \(l_{i+1}(\xi)\), respectively. Thus after \(i+1\) contractions,
+on the block embedding \(k\mapsto(k,1)\), the remaining function is
+the matrix coefficient, tested by \(l_{i+1}(\xi)\), of the upper
+double lifts with tensor \(\bigotimes_{j=0}^{i}E_j(y)\).
+This follows by substitution at each adjacent pair; the finite twist
+acts on \(E_j\) and does not enter the recursion for \(l_j\).
+At the definite end, integrate this matrix coefficient against an
+arbitrary terminal test \(z\). Compact averaging of a rank-one
+operator commutes with the irreducible Weyl representation and hence
+equals its trace divided by the dimension times the identity. With
+the quotient volume this gives the archimedean scalar times
+\[
+   L_z\!\left(\bigotimes_{i=0}^{\varrho} E_i(y)\right),\qquad
+   L_z(u)=\langle z,\operatorname{res} U_{\vartheta,u}(\phi)\rangle .
+\]
+The cut weights computed below are finite, so their sum commutes
+with \(L_z\). Integration in \(\xi\) now multiplies the resulting
+pairing by a number depending on \(g,t\) alone. This identifies
+the upper pairing for the same \(\phi,z\) as in
+\eqref{eq:ramified-trace}. Taking all terminal tests yields equality
+of forms.
+
+\subsection*{Interchange of the paths}
+On one square let \(U\) be the southwest index space, \(V\) the northeast space and \(H\) the sum of the two other corner spaces. In the two orders of contraction the finite matrices are written in two column blocks or in two row blocks. Use the isomorphism \(U\oplus V\simeq H\) of index sets and the fixed Haar normalizations on the grid. The local interchange law applied to a test form and a linear functional replaces the contraction of a forward lift and a transposed lift by the contraction in the opposite order with transformed finite test data. The arithmetic part of this one-square identity identifies the transformed finite test with an admissible translate at the same conductor. The trace identity \eqref{eq:ramified-trace} gives its adjointness component. The preceding finite constant-term computation identifies the upper pairing on the original ramified chain. Each turn of the grid also uses its own one-square kernel transformation. On the square \((i,j)\) the two remaining corner spaces together have at least two more positive than negative signs. The northeast rank exceeds the southwest rank by \(2t\), and the two sums of negative indices agree. The product of the two edge characters is determined by the square's critical pair and the power \(i+1\) or \(j+1\) according to the orientation. Both powers lie between \(1\) and \(m\). Thus the finite character, row and column ranks, and signs are fixed before applying the interchange; its nonzero divisor \(c_{ij}(\vartheta)\) has modulus determined by the indicated critical ratio, up to a constant and a power of \({\rm N}Q_\vartheta\).
+
+There are two distinct normalizations in this operation. Write \(R\) for
+the finite residue ring of the square, \(a,b\) for the sizes of its
+complementary blocks, and \(w\) for an \(a\)-by-\(b\) residue matrix.
+If \(L,L'\) are the upper and lower contraction functionals, equivariance
+multiplies either by \(\chi(\det u)\) under the corresponding invertible
+change of frame. In the matched-function identity use the point mass
+at \(w\): on the chart \(x=(x_1,x_2)\) use
+\(\chi(\det x_2)^{-1}{\bf1}_{x_2^{-1}x_1=w}\), and on the opposite
+chart \(y=(y_1;y_2)\) use
+\(\chi(\det y_1)^{-1}{\bf1}_{-y_2y_1^{-1}=w}\), extending by zero
+off invertible pivots. Complementary rows of an inverse annihilate
+the corresponding columns, giving precisely the minus sign. The free
+pivot ranges once over the corresponding general linear group.
+Equivariance cancels its determinant character, leaving
+\[
+ |\mathrm{GL}_{b}(R)|\,L'\binom{1}{-w}
+   =\frac{\kappa}{c_{ij}(\vartheta)}
+       |\mathrm{GL}_{a}(R)|\, L\begin{pmatrix}w&1\end{pmatrix}.
+\]
+Here \(\kappa\) depends on the real test and can vanish, whereas the
+denominator satisfies
+\[
+ |c_{ij}(\vartheta)|^2=
+   C\prod_{v\in S}q_v^{\,t^2}
+     \prod_{z=1}^{t}|L^{S}(z,\nu)|^2,\qquad C>0 .
+\]
+The square uses the norm-one character \(\nu\) of its four edges, with
+both \(S\) and \(\bar S\) omitted. The determinant characters account
+for the finite orbit cardinalities; the displayed period normalization
+is the analytic part of the matched-function identity.
+
+To see how the period normalization passes to a ramified matrix
+test, write \(W\) for the orthogonal sum of the two retained
+corners, \(a,b\) for the ranks of the two groups through which
+the paths run, and \(s_-\) for the negative index of \(W\).
+Then \(a=b+2t\) and \(\dim W=a+b\). If \(\mu_\tau\) is the
+infinite weight of the inverse square character, the range is
+\[
+ 2s_-+2\le a+b\le2\mu_\tau+2s_-\qquad(\tau\mid\infty).
+\]
+For the upper inequality, each retained rank is bounded by
+\(2n(m)\); each of the two positive gap contributions to
+\(\mu_\tau\) is at least the half-gap of the grid, which in turn
+is at least \(n(m)\). The negative indices add across the two
+deleted corners. If \(\upsilon\) denotes the splitting character
+on norm-one ideles, the two edge characters for complementary ranks
+have product \(\nu^{-1}\upsilon^{(a+b)/2}\), with \(\nu\) the
+character in the period formula. The determinant characters
+in the two finite tests are the tame components of this same
+choice, read on the residue ring.
+
+For a full-rank matrix \(y\) over the semilocal field, the
+columns \(yv\) are a primitive integral frame for exactly one
+right coset \(v\,\mathrm{GL}_b(\mathcal O)\). Indeed the
+saturation of their span intersects the standard lattice in a
+free module over the product of valuation rings, and its
+bases differ by that compact group. The primitive-frame loci
+are open and closed. A compactly supported locally constant
+function on the full-rank locus therefore decomposes into
+finitely many pieces according to this coset. Move each piece
+to primitive frames and weight it by \(\chi(\det v)\); the sum
+is its local section. For an equivariant linear functional the
+factor from moving a piece cancels this weight. Thus the
+functional depends only on its section. At an integral
+invertible matrix \(g\), the matched functions have the same
+section up to \(\chi(\det g)\) on the first columns of \(g\)
+and the complementary rows of \(g^{-1}\). This proves the
+passage from primitive-frame tests to all their matched
+translates once the theta periods agree on the standard data.
+
+We give the passage from a calculation on self-dual lattices to
+a statement on all matched tests, since the distinction matters
+for the row supplied by a turn. Add one adapted hyperbolic plane
+to the even middle space \(W_1\). Use the difference of the two
+theta integrals as an equivariant linear map \(\mathcal D\) of
+column data. Its value is well-defined by the section calculation
+above, and its kernel is stable under left changes of frame.
+In a mixed model the rational summation variable on the
+isotropic frame is a matrix \(v\). Integrating against the
+character of central index \(T\) selects those \(v\) with that
+Gram matrix. This follows by integrating the quotient character
+of the difference of the two indices over the additive adelic
+quotient. On the self-dual orbit the summation is an orbital
+sum. Unfolding first along \(U(V')\times U(W_1)\), for the
+orthogonal target \(V'\oplus W_1\), gives an inner integral on
+\([U(W_1)]\). For a tensor of real slices the lattice sum on
+the orthogonal target factors into the two lattice sums.
+Thus that inner integral contributes the equal-rank period \(I_0\) of
+\(W_1\). In this comparison the large summand is evaluated at
+the frame \(\binom{1}{0}\) and the small summand at \(1\).
+If \(\varkappa\) is the idele scaling the additive character
+and \(x_{V'}\) the fixed adelic orthonormal frame of \(V'\),
+put \(d_0=\det(\varkappa x_{V'})\). The two mixed models have
+vacuum factors \(v_{\rm big}\) and \(v_{\rm small}\), namely
+the nonzero constants converting the same self-dual Schwartz
+measure to the vacuum in the two adapted splittings. In the
+ratio of the frame terms, the determinant modulation in the
+inner period cancels the running Levi determinant. The
+determinant of the fixed frame remains. The ratio before
+integration in the quotient variable is the product of its
+cutoff weight and
+\[
+    \frac{v_{\rm big}}{v_{\rm small}}\,
+    |d_0|^{\dim W_1/2}\,\epsilon\,\nu(d_0/\bar d_0)\,I_0 .
+\]
+Here \(\epsilon\) is the value of the tame determinant character
+on the integral change of pivot and has modulus one.
+Indeed a change by a frame matrix \(B\) in the real slice
+contributes \(\nu(B_0/\bar B_0)|B_0|^{\dim W_1/2}\), with
+\(B_0\) the idele given by \(\det B\) at infinity and \(1\)
+at the finite places. The period of the translated slice has
+the reciprocal factor. At the finite places the cutoff is one
+when a block-diagonal translate of the representative meets
+the integral level, zero otherwise. This computation uses the
+full determinant character before taking its modulus. At the real places the slices can be chosen with
+support in the represented Gram class: near a nondegenerate
+frame \(v_0\), its span varies smoothly and projection onto it
+is \(v(v^*Jv)^{-1}v^*J\). A smooth choice of isometry onto
+that span transports the fixed slice; cut it off by a
+nonnegative bump positive near \(v_0\). The resulting quotient
+integral of the bump is positive. On an index outside the
+represented real class the smaller sum is empty and the larger
+slice vanishes. These tests compare the two central coefficients
+at a self-dual lattice with a scalar proportional to the
+equal-rank period; the quotient-volume factor is the same
+for all characters of the fixed infinite weight.
+
+Here self-duality uses the Gram matrix
+\(C=\delta^{-1}\gamma^*T\gamma\), where \(\delta\) is the
+inverse-different idele defining the self-dual additive
+character, and \(\gamma\) is the basis matrix at the places
+being varied. The coefficient of index \(T\) and its two
+partial means along the opposite isotropic lines are taken
+with this same \(\delta\). To see the role of the second line,
+suppose a coefficient of an invertible index survives. Choose,
+among the straightened points with nonzero positive-line
+mean, one minimizing the denominator index of \(\det C^{-1}\).
+Here straightening amounts to writing the lattice in a flag
+basis adapted to the extra line and the original frame. If
+\(a\) is a row in the support of the positive-line shifted mean
+and \(t\) the scalar on its line, the shifted frame has blocks
+\[
+          \begin{pmatrix}t&0\\-a^*t&\gamma\end{pmatrix}.
+\]
+Its projection onto the old frame contains both the columns of
+\(\gamma\) and \(a^*t\). If the latter lies outside their
+lattice, adapted integral column operations give a strictly
+larger projected lattice with nonzero shifted mean, by
+invariance of the partial mean under shears. In the new basis
+the old Gram matrix is \(r^* C_{\rm new} r\) for an integral
+inclusion \(r\) with nonunit determinant. Both Gram matrices
+are integral on the varying places (integral central shifts
+act trivially on the coefficient). Their determinant formula
+strictly decreases the denominator index, a contradiction.
+Consequently \(\gamma^{-1}a^*t\) is integral on the support.
+Interchanging the lines gives the same assertion for the
+negative-line mean and its line scalar \(t'\). These means
+determine one another by Fourier transformation of the extra
+Heisenberg coordinates.
+
+If \(Cx\) is integral, the negative-line support pairs
+trivially under the additive character with the positive-line
+shift \(a=(\gamma x(t')^*)^*\) on the varying places, extended
+by zero elsewhere. Hence this shift is a period of the
+positive-line mean. Subtract its support conditions at \(y+a\)
+and at \(y\), where the mean at \(y\) is nonzero. Since the
+lines are dual, the difference of the two integral columns
+is \(x\) on those places. Taking \(x=C^{-1}e_i\) for each
+basis vector proves \(C^{-1}\) integral. Thus the minimum
+occurs on a self-dual lattice, where the difference coefficient
+was zero. This argument uses the shear invariance for both
+opposite lines of the standard determinant test. It would
+fail for an arbitrary automorphic function of the same level.
+
+For the determinant test the required invariance has the following
+local verification. Let \(s\) denote the dual frame row, \(u\) the
+extra line column and \(r\) a shear row, so \(su=0=ru\). Write
+\(f_s(y)=\chi(\det(sy))^{-1}\) on integral \(y\) with integral
+invertible \(sy\), and zero elsewhere. In the partial mean the
+linear functional is invariant under \(y\mapsto y+uzsy\):
+this is translation of its integration variable along the opposite
+line. Average these translations with \(z=rt\) and \(t\) integral,
+using probability Haar measure on the additive matrix box. This
+is a finite average on locally constant compact tests. For fixed
+\(y\), if no \(f_s(y+u\rho)\) is nonzero, both the original and
+sheared averages vanish. Otherwise choose such a \(\rho\), put
+\(g=(sy)^{-1}\), and set \(t_0=(y+u\rho)g\). Both \(g\) and
+\(t_0\) are integral. With \(\tau_t y=y+urt\,sy\), direct
+multiplication gives
+\[
+      (1+ur)\tau_t y=\tau_{t+t_0}y .
+\]
+Indeed \(ru=0\) and \(rt_0sy=ry\). Haar translation by \(t_0\)
+therefore preserves the average of \(f_s\), proving invariance
+under \(1+ur\). Transporting the rows and columns by the chosen
+unitary frame preserves \(su=ru=0\). Interchanging the two
+isotropic frame columns gives the second invariance used above.
+
+Finally the character of a singular matrix index cannot survive
+the finite shear average. On a residue field consider its multiplier
+\[
+       \sum_{r\in M_b(\mathbf F_q)}
+          \eta(\det r)\,\psi(\operatorname{tr}(Tr)),
+\]
+where \(\eta\) is the inverse tame character, extended by zero.
+For singular \(T\), choose \(h\) with \(Th=T\) and
+\(\eta(\det h)\ne1\), by scaling one line in \(\ker T\).
+Substitution \(r\mapsto hr\) forces the sum to vanish. On a
+product of residue fields the same substitution works in a
+singular component. For a nonzero Fourier functional on the
+unsheared test, invariance under integral shears forces \(T\)
+to be integral in the self-dual normalization, by testing
+one matrix entry at a time. The residue calculation therefore
+removes the singular indices, and the preceding self-dual
+comparison removes the remaining ones. Uniqueness of Fourier
+coefficients on the compact additive quotient puts the
+shear sum in \(\ker\mathcal D\).
+
+Here is why this supplies arbitrary locally constant matched
+column data \(\Psi\). Write \(K,L\) for the two frame blocks
+and \(K',L'\) for their integral coordinate rows. The shear
+of the standard \(K'\)-test is obtained by sending
+\(y\mapsto y+LzK'y\). In the weighted shear sum take
+\(z=\varpi^{-1}\widetilde r\), where the lift of the identity
+is the identity. After \(y\mapsto-\varpi^{-1}y\), every
+nonzero summand is the same standard \(L'\)-test at \(y\).
+Indeed, writing \(u\) for the argument of the sheared test
+gives \(y=L\widetilde r K'u-\varpi u\); reduction gives
+\(L'y\equiv rK'u\bmod\varpi\). This cancels exactly its
+determinant weight. At \(x=L-\varpi K\) the identity summand
+is nonzero and \(L'x=1\). The kernel thus contains a function
+\(p\) equal to a nonnegative integer multiplicity times the
+standard \(s=L'\) test, with \(p(x)\ne0\).
+
+Choose \(c\) such that \(\Psi\) is invariant under addition
+of \(\varpi^c\) times integral matrices, and put
+\(D=xs+\varpi^{-c}(1-xs)\). This fixes \(x\). For integral
+invertible \(k_0\), wherever \(p(Dk_0 y)\ne0\), the matrix
+\(u=sDk_0y\) is integrally invertible and
+\(y\equiv k_0^{-1}xu\bmod\varpi^c\). Equivariance on the
+right cancels the phase of \(p\), giving
+\[
+  \Psi(k_0^{-1}x)p(Dk_0y)=|p(Dk_0y)|\Psi(y).
+\]
+Average in \(k_0\) with compact Haar measure. The left side
+is a finite linear combination of translates of \(p\), by
+local constancy on the compact group. On the support of
+\(\Psi\) the integral of \(|p(Dk_0y)|\) is constant by
+transitivity on primitive frames. It is positive at \(x\)
+by continuity and \(p(x)\ne0\). Division by this one positive
+number gives \(\Psi\in\ker\mathcal D\), as required.
+
+For clarity, write
+\[
+ {\cal L}_\nu(e)=
+ \left(\prod_{v\in S}q_v\right)^{e^2}
+       \prod_{i=1}^e|L^S(i,\nu)|^2,\qquad
+ {\cal L}_\nu(-e)={\cal L}_\nu(e)^{-1}\quad(e>0),
+ \qquad {\cal L}_\nu(0)=1 .
+\]
+In the equal-rank reduction the observable on a rank \(2k'\)
+space \(Y\) is \(r_Y(z)=|I_Y(z)(1)|^2/{\cal L}_\nu(k')\);
+\(I_Y\) is the theta integral for \((Y,Y)\), with the finite
+test \(\chi^{-1}(\det)\) on integral invertible matrices at
+the ramified places. The cancellation of the character from
+this ratio is important. For \(J\) positive definite of rank
+\(2d\) and \(Y=J\oplus\mathbb H\), use the two complementary
+triples \((J,J,0)\) and \((J,0,J)\) on the same middle test.
+Their standard-data factors have the respective identities
+\[
+ B|c_1|^2={\cal L}_\nu(d)r_Y(z),\qquad
+ C'|c_2|^2={\cal L}_\nu(-d)r_Y(z).
+\]
+More explicitly, put \(\gamma=\nu^{-1}\upsilon^d\) and let
+\(\Theta(h,g)\) be the theta kernel of \((J,J)\) with both
+characters \(\gamma\), finite test \(\chi^{-1}(\det)\) on the
+integral invertible matrices and common real test \(y\).
+The first triple gives \(\int\Theta(h,g)\,dg=c_1 V_0\) for every
+\(h\), and the second gives \(c_2\int\Theta(h,g)\,dh=\xi V_0\)
+for every \(g\), where \(V_0\) is the volume for the rank-zero
+group. Both integrations in \(h,g\) use the same quotient
+measure on the definite group. The kernel is absolutely integrable
+on the product of these compact quotients. Integrating the first
+identity in \(h\), multiplying by \(c_2\), and using the second
+identity gives \(c_2c_1V_0 V_J=\xi V_0 V_J\), with \(V_J>0\)
+the volume of the definite quotient. Thus \(\xi=c_1c_2\). The real-test scalars \(B,C',\xi\) are
+fixed before the tame character. Multiplication gives
+\(r_Y(z)^2=BC'|\xi|^2\). Since \(r_Y(z)\ge0\), a test
+nonzero for one character gives the same positive ratio for
+every character. In passing up a hyperbolic plane from rank
+\(2d\), the constant-term multiplier must have squared modulus
+equal to a fixed positive scalar times
+\({\cal L}_\nu(d+1)/{\cal L}_\nu(d)\). With the quotient
+normalization above this quotient telescopes; an arbitrary
+rescaling depending on the ramified character would survive
+the exchange.
+
+Here is the finite factor in the one-plane constant term. Write
+\(Q_S=\prod_{w\in S}q_w\), and normalize finite multiplicative
+Haar measure by giving the unit ideles volume \(V_f\). Before
+the uniformizer shift the line test at \(a\) is zero unless
+\(a\) is integral off \(S\cup\bar S\) and a unit on
+\(S\cup\bar S\). On this support it is
+\(\chi(a_S)^{-1}\chi(\bar a_S)\).
+Multiplication by the base change of \(\nu\) cancels this
+unit character. Decomposition into valuation classes at the
+other places therefore gives \(V_f L^S(s,\nu)\) for \(s>1\):
+the unit integral gives \(V_f\), and each unramified place
+contributes its geometric series in \(q_w^{-s}\). Absolute
+convergence permits multiplication and integration in this order.
+In the shifted line test replace \(\bar a_S\) by
+\(\bar a_S\varpi_S\). This is translation by an idele \(c\)
+equal to \(1\) off \(\bar S\), with \(\bar c_S=\varpi_S\).
+The substitution \(a'=ac\) in the Mellin integral gives the
+modulus factor \(\lvert c^{-1}\rvert^s=Q_S^s\); its character
+factor has modulus one.
+
+The normalized Fourier transform of the nontrivial tame
+character on a residue field of order \(q_w\) has modulus
+\(q_w^{-1/2}\) at every nonzero frequency. Indeed, for a
+nontrivial additive character \(\psi\), expanding the square of
+\(\sum_{a\ne0}\chi(a)\psi(a)\) and setting \(a=ub\) gives
+\(\sum_{u\ne0}\chi(u)\sum_{b\ne0}\psi((u-1)b)=q_w\).
+The zero-frequency sum vanishes. The normalization of the
+additive average divides the sum by \(q_w\). Thus the character
+and conductor dependent part of the absolute multiplier is
+\[
+   |L^S(s,\nu)|Q_S^{s-1/2}.
+\]
+Both sides of the line unfolding have zero term zero because
+the finite test requires a unit on the nonempty ramification
+set. At \(s=1\) one takes the limit from \(s>1\) in the unfolded
+identity. The Hecke function of nonzero infinity type is
+continuous and nonzero there, and the real Schwartz cone
+integral is continuous there. In particular at \(s=d+1\)
+the square of this factor is
+\(\lvert L^S(d+1,\nu)\rvert^2 Q_S^{2d+1}\), exactly the
+change from the power \(d^2\) to \((d+1)^2\) above.
+The real scale and the volumes are independent of the tame
+character at fixed infinite weight.
+
+We now descend the equality of the two periods, keeping the
+column test prescribed. Let \(W'=W\oplus\mathbb H\) and
+\(V'=V\oplus\mathbb H\) with adapted frames, and keep \(U\)
+fixed, so that \(\dim W=\dim U+\dim V\) is even. Write
+\(e=\dim V-\dim W/2\). For an integral test matrix \(z\) on
+\(W\), use \(z\operatorname{pr}_W\) on \(W'\). Take constant
+terms on the new isotropic line at the Levi point \((1,g)\),
+for arbitrary \(g\in U(W)(\mathbb A)\). On the \(U\) side
+the central integration first removes the nonisotropic
+rational vectors. For a nonzero isotropic vector, split off
+its hyperbolic plane in \(U\). The corresponding term is the
+theta sum of the zero slice in this second splitting. The
+zero-slice functional is invariant under translations along
+the split line. After moving the group argument back into the
+test, the line vector becomes \(x=h^{-1}x_{\rm iso}\ne0\).
+In the conjugate ramified coordinates a translation along this
+line multiplies the test by the additive character paired with
+\(x^*w\), where \(w\) is its matrix variable. Averaging over
+translations thus kills each locally constant piece with
+\(x^*w\ne0\): choose a translating parameter with nontrivial
+character on the piece, and use invariance. The test has compact
+support, so finitely many such pieces suffice. Its determinant
+condition makes \(w\) have full row rank there; hence no matrix
+in its support has \(x^*w=0\). Only the
+original zero vector contributes. Thus this constant term is
+\(\kappa_0\) times the lower column period for \(z\) at \(g\);
+its real test is the zero slice of the upper test.
+Here \(\kappa_0\ne0\) converts the mixed-model vacuum measures
+for the fixed adapted frame and is independent of the character.
+
+On the \(V'\) side apply the line unfolding just computed. If
+\(e\ge0\), take the cone integral of the upper real row test
+with Mellin exponent \(e+1\). If \(e<0\), use the dual cone
+after Poisson summation, with exponent \(-e\). The positive
+exponent in either formula and Schwartz decay give a
+Schwartz row test. Write \(\gamma_\nu\) for the unfolding
+factor. The square of its modulus satisfies
+\[
+ |\gamma_\nu|^2{\cal L}_\nu(e)=C_0{\cal L}_\nu(e+1),
+ \qquad C_0>0 .
+\]
+Indeed, for \(e\ge0\) the quotient is
+\(Q_S^{2e+1}|L^S(e+1,\nu)|^2\); for \(e=-j<0\) it is
+\(Q_S^{2j-1}|L^S(j,\nu)|^2\), by the reciprocal convention.
+The archimedean and measure factor \(C_0\) is common to the
+finite twists of the given weight. In particular \(\gamma_\nu\)
+is nonzero. If the upper row period equals \(c'\) times the
+upper column period, the lower row period equals
+\(c=c'\kappa_0/\gamma_\nu\) times the lower column period
+for this same \(z,g\). The upper index is \(e+1\), since both
+ranks increase by two. For any common upper normalization
+\(D|c'|^2={\cal L}_\nu(e+1)\ell(\nu)\) we therefore obtain
+\[
+ \frac{DC_0}{|\kappa_0|^2}|c|^2
+       ={\cal L}_\nu(e)\ell(\nu).
+\]
+This identity keeps the same function \(\ell\) at every step.
+
+To reach the original triple, first lift the prescribed real
+column vector through the single plane on \(W\): in the
+Schwartz realization multiply it by a Schwartz function of
+the new coordinates taking value one at zero. Use this lift
+in the enlarged triple with \(\dim U\) further planes. Its
+column vector has the chosen lift as its zero slice along those
+planes. Evaluation at zero in successive coordinate blocks
+equals evaluation at zero in their union. Removing \(\dim U+1\)
+planes thus returns precisely the original column vector; the
+row vector is determined by the successive cone integrations
+at the fixed infinity weight. The same equality holds for
+every integral \(z\) and every \(g\). This supplies the
+standard-test equality used by the equivariant-kernel argument
+above, also when the original column vector is prescribed.
+
+We explain the nonvanishing test used in the division by the
+equal-rank period. Suppose every \(r_Y(z)\) vanished for a
+fixed character. In the mixed model, a central Fourier coefficient
+of the larger pair
+\((\mathbb H^{2d}\oplus Y,J^{-}\oplus Y)\) is obtained by
+selecting the rational frame of the specified Gram index and
+integrating its real slice over the stabilizer. For a represented
+index of the smaller definite space the slice on
+\(J^{-}\oplus Y\) pairs with the equal-rank period on \(Y\).
+On the standard determinant test the equal-rank integral in even
+rank is constant. The supposition therefore makes these periods
+zero, including the translates of each real slice.
+
+An invertible index outside the negative definite class calls
+for a different argument when the larger Schwartz vector is
+arbitrary. If it is represented by a rational frame in the
+larger space, at one infinite place the span of that frame
+contains a positive vector; otherwise the coefficient is already
+an empty sum. Move a positive unit vector of the span to a
+positive coordinate by Witt's theorem. Denote by \(t\) the
+signature of the residual even-rank source and by \(s\) the
+target signature. Write \(b_0\) for the number of frame
+columns; \(\#s_-=b_0+\#t_-\). Given a point at which to
+evaluate a Fock polynomial, choose a unit row on the negative
+coordinates that annihilates the frame columns and, with the
+conjugation appropriate to the Fock model, the \(\#t_-\)
+negative-index evaluation columns. On these \(\#s_-\)
+coordinates there are at most \(b_0-1+\#t_-\) independent
+linear conditions, since a combination of frame columns is the
+positive coordinate. Rotation of this negative line fixes the
+frame. In the rotated polynomial the variables that would carry
+\(\bar\eta\) have zero contribution at the evaluation point;
+the remaining substituted variables are affine in \(\eta\),
+where \(|\eta|=1\). The vacuum contributes the additional
+factor \(\eta^{\#t_+-\mu'_\tau}\), where
+\(\mu'_\tau=\tfrac12\dim(t)-\mu_\tau\) is the infinity weight
+after the rank twist. The exponent is positive:
+\(\#t_-\le\tfrac12\dim(t)\) for the equal-rank \(Y\) and
+\(\mu_\tau>0\). Hence the circle mean is zero by taking the
+constant term of a polynomial with only positive powers.
+A polynomial fixed by the compact frame stabilizer has the
+same value as this circle mean at every evaluation point, and
+thus vanishes. The stabilizer average preserves the finite
+space of homogeneous polynomials of any given degree. It is
+zero on that space, and the stabilizer-invariant bounded
+functional is zero on the completion by density of polynomial
+vectors. Unfolding the rational orbit and taking this compact
+average is legitimate for the absolutely integrable frame
+terms. This proves the required vanishing even when there are
+rational frames on the larger side.
+In the descent one needs the same conclusion for all standard
+matrix tests at the lower rank, not just for a vacuum vector.
+To lift a prescribed lower Schwartz test, extend it as a zero
+slice in the added coordinates and multiply its translates
+by a smooth nonnegative bump near a fixed nonzero isotropic
+vector. On the isotropic cone in that neighborhood choose a
+smooth local section carrying the fixed vector to the running
+vector. In the cone integral, undoing this motion by invariance
+of the smaller theta integral leaves that integral multiplied
+by the radial Mellin integral of the bump. The radial support
+is compact and bounded away from zero. The factor is positive
+at every real argument and real analytic there. It is common
+to all finite tests. This construction recovers equality of
+the prescribed \emph{theta integrals}, which suffices for descent.
+
+More precisely, with \(e=\dim V-\tfrac12\dim W\) on a lower
+pair \((W,V)\), the upper constant term is evaluated at \(e+1\).
+From the bottom \((J,0)\) up the tower one has \(e\ge-d\) and
+\(d\le\mu_\tau\) at every infinite place. The identity first
+obtained for real \(s>1\) extends to \(s>-d\) by real analytic
+continuation of the line zeta integral and its factored expression.
+At any nonpositive integer \(j>-d\), the Hecke functional
+equation carries \(j\) to \(1-j\ge1\); the infinity-type gamma
+factors are finite and nonzero since \(j+\mu_\tau>0\).
+At positive integers the needed nonvanishing is on \([1,\infty)\).
+Thus at \(e+1\) the bump, the idele modulus and the Hecke
+factor are all nonzero. If the upper theta integral vanishes
+identically on standard tests, so does every lower one.
+Removing \(2d+1\) planes would give zero for the vacuum
+period of \((J,0)\); its value at the identity is \(V_0>0\).
+This is the contradiction that permits a common nonzero
+normalization in the two definite-period identities.
+
+To compose two interchanges, apply the first identity with the remaining contractions as the linear functional. Then apply the second to every term of the resulting finite sum. The constants multiply, and the bound on the sum of the absolute coefficients multiplies since \(\sum_{a,b}|u_av_{ab}|\le\sum_a |u_a|\sup_a\sum_b|v_{ab}|\). Iterating across the \(m\times m\) rectangle counts each ordered square once. Thus the denominator \(c_\vartheta\) is the product of the turn divisors, with the common modulus convention of Section~\ref{app:grid}. Before the turns the outer restriction is surjective. The last-path pairing carries the extra divisor equal to the order of the terminal matrix group modulo the level. Reduction identifies that order with the terminal level index, so it cancels upon multiplying the Petersson integral by that index. The resulting identity holds on every pair consisting of an outer form and a terminal dual form; the coefficient left over from the untwisted first and last path is common to them and to the twists. This gives exactly the family of delta tests used there.
+
+\input{sections/square_tests}
+\subsection*{Nonzero periods at one fixed real translate}
+We record the quantitative restriction input and its application, since a branching multiplicity alone would allow a zero integral for the chosen vectors. At a real place let the smaller group have rank \(d>0\), signs \(\epsilon\), and doubled Harish--Chandra parameter \(l\); let the larger group have signs \(\epsilon\oplus(+1)\) and parameter \(l'\). Write \(c_l,c_{l'}\) for the unit lowest-type coefficients and give the smaller group its compact-dual normalized Cayley-chart Haar measure. Call a parameter steep with scale \(B_0\) and \(s\) alternating coordinates if the remaining signs are positive with lowest-type weight zero, while on the ordered \(s\) coordinates the signs alternate starting at \(+1\) and the lowest-type weights strictly decrease in \([-3B_0,-B_0]\).
+
+The local input for detection by restriction is the following lower bound on these particular vectors. Suppose \(l,-l'\) are steep at \(B_0\ge1\) with \(s,s+1\) alternating coordinates, \(s\) even. In each rank \(d'\in\{d,d+1\}\) the doubled entries are distinct of parity \(d'-1\); opposite-sign half-parameters have gaps at least \(500(d')^3+h\). Both sets of doubled entries are bounded in absolute value by \(L\). If
+\[
+ \beta\ge\max\{10^{12},2d+1+L,(d+1)^4(6B_0)^{2s+2}\},
+ \qquad h\ge10^{30}\big((2d+1)^2\log\beta\big)^3 ,
+\]
+there is a \(y\) in the larger group with squared matrix norm at most \(\beta\) such that
+\[
+ \left|\int_{U(\epsilon)}
+ c_l(g)\overline{c_{l'}(y^{-1}(g\oplus1)y)}\,dg\right|
+ \ge \beta^{-20(2d+1)^2}\,
+               \vol\{g:\|g-1\|\le1\}.
+\]
+We detail the real estimate. On the active coordinates let
+\(\mu_i\) be the decreasing lowest weights of \(-l'\), \(\mu'_j\)
+the increasing lowest weights of \(-l\); the former are negative and
+the latter nonnegative. Set \(p(T)=\prod_i(T-\mu_i)\),
+\(q(T)=\prod_j(T-\mu'_j)\), and
+\[
+ [F]_i=\frac{F(\mu_i)}{\sqrt{|p'(\mu_i)q(\mu_i)|}}.
+\]
+Use \(v=[q]\) for the extra column and use the columns
+\(\sqrt{|p(\mu'_j)/q'(\mu'_j)|}\,[q/(T-\mu'_j)]\) for the embedding
+\(i_0\); extend \(i_0\) by the identity on the passive coordinates.
+Indeed the signed inner product of \([F]\) and \([H]\) is
+\((-1)^s\) times the sum at the roots of \(p\) of the residues of
+\(FH/(pq)\). For two different embedding columns that rational
+function has no pole at a root of \(q\) and is \(O(T^{-2})\)
+at infinity. For two equal columns the sole remaining finite pole
+is at \(\mu'_j\), whose residue gives the required diagonal sign
+after scaling. For the product of the extra column with itself the
+function is \(q/p\), with leading term \(1/T\); since \(s\) is even
+its squared signed length is one. Pairing it with an embedding column
+gives zero, again by residues. Inserting \(T\) in the product of two
+embedding columns gives the diagonal compression with entries
+\(\mu'_j\), by the same pole computation. Thus \(w=(i_0,v)\) is an
+isometry, and the linear phases of the two coefficients agree on the
+embedded Lie algebra. The nodes are distinct integers separated by
+at least one, and their differences are at most \(6B_0\). The
+displayed products give the entry bound \((6B_0)^{s+1}\);
+hence \(\|w\|^2=\|w^{-1}\|^2\le(d+1)^4(6B_0)^{2s+2}\le\beta\).
+
+Use \(y=w^{-1}\), \(J(g)=(w(g\oplus1)w^{-1})\oplus g\),
+\(D=(2d+1)^2\), and denote the period integrand by \(Z(g)\).
+Here the choice of position matters even after restriction to a
+small neighborhood: without equality of the linear phases the
+integral of \(|Z|\) would give no lower bound for the period. The
+stationary coefficient estimates in these coordinates are
+\[
+ |Z|\le G,\qquad |Z|\le2\operatorname{Re}Z+
+       6\beta^{-50D}G,\qquad G=(2/\|J(g)\|)^{9D}.
+\]
+To see the role of the gap, put \(T=D\log\beta\),
+\(\rho=10^{-13}/T\). After localization at the common compact
+coordinates, the logarithmic linear phases cancel in a \(4\rho\)
+neighborhood. To obtain the cone there, divide the two
+coefficients by the exponentials of their lowest-weight traces
+on the matrix logarithms. Stationarity cancels the phases, so \(Z\)
+is the product of the two resulting ratios. In the near-identity
+coefficient estimate those ratios differ from two reals
+\(a,c\in[0,1]\) by at most \(a/10+E\) and \(c/10+E\),
+respectively, with \(E=e^{-100T}\). The logarithms exist there since
+\(4\rho<1/2\), and \(4\rho T\le10^{-12}\). Multiplying the error
+bounds gives \(|Z-ac|\le0.21ac+4E\). Consequently
+\(|Z|-2\operatorname{Re}Z\le3|Z-ac|-ac\le12E\); off the localization region the gap gives
+\((1+\rho^2)^{-h}\le e^{-400T}\). Combining the cone with the
+independent decay bound \(|Z|\le G^2\) gives the displayed integrable
+error: if \(|Z|-2\operatorname{Re}Z>0\), it is at most both
+\(12e^{-100T}\) and \(3G^2\), hence at most \(6e^{-50T}G\).
+
+For the near-identity estimate, write \(n_0\) for either real
+rank, \(H=\log g_0\) for the logarithm in that group, \(\mu\) for
+its lowest-type weight and \(\lambda+\rho_{\rm rt}\) for its shifted
+parameter (here \(\rho_{\rm rt}\) is the root half-sum). For an
+integral weight \(u\) put
+\[
+ Q_u(H)=\sum_{a,b}|u_a-u_b|\,|H_{ab}|^2,\qquad
+ q_0=\tfrac14 Q_{-(\lambda+\rho_{\rm rt})}(H).
+\]
+For \(k\) in the maximal compact define \(m(k)\) to be the squared
+modulus of the product of the principal minors cut out by
+\(\{i:\mu_i\ge j\}\), divided at each \(j\le0\) by the determinant
+before taking the squared modulus. Only finitely many factors
+differ from one. Let \(A_\mu=\int m(k)\,dk\) with probability Haar
+measure. For the projection \(P_j\) onto \(\{\mu_i\ge j\}\),
+\(\sum_j\|[P_j,k]\|^2=Q_\mu(k)\): each ordered pair of entries
+is separated exactly \(|\mu_a-\mu_b|\) times. The squared singular
+values of the compression \(P_jkP_j\) on the range of \(P_j\) are at
+most one. Bounding their product by the exponential of minus the
+sum of their deficits, and using unitarity for the two
+off-diagonal blocks, gives \(m(k)\le e^{-Q_\mu(k)/2}\).
+
+In the compact integral for the coefficient the numerator is \(m(k)\).
+After removing the unipotent factors, the denominator is the product
+of shifted-weight minors. Its logarithmic expansion at the identity
+gives \(q_0-\operatorname{tr}(\operatorname{diag}(\mu)H)-r(k)\)
+with \(|r(k)|\le10^6\delta(q_0+Q_\mu(k)+n_0^2)\) for
+\(\|g_0-1\|\le\delta\), \(\delta T\le10^{-12}\).
+To see the constant in this estimate, put \(w=-(\lambda+\rho_{\rm rt})\),
+\(\delta_0=\|H\|_F\le2\delta\), and let \(P\) be the projection
+onto any one of the threshold sets of \(w\). Write
+\(A_1,A_3\) for the negatives of the two strictly triangular
+parts of \(H\) within the equal-sign blocks, in the parameter
+order for the reduced product \(Y=e^{A_1}e^He^{A_3}\).
+With \(Q=kPk^*\), the minor of \(k^*Yk\) is
+\(\det(1+Q(Y-1))\). In the logarithm of this determinant,
+the linear term is \(\operatorname{tr}Q(A_1+H+A_3)\).
+For \(B_1=A_1,B_2=H,B_3=A_3\), the quadratic term is
+\[
+ \tfrac12\sum_i\operatorname{tr}\bigl(Q B_i(1-Q)B_i\bigr)
+       +\sum_{i<j}\operatorname{tr}\bigl(Q B_i(1-Q)B_j\bigr).
+\]
+This follows by subtracting half the trace of
+\((Q\sum B_i)^2\) from the degree-two part of
+\(\operatorname{tr}Q(Y-1)\). At \(P\) the linear term is
+\(\operatorname{tr}PH\); the quadratic term is
+\(\|[P,H]\|_F^2/4\). Here the triangular masks remove the
+same-sign cross entries and the unitary Lie algebra relation
+pairs the two opposite blocks. Put \(x_0=\|[P,H]\|_F\),
+\(t_0=\|[P,k]\|_F\), \(\zeta=x_0+2\delta_0t_0\).
+In changing \(P\) to \(Q\) the errors in the linear and
+quadratic traces are bounded by \(\delta_0t_0^2\) and
+\(18\delta_0t_0\zeta\), respectively. To bound the higher
+terms, first let \(s\le1/10\) bound the three Frobenius norms.
+In total degree at least two the trace of a word with coordinate
+projections interspersed is bounded by the product of its matrix
+norms: use the Hilbert--Schmidt inequality on two factors and
+the operator norm on the rest. The absolute coefficients of the
+trace-log series are consequently majorized by those of
+\(-\log(2-\exp(3s))\), by expanding each exponential and then
+the logarithm. This majorant has nonnegative coefficients,
+linear coefficient \(3\), and value less than \(1/2\) at
+\(s=1/10\). Its tail of degree at least three is thus bounded by
+\(216s^3\), throughout that interval.
+
+If \(0<\zeta<\delta_0\), scale the two off-diagonal blocks
+relative to \(Q\) of every \(B_i\) by a complex number \(\tau\).
+On \(|\tau|<\delta_0/\zeta\) each resulting norm is at most
+\(2\delta_0\). The remainder after degree two is holomorphic
+there, vanishes at zero since the diagonal blocks then
+multiply within the compression, and is even by conjugation
+with \(2Q-1\). Schwarz's lemma applied twice bounds its value
+at one by \(216(2\delta_0)^3(\zeta/\delta_0)^2\).
+For \(\zeta=0\) it is zero, and for \(\zeta\ge\delta_0\) the
+ordinary cubic bound suffices. In every case the bound is
+\(10^4\delta_0\zeta^2\). Since
+\(\zeta\le x_0+t_0\), the sum of the three errors is at most
+\(10^5\delta_0(x_0^2+t_0^2)\).
+
+Sum over the thresholds of \(w\) with lower cutoff
+\(-M\), \(M=\sum_i|w_i|\). The determinant denominator
+cancels \(M\operatorname{tr}H\), since
+\(\det Y=\exp(\operatorname{tr}H)\).
+The quadratic term sums to \(q_0\), and the total error is
+bounded by \(10^5\delta_0(4q_0+Q_w(k))\).
+The entries of \(w+\mu=-2\rho_c\), the negative sum of the
+positive compact roots, have absolute value at most \(n_0\).
+Thus the change in the linear trace is at most \(n_0^2\delta_0\),
+and \(Q_w(k)\le Q_\mu(k)+2n_0^2\) because
+\(\sum_{ij}|k_{ij}|^2=n_0\). These inequalities give the
+asserted \(10^6\delta\) bound.
+
+Consequently the phase-normalized coefficient minus \(e^{-q_0}\)
+is the integral of \(m(k)e^{-q_0}(e^{r(k)}-1)/A_\mu\).
+Put \(S=q_0+Q_\mu(k)+n_0^2\). If \(S\le50000T\), then
+\(|r(k)|\le1/20\), so \(|e^{r(k)}-1|\le1/10\). Otherwise
+\(|r(k)|\le S/4\); since \(n_0^2\le T\),
+\[
+ -Q_\mu(k)/2-q_0+S/4\le -S/4+T/2<-5100T .
+\]
+The large-\(S\) contribution to the numerator is thus bounded
+by \(e^{-5100T}\). The normalized lowest-type squared norm is
+at least \(e^{-5000T}\). Indeed on the compact group the
+coefficient is the principal-minor product. Its modulus is at least
+\(1/2\) on the small coefficient ball at the identity. Covering the
+compact group, which is in the operator-norm unit ball, by translates
+of that ball gives
+\[
+ 1\le4\big(2000(n_0+L+1)^6\big)^{2n_0^2} A_\mu .
+\]
+Taking logarithms and using \(T\ge1,n_0^2,n_0^2\log(n_0+L+1)\)
+gives the asserted lower bound.
+Division by \(A_\mu\) gives a total error of at most
+\(e^{-q_0}/10+e^{-100T}\), as used on each of the two factors.
+
+For completeness let \(V,W\) be the respective Haar masses of
+\(\|J(g)\|\le\beta+1\) and
+\(\|J(g)-1\|\le (200\beta^5)^{-1}\). Properness of the block
+embedding makes these masses finite. Covering the first set by
+small matrix balls costs at most \(\beta^{16D}\): the relative
+radius loses at most \((\beta+1)^2\) on taking a quotient, the ratio
+\(3(200\beta^5)(\beta+1)^2\) is at most \(\beta^8\), and the real
+matrix dimension is \(2D\). The coefficient on the small ball has
+absolute value at least \(1/4\); the integral decay estimate is
+\(\int G\le16^{9D}V\). Integrating the two pointwise bounds gives
+\[
+ V\le\beta^{16D}W,\qquad
+ W/4\le2|\!\int Z|+6\beta^{-50D}16^{9D}V.
+\]
+Since \(24\beta^{-34D}16^{9D}\le1/2\) and
+\(16\beta^{16D}\le\beta^{20D}\), these imply
+\(V\le\beta^{20D}|\int Z|\). Finally \(\|g-1\|\le1\) implies
+\(\|w((g-1)\oplus0)w^{-1}\|\le\beta\), so the whole ball occurring
+in the asserted lower bound contributes to \(V\).
+
+For the grid take \(s=2\varrho+2\), \(L=\lceil20b\rceil\), \(h=r^7\), \(\beta=(\sqrt M)^{\lceil x\rceil}\). The weight lists at the two initial corners give exactly the alternating signs, zero passive weights, parities and gaps above. Writing \(Q_0=\sqrt M\), the bounds \(d+1,6B_0\le Q_0\) give \((d+1)^4(6B_0)^{2s+2}\le Q_0^{2s+6}\le\beta\). The size checks \(2d+1+L\le\beta\) and \(10^{30}((2d+1)^2\log\beta)^3\le r^7\) precede the choice of grid depth. Shrinking that depth in the separation argument leaves these Archimedean parameters fixed. The positive lower bound for the displayed matrix-coefficient integral is the specific restriction input for which the depth calculation alone supplies no proof. The unit ball contains an identity neighborhood, hence has strictly positive Haar volume. There are finitely many infinite places. Take the tuple of the individual \(y\)'s; the product of their period bounds is strictly positive. This single translate is the one used in the orthogonal-complement argument, before choosing a twist.
+
+\subsection*{From a single lift to the volume at the end of the chain}
+Write \(d_0\) for the good dimension, \(B_0'=fa\log^3 b/(mk)\)
+for the logarithmic denominator allowance, and \(D_1\) for the
+direction amount before multiplication by \(mk\). To compare two
+volumes one needs the determinant on the \emph{image} of the same
+lift. Let \(U_\xi\) be the finite comparison operator on the receiving
+space (the sum of the rank-one operators of its glued integral frame),
+and \(\Delta_\xi\) the determinant of its orthogonal compression to
+the good lift image. If \(H_j(\xi)\) denotes the product of Hecke
+values of the descent pair, contraction on the source gives
+\[
+ Z_j(\vartheta)\Delta_{\vartheta^j}
+     =C_j\big(H_j(\vartheta^j)/H_j(1)\big)^{d_0}.
+\]
+In fact the determinant of a form compressed to an image and pulled
+back by an injective matrix \(A\) gains \(\det(A^*A)\): writing
+\(A=QB\) in an orthonormal basis of its image gives
+\(\det(B^*Q^*UQB)=|\det B|^2\det(Q^*UQ)\).
+We specify the constant and where its nonvanishing enters. Let
+\(J_\xi\) glue tuples of forms on the smaller definite factor to
+forms on the receiving space and let \(\Theta_\xi\) be the good
+lift. With \(n_{\rm aut}\) the chosen multiple of stabilizer
+orders and \(h_-\) the hook number of the smaller weight, the
+comparison operator is \(U_\xi=n_{\rm aut}h_-^2J_\xi J_\xi^*\).
+On unfolding \(J_\xi^*\Theta_\xi y\) against a tuple, each
+choice of gluing lattice contributes its Weil scalar times the
+cardinality of its finite congruence group, the power of \(M\)
+clearing the splitting denominator, and an integral of \(y\)
+against the two theta factors. These are integrals of rapidly
+decreasing products and the class sums are finite. On the first
+factor the three exchanges give a scalar \(c'_\xi\) such that
+multiplication by \(c'_\xi\) changes every first-factor series
+into the same fixed choice function times the untwisted scale.
+The second-factor kernel is independent of \(\xi\). Testing on
+each copy separately therefore gives
+\[
+ c'_\xi J_\xi^*\Theta_\xi=\Theta^\circ,\qquad
+ |c'_1|^2/|c'_\xi|^2=H_j(\xi)/H_j(1).
+\]
+Here \(\Theta^\circ\) is the common period map. Its
+injectivity requires the choice functions to separate good forms
+when paired with the second-factor theta kernels. In particular
+a zero period annihilates each of these products, since its copy
+in the tuple can be tested alone and the cleared lattice scalar
+is nonzero. Here is the quantitative separation test. Put
+\(n_*=2ft^3,\ t=5r,\ B_*=b^{n_*}\). For a nonzero good form
+take a peak of its complex conjugate. The level and holomorphic
+gaps give first minimum at least \((5b^{24})^{-1/2}\) at every
+such peak. On this set a linear combination of the first-factor
+choice functions at \(g(h,1)\) approximates a fixed bounded
+function \(F_0(h)\), \(F_0(1)\ne0\), with error
+\[
+ 2 B_*^{-19}|F_0(1)|\|h\|_{\max}^{6n_*}.
+\]
+We detail the approximation since the same \(F_0\) must work at
+every such \(g\). Take the carrier space \(S\) of signature
+\((2m,m)\), and pad \(W_j\) by \(j\) negative and \(3m-j\)
+positive lines. Write \(\iota h\) for extension by the identity
+on these lines. Let \(v\) be the Fock vector of the padded
+product of minors, \(d\le b^{3/2}\) its homogeneous degree, and
+\(c_v(u,h)=\langle v,\omega_\infty(u,h)v\rangle\). Let \(g_1\)
+be a peak of the carrier form \(\phi^\circ\), so that
+\(\sup|\phi^\circ|\le2|\phi^\circ(g_1)|\) and the first
+minimum there is at least \((5b\sqrt b)^{-1/2}\).
+The two minima have product at least \(b^{-13}\): identity
+padding preserves the lower bound for the truncated minimum,
+and \(5b^{51/4}\le b^{13}\) on the parameter range.
+
+Let \(\chi_T\) run over the trace characters on matrices
+modulo \(\pi_M^2\). Denote by \(\theta_T\) the kernel with
+this character, the polynomial of \(v\), and the two specified
+splitting characters. For the fixed pair \((g_1,\widetilde g)\),
+where \(\widetilde g\) denotes the padded \(g\), take the finite
+datum
+\[
+ \Psi=\frac{1}{\#\{T\}}\sum_T
+    \overline{\theta_T(g_1,\widetilde g)}\,\chi_T .
+\]
+In its kernel the character mean of the two theta factors
+annihilates each difference \(y\) whose finite coordinates are
+nonintegral or nonzero modulo the modulus. The zero term is
+\(c_v(u,h)\); the remaining terms have unit phase and are
+Heisenberg coefficients at nonzero points of the moved
+homomorphism lattice after division by \(q_1/\pi_M^2\).
+Indeed multiplication by this scalar clears the finite coordinates:
+on a multiple of \(\pi_M^2\) it leaves multiplication by
+\(q_1\), which clears the additive conductor. Its modulus at
+infinity is \(q_1/M\). The homomorphism minimum is at least
+\(b^{-13}/(6c_E(ft)^2t^2)\), with \(c_E\) the cyclotomic
+conductor. With the real coordinate scaling
+\(\sqrt{2\pi\operatorname{Im}(\tau\mathbf j)}\) of the Weil
+datum, the resulting nonzero differences have length and mutual
+separation at least \(b^6\).
+
+Put \(s_*=2n_*\), and write \(D'\) for the number of complex
+homomorphism coordinates, so \(D'\le ft^2<s_*\). For a separated
+set as above the sum of \(\|y\|^{-2s_*}\) over the nonzero
+points is at most \((5/b^6)^{2s_*}\). Indeed the shell
+\(2^i b^6\le\|y\|<2^{i+1}b^6\) contains at most
+\((1+2^{i+2})^{2D'}\) points by disjoint balls of radius
+\(b^6/2\). The resulting geometric series is bounded by
+\(5^{2D'}/(1-2^{-2(s_*-D')})\le5^{2s_*}\) in units of
+\(b^{-12s_*}\). For the degree-\(d\) Fock vector the translated
+Heisenberg coefficient at \(y\ne0\) costs at most
+\[
+ \|\omega_{\rm lin}\|^{D'+2s_*}\|v\|^2
+ [4(d+D'+s_*)]^{s_*}\|y\|^{-2s_*},
+\]
+where \(\omega_{\rm lin}\) is the underlying linear substitution
+of \(u,h\), of norm at most \(\|u\|_{\max}\|h\|_{\max}\).
+For this last bound write \(\sigma=\omega_{\rm lin}\),
+\(A=d+D'\) and \(\lambda=(1+s_*/A)^{1/2}\). In the Gaussian
+Fock realization put \(B(x)=|\lambda^d v(x/\lambda)|^2\).
+Homogeneity and change of variables give
+\(\int B=\lambda^{2A}\|v\|^2\le e^{s_*}\|v\|^2\).
+Vacuum reproduction bounds the coefficient by
+\(\|\sigma\|^{D'}\int |v(x)v(\sigma x+y)|\,dx\), with
+normalized real volume. Pulling out the two Gaussian factors
+and using \(2uv\le u^2+v^2\) leaves
+\((B(x)+B(\sigma x+y))/2\) times
+\[
+ \exp\!\left(-\frac{s_*}{2(A+s_*)}
+             (\|x\|^2+\|\sigma x+y\|^2)\right).
+\]
+The two \(B\)-terms have equal integrals since the real change
+of variables preserves volume. Moreover
+\(\|y\|^2\le2\|\sigma\|^2(\|x\|^2+\|\sigma x+y\|^2)\).
+Using \(e^{-z}\le1/(ez)\) for \(z>0\) and canceling the factor
+\(e^{s_*}\) gives the claimed coefficient estimate.
+Thus the cost of the nonzero terms relative to \(c_v(1,1)\)
+is at most
+\[
+ (\|u\|_{\max}\|h\|_{\max})^{6n_*}
+       [100(d+2s_*)/b^{12}]^{s_*}
+ \le b^{-20n_*}(\|u\|_{\max}\|h\|_{\max})^{6n_*}.
+\]
+The last inequality uses the parameter bound
+\(100(d+2s_*)\le b^2\).
+
+For the real integral let \(m_1\) be the quotient of principal
+minors for the flat kernel and write
+\(c_v(u,1)=c_v(1,1)m_2(u)\overline{m_3(u)}\).
+Each determinant defining the padded polynomial uses all columns
+of one sign, which gives the indicated principal-minor factors
+under substitution. With the given real Haar measure set
+\[
+ J=\int |m_3(u)|^2\,du,\qquad
+ F_0(h)=\int\phi^\circ(g_1u)c_v(u,\iota h)m_1(u)\,du .
+\]
+Reproduction in the holomorphic weight of \(m_3\) gives
+\(F_0(1)=J\phi^\circ(g_1)c_v(1,1)\ne0\); \(J\) is the
+reciprocal product of the positive formal degrees. The weights
+of \(m_1,m_3\) have gap \(300n_*\), and the entries of the
+latter have modulus at most \(5b\). The real coefficient
+estimate gives
+\(\int |m_1(u)|\|u\|_{\max}^{6n_*}\,du\le b^{n_*}J\):
+after taking out \(2^{6n_*}J\), each place costs at most
+\(2^{13t^3}b^{14t^2}\) from the formal degree times the
+integral of \((2/\|u_\tau\|)^{10(3m)^3}\). The product
+times \(2^{6n_*}\) is at most \(b^{n_*}\) at these ranks.
+
+Finally replace \(c_v\) by the kernel for \(\Psi\) in this
+integral. Reproduction on the definite auxiliary space of rank
+\(6m+1\) expands the \(m_1\) factor in theta kernels indexed by
+its classes and determinant rows. Multiplying the two kernels
+forms the kernel of the orthogonal sum; expanding its finite
+datum in the trace characters gives precisely a linear combination
+of the first-factor choice functions. Its coefficients are fixed
+before \(h\) is varied. Integrating the preceding error, using
+\(\|\iota h\|_{\max}\le\|h\|_{\max}\), costs at most
+\(2|\phi^\circ(g_1)|b^{n_*}J\) times
+\(b^{-20n_*}|c_v(1,1)|\|h\|_{\max}^{6n_*}\).
+This gives the claimed \(2B_*^{-19}\) with the same nonzero
+normalizing value.
+If every period vanishes, the same holds for the linear combination,
+so the reproducing-kernel peak estimate gives
+\(\lvert F_0(1)\rvert\le(4B_*+1)2B_*^{-19}\lvert F_0(1)\rvert\).
+As \(B_*>10\), one has \(2(4B_*+1)<B_*^2\le B_*^{19}\), a contradiction. This separation is a property of the specified
+arithmetic kernels. Positivity of \(J_\xi J_\xi^*\) by itself
+would only give semidefiniteness.
+
+Taking the inner product of two such identities gives the
+following operator on the \emph{source} of dimension \(d_0\):
+\[
+ \Theta_\xi^*U_\xi\Theta_\xi =
+ \frac{H_j(\xi)}{H_j(1)}\,U^\circ,\qquad
+ U^\circ=\frac{n_{\rm aut}h_-^2}{|c'_1|^2}
+                    (\Theta^\circ)^*\Theta^\circ.
+\]
+Thus \(C_j=\det U^\circ>0\) by injectivity, and
+\(\Delta_1\ne0\). Dividing by the same
+identity at the trivial twist introduces \(\Delta_{\vartheta^j}/
+\Delta_1\) in the \emph{inverse} lift-volume ratio.
+
+Here are the two costs in that quotient. Write \(A=fmb\log^2 b\).
+Each complex conjugate of \(\Delta_1\) is at most \(e^{3Ad_0}\)
+in absolute value. At the chosen finite embedding the integral
+frame followed by projection costs at most \(e^{d_0 r\beta_\ell}\)
+on the determinant. Indeed let \(P_\xi\) project to the good lift
+image. The clearing operator \(L\) on that image has determinant
+of local modulus at least \(\exp(-d_0r\beta_\ell)\).
+For an integral lift, \(U_\xi\) preserves integrality away from
+the conductor and its output is orthogonal to false lifts.
+Consequently \(LP_\xi U_\xi\) preserves the lattice of integral
+lifts. Its determinant has local modulus at most one, whence
+\(\lvert\iota\Delta_\xi\rvert_\ell\le\exp(d_0r\beta_\ell)\)
+by multiplicativity. Here \(\sum_{\ell\in U}\beta_\ell\le B'_0\)
+for every finite set \(U\) of primes. Taking the fixed nonzero
+\(\Delta_1\) as common denominator gives a height of at most
+\(d_0(3A+rB'_0)\). This application of regularity uses precisely
+the \(j\)-th power of the selected twist.
+
+The arithmetic gain in the other factor comes from the main critical
+pairs. For such a pair write \(\phi_\xi\) for its rank-one source
+lift, \(\Xi,\Xi'\) for integral tests at the embedding and the
+conjugate embedding, and \(\rho_\xi\) for the ratio of a ramified
+empty-row pair. With \(P\) the orthogonal projection to
+\(\mathbf C\phi_\xi\), the underlying factorization is
+\[
+ \frac{\|\phi_1\|^2}{\|\phi_\xi\|^2}
+ =\|\phi_1\|^2\,\langle P\Xi,P\Xi'\rangle\,
+   \rho_\xi^{-2}\,
+   \frac{\rho_\xi^2}
+    {\langle\Xi,\phi_\xi\rangle\langle\phi_\xi,\Xi'\rangle}.
+\]
+The projected pairing is the product in the denominator divided by
+\(\|\phi_\xi\|^2\), which proves the identity in either inner-product
+convention used consistently. In the test construction the \(2z\)
+coordinates are partitioned into blocks of sizes \(12,4,4,2z-20\);
+here \(z>m\ge10000\). The derivative test occupies the first block,
+the twist the second, and a character of the finite torus classes
+separates the last two. Testing the Fourier coefficient on these
+classes gives the derivative divisibility factor
+\(\ell^{-\mathcal P_\ell}\), with \(\mathcal P_\ell\) the local
+prime sum, in the lower bound for the two pairings. The common
+nonzero test multiplier has all conjugates bounded by
+\(\exp(fmb/k+3x^{34})\). Projection and the empty-row ratio use the
+regular family of Section~\ref{app:simultaneous-data}. The main-pair
+height allowance is \(6B'_0-D_1\); its sign comes from the derivative
+factorial and the local prime sums, before applying the product formula
+to any completed basis. The other ramified ratios together cost at
+most \(10mx_1\), where \(x_1\) is the second cutoff. Thus the
+single-lift budget, after dividing by \(d_0>0\), is
+\[
+ 3A+rB'_0+10mx_1+k(6B'_0-D_1)
+       \le k\big((\log b)B'_0-D_1\big).
+\]
+Equivalently the size check is \(3A+10mx_1\le
+(k\log b-r-6k)B'_0\); it involves no sign assumption on \(D_1\).
+In dimension zero all the determinants in this comparison are empty.
+
+More explicitly, set \(n^\sharp=\lceil6b/k\rceil\) and put
+\(B(l)=\prod_{i=1}^{n^\sharp}((l-n^\sharp)_++i)\).
+It is important that the following multiplier is fixed before the
+coefficient place is chosen. For
+\(\kappa_\tau\le l_\tau\le\kappa_\tau+x^{42}\) take a nonzero
+value \(c_{\rm vac}\) of the integral vacuum in twelve copies and set
+\[
+ t=M^{12f}c_{\rm vac}\prod_\tau B(l_\tau)^2 .
+\]
+Write \(\mathcal T_{y_0}\) for the Taylor series of the twelve-column
+vacuum with finite test the indicator of the residue column \(y_0\)
+modulo \(\pi_M\); write \(v_0\) for the common vacuum normalization.
+The coefficient sought at a prime \(p\) is of multidegree \(\gamma\)
+with \(\sum_{i=1}^{12}\gamma_{\tau i}=l_\tau\) at each \(\tau\).
+Put \(F_p=\sum_\tau v_p(l_\tau!)\) and \(U_p=\sum_\tau v_p(B(l_\tau))\).
+In the formal-curve estimate the upper bound for the least valuation
+in these degrees is \(\mathcal P_p+2U_p-F_p\). At a nonsplit
+\(p\le k\), the coupled degrees use six copies: if \((\tau,e_\tau)\)
+is a near pair, take \(\lfloor l_\tau/p^{e_\tau}\rfloor\) copies of
+its paired degree. Subtract the resulting power degrees and their
+partner degrees from \(l\); the remainder is coordinatewise
+nonnegative. The other six variables realize this remaining degree.
+The valuation estimates add under multiplication since the two
+blocks have disjoint variables. Splitting the factorial among the
+three degree vectors introduces the valuation of the corresponding
+multinomial. By Legendre's formula it counts carries in adding the
+three base-\(p\) expansions, with multiplicity; the carry charge
+in the near-pair estimate is bounded by \(3f(\log b+2)\).
+
+Here are the local normalizations in this calculation. Write \(K\)
+for the quadratic CM subfield, \(q_p\) for the norm of its prime above
+\(p\), and \(\pi_p=\sqrt{-d}\) at \(p=d\), \(\pi_p=p\) otherwise.
+Let \(I_p\) be the odd positive integers at an inert prime, all
+positive integers at the ramified prime and the empty set at a split
+prime. The quantity charged is
+\[
+ \mathcal P_p=v_p(\pi_p)\sum_{\tau\in\Phi}\sum_{e\in I_p}
+       \bigl(\kappa_\tau/p^e-\kappa_{[-p^e]\tau}\bigr)_+ ,
+ \qquad v_p(p)=1 .
+\]
+The bracket acts by its class in the cyclotomic factor of the CM
+type, using the identity class when the integer is not prime to its
+modulus. The one-variable derivative rate is
+\(\gamma_p=1/(p-1)-v_p(\pi_p)/(q_p-1)\). At a split prime both
+\(\gamma_p\) and \(\mathcal P_p\) vanish. At a nonsplit prime
+\(p>k\) one has \(p>d\), so that this case is inert. At \(p=d\)
+there are no near pairs; the first six variables then have degree
+zero.
+
+For the inert calculation choose \(\varpi\) of valuation
+\(1/(p^2-1)\), put \(\lambda=\varpi^{p+1}/p\), and let \(\theta\)
+be the two-torsion translate of the normalized CM sigma function
+with \(\theta(0)=1\). The scaled logarithmic exponent on one curve,
+after its integral factor is removed, has reduction a unit multiple
+of
+\[
+ \left(\sum_{i\ge0}z^{p^{2i}}\right)^{p+1}
+ \equiv \sum_{\substack{e>0\ {\rm odd}\\ j\ge0}}
+              (z^{p^e}z)^{p^j}\pmod p .
+\]
+For the equality in the residue ring, multiply the even Frobenius
+powers by the odd ones. Each ordered odd-even pair contributes once;
+its smaller index is \(j\) and the difference is \(e\). Each
+coefficient involves only finitely many indices.
+
+The scale in this congruence comes from the CM endomorphism,
+rather than a freely chosen uniformizer. If \(T(z)=z+\cdots\)
+is the integral formal parameter expressed in the additive
+variable, its multiplication-by-\(\pi_p\) series has linear
+coefficient \(\pi_p\) and unit coefficient \(b_1\) in degree
+\(q_p\). Choose \(\varpi^{q_p-1}=-\pi_p/b_1\).
+Then \(Y(z)=T(\varpi z)/\varpi\) satisfies
+\[
+ Y(\pi_p z)/\pi_p=Y(z)-Y(z)^{q_p}+\pi_p E(Y(z)),
+ \qquad E\in z^2\mathcal O_{\mathbb C_p}[[z]] .
+\]
+Induction on degree gives \(Y\) integral: the coefficient of
+degree \(n>1\) is determined from earlier ones on division by
+\(1-\pi_p^{n-1}\), a unit. In the residue ring
+\(Y-Y^{q_p}=z\), with linear term \(z\); coefficient comparison
+gives \(Y=\sum_{j\ge0}z^{q_p^j}\) there. The actual formal CM
+parameter satisfies this stronger congruence modulo \(\pi_p\).
+
+For the theta factor write \(g=-\log\theta\) and project to its
+degrees \(p+1\bmod(q_p-1)\), obtaining \(g^\flat\). This
+projection is the average of \(\zeta^{-(p+1)}g(\zeta z)\) over
+the \((q_p-1)\)-st roots of unity. The complementary exponential
+\(\exp(g^\flat-g)\) is integral in the formal parameter: its
+\((q_p-1)\)-st power is the product of the integral theta
+quotients for these units, and the exponent \(q_p-1\) is prime
+to \(p\). The remaining exponent after scaling is therefore
+\(\Xi_1=-g^\flat(\varpi z)/\lambda\).
+The CM isogeny of norm \(q_p\) gives
+\(\theta(\pi_p z)=\theta(z)^{q_p}R(x(z))\) for an even section,
+where \(x=\wp(z+t_2)-\wp(t_2)\) and \(2\deg R<q_p\).
+Indeed the quotient has no pole off the translated two-torsion
+point, is even, and is thus a polynomial in its degree-two
+coordinate; its pole order is at most \(q_p\), which is odd.
+The normalization at zero gives \(R(0)=1\).
+Up to degree \(q_p-1\) the coefficients of
+\(q_pg-g(\pi_p z)\) have norm at most \(|\pi_p|_p\).
+For \(n\ge2\) the coefficient is
+\((q_p-\pi_p^n)[z^n]g\); the first factor has norm at most
+\(|\pi_p|_p^2\) and integration of the translated \(x\)-series
+gives \(|\pi_p[z^n]g|_p\le1\) in this range. The constant and
+linear coefficients vanish. Exponentiating in these degrees and
+using \(x=z^2+\cdots\) successively on its even leading terms
+gives \(R(x)=1+\pi_p H\) with \(H\) integral in the formal
+parameter. Taking the logarithm yields the integral Frobenius
+difference for \(g\). Projecting that difference and rescaling
+gives, at the inert prime, \(\Xi_1\equiv cY^{p+1}\pmod{\pi_p}\).
+In coefficient form the factor on degree \(n\) is
+\(1-\pi_p^n/q_p\); this is a unit congruent to one for
+\(n\ge p+1\). The lower coefficients of the projection vanish.
+It remains essential to know that \(c\) is a unit.
+
+One can check the indispensable unit at degree \(p+1\) directly.
+Let \(x(z)=\wp(z+t_2)-\wp(t_2)=z^2+\cdots\) at the normalized
+two-torsion point \(t_2\). Its integral model has
+\(x'^2=4x^3+a_1^2x^2+4x\),
+\(x''=6x^2+a_1^2x+2\), with \(a_1\) integral.
+For \(h_n=[z^{p-1}]x^n\), differentiate \(x^nx'\). The
+coefficient on the derivative side is \(p[z^p](x^nx')\).
+The coefficients through this degree are integral since \(p<q_p=p^2\)
+in the integral formal parameter. Hence modulo the maximal ideal
+\[
+ (4n+6)h_{n+2}+(n+1)a_1^2 h_{n+1}+(4n+2)h_n=0 .
+\]
+If \(h_1\) vanished in the residue field, the relation and \(h_0=0\)
+would force every \(h_n\) through \(n=(p-1)/2\) to vanish: for
+\(n+2\le(p-1)/2\), \(2(2n+3)\) is a unit. But the last \(h_n\)
+is one. Thus \(h_1\) is a unit. The second derivative of
+\(-\log\theta\) equals \(x\) up to its constant term, so the
+coefficient of the scaled exponent in degree \(p+1\) equals
+\(-h_1/(p+1)\), also a unit.
+
+To see how this coefficient detects a simultaneous degree, write
+\(\Theta=\prod_i\theta(L_i)^{c_i}\), with \(L_i=u_i^\dagger z\)
+the integral linear forms in the resolution of the identity
+\(\sum_i c_i u_i u_i^\dagger=1\). Substitution of these forms in the
+one-variable exponent and reduction modulo \(\pi_p\) replace
+\(\sum_i c_i L_i^{p^e}L_i\) by
+\(\Gamma_e=\sum_\tau z_\tau^{p^e}z_{[-p^e]\tau}\): raising the
+integral coefficients to \(p^e\) acts on the residue embeddings
+by Frobenius, and the resolution kills every off-diagonal entry.
+Scaling the forms by the common unit multiplies a coefficient of
+degree \((p^e+1)p^j\) by that power of the unit. The normalized
+multi-variable series thus has the form \(F=U\exp(\lambda\Xi)\),
+where \(U\) is an integral unit and \(\Xi\) is an integral sum
+of \(\Gamma_e^{p^j}\) with unit coefficients at \(j=0\).
+
+Use six scalars \((1,a_1',a_2',a_3',a_4',0)\) whose squares sum to
+zero. They exist over \(\mathbb Z_p\): represent the nonnegative
+integers \(p^n-1\) by four squares and take a convergent subsequence
+of their four coordinates in \(\mathbb Z_p^4\). Denote the scalars
+by \(\delta_i\), \(0\le i\le5\). In the theta addition law the
+quadratic factors of \(\prod_i F(\delta_i z')\) cancel and the
+result is an integral unit with constant term one. In this product
+replace the argument of its first factor by \(z'+z''\); denote the
+result by \(G\). For each selected source \(\tau\) differentiate
+\(j_\tau\) times in its partner coordinate of \(z''\), then put
+\(z''=0\). After division by \(\lambda^{\sum j_\tau}\), reduction
+kills every term in which fewer than \(\sum j_\tau\) derivatives
+act on the exponent, since \(v_p(\lambda)<0\). In the derivative
+of \(\Xi\), terms with \(j>0\) and derivatives of \(p\)-th powers
+vanish after reduction. For each selected partner, the near pair
+gives the unique lowest degree on the selected source coordinates.
+Its coefficient is a unit by the degree-\(p+1\) computation above.
+Consequently the coefficient at the product of these lowest
+degrees is a unit even after multiplication by the integral factor
+of constant term one. Writing \(\nu'\) for the source power degrees
+and \(\nu''\) for the partner degrees gives
+\[
+ \left|(\nu''!)\,[(z')^{\nu'}(z'')^{\nu''}]G\right|_p
+       =|\lambda|_p^{\sum_\tau j_\tau}.
+\]
+Here multi-index factorials are products. The substitutions use
+integral coefficients, so at least one original coefficient has
+norm as large as the substituted one. This is the saving from the
+selected pairs in the first six variables. No independence of the
+paired embeddings is assumed.
+
+To pass from the least valuation to a test on the actual finite
+space, expand the residue test in the indicators of the columns.
+There are \(M^{12f}\) columns. With the Fourier normalization this
+gives the common scalar \(M^{12f}c_{\rm vac}\). The ultrametric
+inequality selects a coefficient and a column such that
+\[
+ v_p\!\left(\frac{v_0^{12}[X^\gamma]\mathcal T_{y_0}}
+                        {M^{12f}c_{\rm vac}}\right)
+             \le \mathcal P_p+2U_p-F_p .
+\]
+Multiplying by \(\prod_\tau l_\tau!\) adds \(F_p\) and dividing by
+\(\prod_\tau B(l_\tau)^2\) subtracts \(2U_p\). This accounts for
+the bound \(\mathcal P_p\) on the normalized test. The residue
+column and monomial may depend on the coefficient embedding; the
+normalizing product \(t\) has all its conjugates of modulus at most
+\(\exp(fmb/k)\).
+
+For the four factors in the rank-one identity the height costs,
+in their order of appearance, are
+\[
+ B'_0-\sum_\tau J(\kappa_\tau),\qquad B'_0,\qquad
+ 2x_1,\qquad 2B'_0+\sum_\tau P_\tau(\kappa_\tau)
+\]
+with \(J,P_\tau\) as in Section~\ref{app:calcs}. In the last cost
+apply the test first at \(\iota\) and then at its composition with
+complex conjugation. If \(c_0\) is the common test multiplier after
+the other blocks are attached, the product of the two pairings has
+\(p\)-adic norm at least
+\(\left|\iota(c_0\overline{c_0}\rho_\xi^2)\right|_p
+p^{-2\mathcal P_p}>0\). This proves that both divisions in the
+fourth factor are legitimate. The two conjugates of \(c_0\) cost at
+most \(2B'_0\) at infinity, and the finite logarithmic cost on any
+finite set of primes is bounded by \(\sum_\tau P_\tau(\kappa_\tau)\).
+The norm of the twist conductor raised to the rank minus one is a
+unit at the selected coefficient prime. Summing the four costs and
+using \(x_1\le B'_0\) now gives \(6B'_0-D_1\).
+
+Let \(d_0\) be the target dimension, \(Z_j(\vartheta)\) the Gram determinant of the \(j\)-th lift and \(Z(\vartheta)\) the Gram determinant of the chain with its transported metric. For \(1\le i<j\le m\) let \(R_{ij}(\vartheta)\) be the product of the \(t\) critical ratios attached to the quotient of the \(j\)-th and \(i\)-th untwisted characters evaluated at \(\vartheta^{j-i}\). The single-lift norm identity on a joint eigenbasis gives a positive norm multiplier for each eigenline. Products of these multipliers give the single-lift Gram determinant; at a turn the common multiplier is raised to the number \(d_0\) of basis vectors. Hence, upon division by the twisted determinant, the factorization is
+\[
+ \frac{Z(1)}{Z(\vartheta)}
+ =\left(({\rm N}Q_\vartheta)^{e/2}
+       \prod_{1\le i<j\le m} R_{ij}(\vartheta)\right)^{-d_0}
+    \prod_{j=1}^m\frac{Z_j(1)}{Z_j(\vartheta)}
+\]
+for a single integer \(e\) independent of the twist. In this formula volume is the squared Hermitian covolume; a basis change by \(A\) multiplies it by \(|\det A|^2\). For each coefficient embedding the selected conductor is a unit at its coefficient prime, so its norm power has no finite-place cost there. The remaining inverse scalar has height at most \(m^2t x_1\le b\), by the all-powers ratio estimate. Each lift ratio has height at most \(d_0(fa\log^4 b/m-kD)\), where \(D\) is the one-direction contribution to the main term. Addition over \(j\) and multiplication by the common scalar therefore cost at most \(d_0(b+fa\log^4 b-mkD)\). This explains both the sign of the main term and the multiplicity of the scalar. The separate missing-column price \(x^{99}+bx^{75}+b\) enters only on completion to full dimension.
+
+
+For the integral seesaw let \(B=M^{fn(m)^2}\). At the \(j\)-th stage let \(\Omega_j\) be the finite cut in the finite group modulo the level of \(Y_j\). At zero it is the image of the chosen level. At \(j>0\) it covers all contributing orbits of the finite adelic Bessel subgroup. Define \(b_j(y)\) to be the number of translates of the cut, by this subgroup modulo its intersection with the standard level, containing \(y\); put \(b_0=1\). Sum over \(\prod_{0\le j<m}\Omega_j\) with weights \(\prod_j b_j(y_j)^{-1}\). Each contributing orbit is counted with total covering multiplicity one. For a function of all the class coordinates, integration of the next cut replaces it by
+\[
+   S'(y)=\sum_{w\in\Omega_j} b_j(w)^{-1}
+                    S(y_0,\ldots,y_{j-1},w,y_{j+1},\ldots).
+\]
+This finite sum commutes with each linear functional on the tensor space. In the real integral the adjoint lift moves the test form back one stage. Rapid decay of the automorphic test against the unfolded kernel gives the absolute integral required for that interchange. At stage zero the real factor is evaluation at the fixed translate times the index of the chosen level. Each subsequent stage integrates the real factor against the fixed real quotient measure. At the definite terminal group the integral of the two matrix coefficients is a scalar times their branching pairing. Thus, for fixed \(g,t\), the resulting scalar \(c_0\) is common to all twists. Pairing with an arbitrary terminal form gives the same statement for vectors by nondegeneracy. Equation~\eqref{eq:ramified-trace} specifies the identity on all source and target tests at the lower end.
+
+It remains to clear the finite tensor. For the pair of arrows \(2i,2i+1\) the finite evaluation gives a common coefficient \(C_i\) multiplying a sum of glued vacuum translates. The local expansion has denominator \(B^4\) away from the conductor and absolute coefficient sum at most one in the empty twist. Let \(\kappa_j\ne0\) be the integral-vacuum normalization on arrow \(j\); it is the vacuum scale raised to the product of its two endpoint ranks. Multilinearity gives one common coefficient
+\[
+ C=\prod_{i=0}^{\varrho}\frac{C_i}{\kappa_{2i}\kappa_{2i+1}}.
+\]
+The product denominator is \((B^4)^{\varrho+1}=B^{2m}\). Applying the weighted cut adds at most \(B^m\) to the multiplicative bound on the absolute coefficient sum in the empty twist. The finite tensor is thereby \(C\) times a combination of admissible translates with coefficients \(r_\vartheta\). Replacing each by its representative supported at \(M{\rm N}Q_\vartheta\) preserves its glued tensor. Adding equal coefficients preserves integrality and cannot increase the absolute sum. The level group permutes the cut with the same multiplicities, and equivariance of the evaluated tensor identifies this permutation with its action on the tensor; hence the sum is invariant. Multiplication of the coefficients by \(B^{2m}\) clears every denominator away from the twist conductor, and bounds the empty-twist absolute sum by \(B^{3m}\). If \(c_0 C\ne0\) the common scalar is \(c_0 C/B^{2m}\); if \(c_0 C=0\), every lower-chain value in this identity is zero and scalar one with zero finite combination works. Both choices precede the twist and work for every ramified source vector.
+
+\input{sections/omitted_factors}
+
+\section{Integral spanning at a polynomial auxiliary level}\label{app:grid}
+
+There are two simultaneous choices in Proposition~\ref{prop:short}. The level has to separate forms on restriction. The normalization of each lift has to make all evaluations integral away from its own conductor. We give the choice of level and follow it through the latter calculation. The scalar is common to the family, whereas the local integrality test omits the primes of each individual twist conductor. We carry this asymmetry through the choice of level.
+
+\begin{proposition}[Simultaneously integral short lifts at polynomial depth]\label{prop:short}
+Write \(R_\vartheta=\prod_{0\le i,j<m}{\rm turn}_{ij}(\vartheta)\) for the prescribed product of turn ratios. There is a system \(c_\vartheta\in\mathbb C^\times\), now indexed by \(m\)-fold twists, and numbers \(C\in\mathbb R,\ h\in\mathbb Z\), such that
+\[
+        |c_\vartheta|^2=C({\rm N}Q_\vartheta)^h R_\vartheta^2 .
+\]
+The principal forms \(y\) on \(Y_0\) satisfying the following two conditions span the entire principal space over \(\mathbb C\). First, for every \(\vartheta\), every \(\ell\nmid{\rm N}Q_\vartheta\), and every \(\ell\)-adic place used to test integrality, the level realization of \((c_\vartheta/c_1)L_\vartheta y\) is integral there. Second, for every field automorphism \(\sigma\) of \(\mathbb C\) and every finite adelic point \(g\) of the isometry group of \(Y_m\),
+\[
+            \|\sigma((L_1y)(g))\|_{\rm Weyl}^2\le \exp(x^{75}b).
+\]
+\end{proposition}
+The choice of one grid for the whole family and the per-edge calculation appear below. The change of auxiliary depth and the resulting height bound come from the polynomial-level construction developed in the remainder of this section (which gives the restriction argument and the norm and denominator calculations); Section~\ref{app:calcs} then charges the resulting cost to the missing columns. The archimedean bound concerns the untwisted chain; the simultaneous integrality concerns the twisted level realizations. These are conditions on the same spanning vectors.
+
+\begin{corollary}[Passage to independent columns]\label{cor:independent-short-columns}
+If a linear map on the initial principal space has image dimension \(j\), one may choose \(j\) independent image columns from the short lifts of Proposition~\ref{prop:short}.
+\end{corollary}
+\begin{proof}
+The image of the span of the short lifts is the span of their images. Choose independent images successively. As long as the chosen images span a proper subspace of the image, there is a short lift whose image is outside that subspace. This takes precisely \(j\) steps. Each original column therefore carries all the norm and integrality estimates for the same scalar system.
+\end{proof}
+
+\subsection*{Separation before choosing the twist}
+Set \(h=\lceil x\rceil^{38}\), \(\beta=(\sqrt M)^{\lceil x\rceil}\), \(R=\beta^{20r^4(f+1)}\), and choose \(\pi_M\) with \(\pi_M\bar\pi_M=M\). In the restriction theorem the separation needed from the second grid at each complex embedding is \(R^{3r+2}\le|\pi_M^h|\). Taking logarithms reduces this to
+\[
+ 20\lceil x\rceil r^4(f+1)(3r+2)\le h.
+\]
+Indeed, \(r\le3x^5\) and the degree bound
+\(\log f\le11\log x+\tfrac15\log\log b+C_P\) gives \(f\le x^{11.003}\) by Section~\ref{sec:seesaw-parameters}. With \(x\) an integer, the left side is at most \(20\cdot 3^4\cdot 2\cdot 11\,x^{37.003}\), which is at most \(x^{38}\) at the prescribed scales. Also \(h\le x^{40}\). The remaining conditions on the branching integral involve the rank, the gaps of the weights and the radius \(R\), all fixed before \(h\).
+
+Here are the two image assertions needed for surjectivity. First choose one real translate \(g_0\) at which no nonzero principal form \(y\) is orthogonal to all restrictions of the enlarged-space forms of the deep level. In the vanishing argument let \(S\) be an upper bound for \(\|y\|\). At any adelic point, split according to the first minimum of the moved Hermitian lattice. In the large-minimum region, unfolding the deep-level Poincaré period at \(g_0\) and using the radius inequality above bounds \(\|y\|\) there by \(S/2\). In the small-minimum region the cusp-period estimate and the variation estimate near the identity give the same bound. This is the use of the nonzero archimedean branching period; it is needed at every embedding before \(g_0\) can be chosen. More explicitly, let \(R=\beta^{20r^4(f+1)}\) be the radius
+above and \(C_{\rm cusp}\) the cusp constant of this Hermitian
+lattice. The division is at first minimum
+\((R^{-2}/(M C_{\rm cusp}^2))^r\), with equality in the
+large-minimum case. In the small-minimum case the variation of the
+reproducing kernel under a real displacement within \(R^{-2}\)
+is bounded by \((\beta/R)\) times the sum of its two translated
+majorants. Each has integral at most \(R/(16\beta)\). The change
+in the form is at most \(2S(\beta/R)R/(16\beta)=S/8\).
+Cuspidality then gives the required half bound by averaging the
+difference over the cusp period of zero mean.
+
+In the large-minimum case let \(v_*>0\) be the local volume
+normalization, \(N_*\) the branching exponent and \(A_*=r^4\).
+Convolution with the outer translated coefficient followed by the
+inner reproducing kernel gives \(\eta y(x)\), with
+\(\lvert\eta\rvert\ge(v_*/\beta^{N_*})^f\) by the product of the
+local pairings at the fixed translate. Orthogonality to the deep
+restrictions and unfolding bound the convolution in the integral
+by \(10S((2\beta)^{3A_*}v_*)^f/R\) times the inner kernel
+majorant. The latter has integral at most
+\[
+ \frac{R}{16\beta}\,
+ \bigl(\beta^{N_*}(2\beta)^{3A_*}\bigr)^{-f}.
+\]
+Indeed its one-place integral is bounded by
+\(8(2000(r+L+1)^6)^{2r^2}2^{2A_*}\), with \(L\) the bound
+on the parameters; multiplying the \(f\) estimates and using
+the radius and gap inequalities gives the displayed bound.
+Cancellation of the positive factor \((v_*/\beta^{N_*})^f\)
+leaves \(\|y(x)\|\le10S/(16\beta)\le S/2\).
+Thus \(S/2\) is again a global upper bound and iteration gives
+\(y=0\). The restriction comparison uses the branching lower bound stated in Section~\ref{app:two-arrow}.
+
+Second, on the trivial-twist triangle let \(T\) be the transposed chain from the definite outer grid space to the deep level and \(T^\dagger\) its weighted forward chain, with the two types identified by complex conjugation. If a deep-level form \(z\) is orthogonal to the range of \(T\), set \(U=T^\dagger z\) in these coordinates. Its conjugate is an outer-grid test: the integral kernel is fixed at the deep level and the finite level indices occur in the forward chain. Pairing with that test gives \(\|U\|^2=0\) by transposition. To see injectivity on the initial copy, denote by \(j_i\) its
+isometric inclusion in row \(i\) of the untwisted triangle. For
+a chain of length zero this is injectivity of \(j_i\). If a
+weighted chain of length \(s+1\) kills \(j_i z\), apply the
+downward arrow and commute it through the \(s\) remaining arrows
+using the square identities. The chain of length \(s\) on row
+\(i+1\) kills \(j_{i+1}z'\), where this vector is the downward
+image of the first lift of \(j_i z\). The first-edge comparison
+takes the initial copy injectively into that next copy. Hence
+induction gives \(z'=0\) and then \(z=0\). All weights here are
+those of the same untwisted triangle. Finite dimensionality then makes \(T\) onto. Let \(r_h\) be \(T\) followed by restriction at \(g_0\) and Petersson projection into the principal forms. If \(y\perp\operatorname{im}r_h\), its pairing with every deep-level restriction vanishes by the surjectivity just proved. The first assertion forces \(y=0\), proving surjectivity of this one map. The period defining the restriction on a test of the finer twist level agrees by level projection. This construction chooses \(g_0\) and \(r_h\) before the twist.
+
+\subsection*{Denominators and norms at this level}
+Write \(R_*=2n(m)\), \(H_0=br^4\), and \(Q_\vartheta\) for the twist ideal. At \(\ell\nmid {\rm N}Q_\vartheta\) the conductor of the twist is a unit. Counting the finite Fourier characters on an edge and clearing one coefficient in each Schur box, respectively, give the two factors
+\[
+ d_h=(M^h)^{2fR_*^2}(M^h d)^{H_0}.
+\]
+The first count bounds the order of the finite additive group used in normalized Fourier inversion. The second uses total row degree at most \(H_0\), hence at most \(H_0\) factors of the coefficient denominator. At the terminal branching character let \(L_\tau\) be its exponent at \(\tau\). The character and its conjugate can have opposite valuations, so one clears with the absolute exponent. The resulting common integer for all \(2m\) edges and the terminal character is
+\[
+ N_*=\prod_{\tau\in\Phi}(M^h q_1)^{m|L_\tau|}\,d_h^{\,2m},
+ \qquad |L_\tau|\le H_0+20b+1 .
+\]
+The Fourier multiplier counts the matrix entries in the chosen modulus; the character multiplier clears the negative valuations of the last character and of its conjugate. The remaining coefficients are algebraic integers at \(\ell\). Summing the finite class expression demands no further divisibility.
+
+For clarity, here are the sizes in the logarithmic normalization. Use \(m\le2\sqrt x,\ R_*\le2x^6,\ H_0\le81bx^{20},\ q_1\le x^{12},\ d\le x,\ \log M\le22x^{1/100}\). The logarithm of the terminal factor is \(O(bx^{69.513})\). The Fourier and row-degree contributions from all the edges satisfy
+\[
+ 2m\log d_h\ll x^{61.513}+bx^{58.51}.
+\]
+The exponents come respectively from \(\tfrac12+11.003+12+38+.01\) and \(\tfrac12+20+38+.01\). Thus \(\log N_*\le bx^{72}\) eventually on each fixed trajectory. This eventual assertion suffices for the signed remainder.
+
+The archimedean estimate must be made on the same forms. In the finite expansion of the \(2m\) edge kernels there are \(2m+1\) class variables and \(2m\) kernels. In the empty twist the logarithm of each class count is
+\[
+ O\!\left(fR_*^2\{\log(2q_1d(fR_*)^2)+h\log M\}\right).
+\]
+For the conjugated jet kernel the coordinate count costs \(O((C+1)(fR_*^2+1))\) and the row derivatives cost \(O(H_0(1+\log(H_0+1)+|\log\Omega|))\). Indeed, if \(s=\sum_i l_i\le H_0\), the multinomial
+coefficient \(s!/\prod_i l_i!\) is a positive integer, so
+\(\prod_i l_i!\le s!\le (1+H_0)^s\), including \(s=0\).
+Thus the factorial contribution to the logarithm is at most
+\(H_0\log(1+H_0)\). The same factorial bound covers the terminal and dual hooks. Here the conjugate vacuum constant \(C\le x\) and \(|\log\Omega|\ll x+\log(q_1d)\) on the fixed trajectory. The number of allowed translation coefficients has logarithm \(O(fh\log M(m^2R_*+4mR_*^2))\). In particular each class and kernel logarithm is at most \(bx^{72}\) eventually, and the last logarithm is \(O(x^{61.513})\). Substitution into the finite sum bounds each conjugate of the empty-twist pairing by \(e^{bx^{73}}\sqrt{B_-B_+}\), where \(B_\pm\) bound the squared norms of the two input vectors. Conjugation is used on this algebraic finite sum. It need not commute with an analytic integral.
+
+\subsection*{The same columns satisfy both tests}
+Transpose the first path, move successively across the \(m\times m\) turns, and test the last path against the delta form at the terminal point. Each turn contributes its ratio; the division by the corresponding untwisted scalar gives the twist normalization below. The path identity in Section~\ref{app:two-arrow} supplies nonzero \(c_\vartheta\) with the modulus in Proposition~\ref{prop:short}, and one common proportionality factor \(\beta_0\). Write \(A\) for the integral terminal pairing matrix. Its integral complementary matrix satisfies \(CA=h_\vee I\), with \(h_\vee\) the positive opposite hook number. Put \((s,\epsilon)=(h_\vee N_*/\beta_0,1)\) if \(\beta_0\ne0\), and \((s,\epsilon)=(1,0)\) otherwise. For every integral delta test \(v\) at a terminal point \(g\), and every integral outer form \(\phi\), the path comparison reads
+\[
+ v^{\mathsf T} A z_\vartheta(g)
+   =h_\vee\epsilon N_*\,\Xi_\vartheta(\delta_g(v),\phi),
+ \qquad z_\vartheta=(c_\vartheta/c_1)L_\vartheta(sr_h\phi).
+\]
+Testing coordinate vectors gives \(A z_\vartheta(g)\in h_\vee\mathcal O_\ell^R\) at the tested places (here \(R\) denotes the number of coordinates). Multiplication by \(C\) and cancellation of \(h_\vee\) gives integrality of \(z_\vartheta(g)\). Right translation carries the source lattice and its dual tests to the corresponding lattices at each finite point. Evaluation against the transported tests therefore gives the same integrality conclusion there. This explains why the same multiplier works even when a prime divides the hook.
+
+For the empty twist, the terminal dual norm test at this grid level costs at most \(e^{bx^{74}}\) before squaring, including the hook and \(N_*\). For the short spanning family of outer forms, decompose a form as a sum of delta forms on the definite lattice classes. The level lies in the free level of depth one, so a class stabilizer contributes no factor to a delta form. At each class \(c\), take a short rational frame \(Y_c\) whose columns in the class coordinates are integral. Apply its Weyl matrix to evaluation vectors with root-of-unity entries, including the determinants of the frames at the classes raised to the determinant-weight powers. These determinants account for the character part of the weight. Every coefficient is integral in class coordinates. All conjugates of each root of unity have absolute value one; the squared evaluation norm is at most \((6D(fR_*)^2)^{6(fR_*+H_0)}\) when the positive integer \(D\) lies in the different, here \(D=q_1 d\). These vectors span: any functional killing their images gives a polynomial vanishing on every tuple of roots of unity. Successively fixing all but one variable gives the zero polynomial in each variable, so every Weyl evaluation vector is killed. The Weyl matrix and determinant scalar of the short frames are invertible. Summing over the classes now gives the desired spanning family. Each squared norm has logarithm at most \(6(R_* f+H_0)\log(6q_1d(fR_*)^2)\le bx^{72}\) eventually. The product of the squared evaluation bound and the input squared norm is \(\exp(2bx^{74}+bx^{72})\), and \(2x^{74}+x^{72}\le x^{75}\) for \(x\ge3\). Thus the squared norms of the image columns are at most \(\exp(bx^{75})\). The scalar \(s\) is nonzero in both cases, so the images of the basis under \(sr_h\) still span. This proves the simultaneous assertion needed in Proposition~\ref{prop:short} along the trajectories of the prime estimate. The projection to the good component costs at most \(x^{99}\) in the squared logarithmic norm (the finite-level projector cost for the chosen target); the remaining per-column charge is \(b\). Hence each unoccupied dimension costs at most \(x^{99}+bx^{75}+b\). Section~\ref{app:calcs} charges this amount only on the missing fraction.

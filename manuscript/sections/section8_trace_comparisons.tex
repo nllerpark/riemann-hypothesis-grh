@@ -1,0 +1,93 @@
+\subsection*{The arithmetic map and its two trace comparisons}
+The projected map and its two moment tests come from the theta-lifting
+argument. Here the error on a bad conductor shell is measured by a finite
+trace. To control the contribution of failed frames we count the
+incidence of two minors on the same frame. The counting and the trace
+comparison enter separately below. At the terminal stage one uses the
+priced cover of Theorem~\ref{thm:priced}.
+
+Fix one datum of Section~\ref{sec:seesaw-parameters}. Write \(\mathcal C\) for the middle-lattice classes at the source level and \(\mathcal B\) for the index set of the tensor product of the archimedean Bessel bases. The source has counting inner product in the coordinates \(\mathbb C^{\mathcal C\times\mathcal B}\). Put \(u=s_0=|\mathcal C||\mathcal B|\), \(f=[E:\Q]/2\), \(M=p_0p_1\). Let \(\nu\) be the covolume of the rational unipotent lattice in the archimedean unipotent group, common to the classes, and \(J\) the principal level. The scale multiplying the Poincaré series is \((\vol(J)\nu)^{-1/2}\).
+
+For each \(s\in\Gamma\) put \(P_s=\Pi^*\rho_\Gamma(s)\Pi\) and \(\beta(s)=\|P_s\|_{\rm HS}^2\). With \(h_c\) the finite representative of class \(c\), the matrix coefficients between source basis vectors are the entries of the following class blocks, with the inner-product convention of the Petersson pairing:
+\begin{equation}\label{eq:physical-block}
+ \nu^{-1}\!\!\sum_{\substack{\gamma\in G(E)\\h_c^{-1}\gamma h_{c'}\ {\rm integral}\\
+                    {\rm red}(h_c^{-1}\gamma h_{c'})=s}}\! A_{c,c'}(\gamma).
+\end{equation}
+Here \(G\) is the unitary group of the filling. Each \(A_{c,c'}(\gamma)\) is the integral of the outer product of the Bessel vectors at \(y,\gamma^{-1}y\) against the two class cutoffs, in real Haar measure. In the unscaled pairing unfold the series of \(c\). The finite integral of each surviving term in the other series is the volume of one coset of \(J\); reduction gives precisely the indicated condition. The real integral is the displayed amplitude. Absolute convergence of the Poincaré series and of the unfolded coefficient product justifies integration term by term. The cancellation of their common normalization is given by the following identity. Scaling both factors cancels \(\vol(J)\) and leaves \(\nu^{-1}\). Squaring therefore costs \(\nu^{-2}\).
+
+Write \(B\le\Gamma\) for the reduced Bessel subgroup and \(R(s)\) for its compact model operator, zero off \(B\). On \(B\) this model is unitary. Changing the left Bessel representative in the block gives \(P_{bs}=R(b)P_s\) and \(R(bs)=R(b)R(s)\) for \(b\in B\). In particular \(R(1)=1\). In this subsection the three scales are
+\[
+ J_0=|B|u,\qquad M_0=u^2/(\deg_{\rm B}\mathfrak m(E,r)),\qquad \tau=b^{kf/4}.
+\]
+Here \(\deg_{\rm B}\) is the Bessel degree and \(\mathfrak m(E,r)\) the Hermitian mass. The first scale is \(\sum_s\|R(s)\|_{\rm HS}^2\). The admissible mass comparison for the middle lattice at level \(M\) is
+\begin{equation}\label{eq:mass-ratios}
+ b^{11kf}J_0\le M_0\le(M/b^6)^{kf}J_0.
+\end{equation}
+Section~\ref{app:pairs} specifies the arithmetic inputs to these comparisons and to the cut expansion.
+
+\begin{proposition}[Terminal stabilizer mass]\label{prop:terminal-mass}
+Put \(p=p_0\), \(d_0=\lfloor k/2\rfloor+2n\) and \(W_0=p^{d_0}\). Mark \(j\) sites above \(p\) with a permitted nonzero vector or covector at each, and let \(\Omega\) be their stabilizer in \(\Gamma\). If \(p^{(k-d_0)j}\ge b^{2kf}\) and \(T=W_0^{-j}M_0\), then \(\sum_{\Omega}\beta\le14T/\tau\le T\).
+\end{proposition}
+\begin{proof}
+The product of residue cardinalities over all oriented meets is at least \(z=p^j\). The cut same-link price in units of \(\nu^2\) is at most \(\tau^7 M_0/z^k\) by \eqref{eq:rational-inventory}. Put \(H=T/\tau\). This price is at most \(H\) because \(\tau^8=b^{2kf}\le z^k/W_0^j\). Also \(J_0\le H\): \(d_0\le501k/1000\), \(p\le b^{11}\), and \(j\le f\) give \(W_0^j\tau\le b^{11kf}\), so apply \eqref{eq:mass-ratios}. The remaining cut pairs cost at most \(J_0/\tau^9\le H\), and the squared truncation error is at most \(b^{-40}J_0\le H\). Thus the squared norm of the cut remaining terms is at most \(2H\). Restoring the tail costs at most \(2(H+2H)=6H\) by the squared triangle inequality. There is at least one marked site by the displayed covering hypothesis. Fixing its nonzero direction excludes all nonidentity rational scalar translates of the Bessel core by the scalar reduction test of Section~\ref{app:pairs}. The compact part has squared norm at most \(J_0\). Combining it with the remaining terms costs at most \(2(H+6H)=14H\). Finally \(\tau\ge b\ge1000\) as \(kf\ge40\).
+\end{proof}
+
+\begin{lemma}[All partial stabilizers]\label{lem:all-flag-masses}
+For every \(j\) and every choice of the indicated directions one has \(\sum_\Omega\beta\le 2W_0^{-j}M_0\).
+\end{lemma}
+\begin{proof}
+Use descending induction on the marked set. At \(j=f\), \(p\ge b^{10}\) and \(k-d_0\ge499k/1000\) imply the covering hypothesis. Otherwise choose a site outside the marked set. Write \(m_J=\sum_\Omega\beta\) and \(Y=2T/W_0\). By induction any additional vector or covector test at this site costs at most \(Y\). At each minor order \(l<n\) the one-site Fourier test gives
+\[
+ p\sum_{s\in\Omega:\det Z_l(s)=0}\!\beta(s)\le 2m_J+p^{l+r/2}Y .
+\]
+Indeed the transpose kernel has size at least \(p\) on the singular set. Expand its size with the factor \(p^{-l}\) as in the derivation of \eqref{eq:minor-failure}. The \(2p^l-1\) pairs with a zero component cost at most \(2m_J\) after normalization. Each remaining pair costs at most \(p^{r/2}Y\) before normalization, by Fourier orthogonality applied to the vector and covector fibres of the subgroup \(\Omega\). Its Gram kernel is \(\beta(s^{-1}t)\), obtained by conjugating \(\Pi\Pi^*\) by the two unitary translates. Since \(l\le n-1\) and \(r=k+2n-1\), \(p^{l+r/2}\le W_0\). Failure of the joint witness implies failure of at least one order at this site. Summing and using \(n/p\le b^{-9}\) bounds that part by \((2m_J+W_0Y)b^{-9}\). On the witnessed part Proposition~\ref{prop:link} with the cut restored gives the fourth-order bound \((1+4b^{-4})b^{-6kj}M_0\). Use \(W_0\le b^{6k}\), which follows from \(p\le b^{11}\) and the bound on \(d_0\). Adding the disjoint parts yields
+\[
+ (1-2b^{-9})m_J\le (1+4b^{-4}+2b^{-9})T.
+\]
+Since \(4b^{-4}+6b^{-9}\le1\), the desired bound follows without division by \(T\).
+\end{proof}
+
+\begin{proposition}[Paired-frame column energy]\label{prop:column-error}
+Fix \(i\in\{0,1\}\). Let \(K_i\) stabilize both distinguished first-frame directions at every site above \(p_i\). For \(g_1,\ldots,g_h\in K_i\) such that \(g_a^{-1}g_b\notin B\) for \(a\ne b\), each column satisfies
+\[
+ \sum_{a=1}^h \|P_{g_a^{-1}g_j}-R(g_a^{-1}g_j)\|_{\rm HS}^2\le4b^{-30}u .
+\]
+\end{proposition}
+\begin{proof}
+The product over both orientations at the \(f\) sites is \(z=p_i^{2f}\ge(M/b)^f\), since the ratio of the level primes is at most \(b\). Use \eqref{eq:rational-inventory}, \(\tau^7\le \tau^8=b^{2kf}\), and the upper mass comparison \eqref{eq:mass-ratios}. The cut same-link price divided by \(\nu^2\) is at most
+\[
+ (b^{2f}/z)^k M_0\le(b^3/M)^{kf}(M/b^6)^{kf}J_0=b^{-3kf}J_0.
+\]
+The paired fixer avoids nontrivial scalar cosets. Its other cut pairs cost at most \(b^{-40}J_0\) since \(\tau^{-9}\le b^{-40}\), and restoration of the full amplitudes costs at most \(b^{-20}\sqrt{J_0}\) in norm. The norm of the error over \(K_i\) is thus at most \((b^{-15}+2b^{-20})\sqrt{J_0}\le2b^{-15}\sqrt{J_0}\).
+
+Put \(F(s)=\|P_s-R(s)\|_{\rm HS}^2\). Left \(B\)-equivariance gives \(F(bs)=F(s)\). For fixed \(j\), the map \((b,a)\mapsto b g_a^{-1}g_j\) from \(B\times\{1,\ldots,h\}\) into \(K_i\) is injective: equality implies \(g_{a'}^{-1}g_a\in B\), then \(a'=a\), then the two elements of \(B\) coincide. Its image therefore contributes \(|B|\sum_a F(g_a^{-1}g_j)\) to a nonnegative counting sum bounded by \(4b^{-30}J_0\). Cancel \(|B|\).
+\end{proof}
+
+\begin{corollary}[Unprojected source loss]\label{cor:source-loss}
+For every source subspace \(U\), \(\dim U-\|\Pi P_U\|_{\rm HS}^2\le2b^{-15}u\).
+\end{corollary}
+\begin{proof}
+Take the one-element family \(g_1=1\). The preceding proposition bounds \(\|\Pi^*\Pi-1\|_{\rm HS}^2\) by \(4b^{-30}u\). The desired difference is \(\operatorname{tr}(P_U(1-\Pi^*\Pi))\). Its absolute value is at most \(2b^{-15}\sqrt u\,\|P_U\|_{\rm HS}\), and \(\|P_U\|_{\rm HS}=\sqrt{\dim U}\le\sqrt u\).
+\end{proof}
+
+\begin{proposition}[Projected and mixed comparisons]\label{prop:common-map}
+Equations~\eqref{eq:near} and~\eqref{eq:mixed} hold together on the given datum with \(e=2.000001b^{-6}\).
+\end{proposition}
+\begin{proof}
+Let \(G_i\) denote the product of residue groups at \(p_i\), with coordinate inclusion \(\phi_i:G_i\to\Gamma\). Write \(x_i\) for one minus the good central idempotent, the latter being the sum over the allowed polynomial-label tuples with a primitive member. Put \(d_i=\operatorname{Re}\sum_t x_i(t)\operatorname{tr} R(\phi_i t)\), \(\lambda=b^{-1236/125}\), \(\delta=\lambda/2\). Lemma~\ref{lem:bad-trace} gives \(d_i\le\delta u\).
+
+On operator-valued functions on \(\Gamma\) with counting inner product, let \(T_i\) be convolution by \(x_i\) through right translations by \(\phi_i(t)\). This is an orthogonal projection since \(x_i^*=x_i=x_i^2\). Take \(A(s)=R(s)\), \(Z(s)=(P_s-R(s)){\bf1}_{B\phi_i(G_i)}(s)\). Direct summation gives
+\[
+ \|T_i A\|^2=\langle A,T_i A\rangle=|B|d_i,\qquad
+ |\langle T_i A,Z\rangle|=|B|\left|\sum_t x_i(t)\operatorname{tr}(P_{\phi_i t}-R(\phi_i t))\right|.
+\]
+Indeed after moving \(T_i\) to the second argument, only \(s\in B\) contribute, and \(R(s)^*R(s)=1\) cancels the left translate in each term. In particular \(d_i\ge0\). The support of \(Z\) lies in the paired fixer at the other prime, so the full counting estimate in the proof of Proposition~\ref{prop:column-error} gives \(\|Z\|^2\le4b^{-30}|B|u\). Cauchy--Schwarz and cancellation of \(|B|^2\) give squared trace error at most \(4b^{-30}u d_i\). Hence the lost squared norm at one prime is at most \(u(\delta+2b^{-15}\sqrt\delta)\).
+
+The two good projections \(e_0,e_1\) commute. The summands \(1-e_0\) and \(e_0(1-e_1)\) of \(1-e_0e_1\) have orthogonal images and the latter costs no more than \(1-e_1\). Restricting the source to \(U\) cannot increase either squared loss. Corollary~\ref{cor:source-loss} now gives a projected loss, in units of \(u\), of at most \(\lambda+(2+4\sqrt{\lambda/2})b^{-15}\le2.000001b^{-6}\), using \(\lambda\le b^{-9}\), \(b\ge1000\).
+
+For the mixed comparison, Lemma~\ref{lem:all-flag-masses} and the Fourier calculation \eqref{eq:minor-failure} bound the failed part of the counting sum by \(2n(3/p)^f M_0\). At the empty marked set Proposition~\ref{prop:link} has excess \(c=2.0000001b^{-6}\). Restoring the cut gives at most \(4b^{-15}M_0\) of additional squared mass, since \((\sqrt{1+c}+h)^2\le1+c+4h\) for \(0\le c,h\le1\). Thus
+\[
+ \sum_s\beta(s)\le M_0\{1+2.0000001b^{-6}+4b^{-15}+2n(3/p)^f\}.
+\]
+The final two terms sum to at most \(10b^{-9}\le10^{-8}b^{-6}\), by \(n\le b,\ p\ge b^{10},\ f\ge1\). Multiplying by \(D_0/|\Gamma|\) and using \(D_0\le|\Gamma|\deg_{\rm B}\mathfrak m(E,r)\) gives \eqref{eq:mixed}, as the denominator of \(M_0\) cancels. The Poincaré map and its source inner product were fixed before either comparison. Both inequalities can now be weakened to \(e=x^{-63}/4\).
+\end{proof}

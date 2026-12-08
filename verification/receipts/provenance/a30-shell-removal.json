@@ -1,0 +1,14 @@
+{
+  "case": "a30-shell",
+  "producer": "New.A30.ConductorShell",
+  "consumer": "New.A30.ConductorCut",
+  "deleted": "sum_norm_reducedCharMean_sq_conductor",
+  "producer_source_sha256": "8a7378fca1b80cd568a0bdcf07796a0c7040555b3f067b728b7252a9c5e456ab",
+  "consumer_source_sha256": "d324d7acdfc1cd68dc0a0297a3df949739b608d5968323e0d4a718b161edec47",
+  "edited_source_sha256": "d86e11a10303e05fb2bb2f5f678fb8c6f585624f9e1eaf9d23bb7bbe6770ea9c",
+  "producer_exit": 0,
+  "consumer_exit": 1,
+  "diagnostic": [
+    "New/A30/ConductorCut.lean:60:33: error(lean.invalidField): Invalid field `sum_norm_reducedCharMean_sq_conductor`: The environment does not contain `New.Filling.sum_norm_reducedCharMean_sq_conductor`, so it is not possible to project the field `sum_norm_reducedCharMean_sq_conductor` from an expression"
+  ]
+}

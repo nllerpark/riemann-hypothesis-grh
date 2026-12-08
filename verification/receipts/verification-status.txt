@@ -1,0 +1,1 @@
+verify.sh exit=0

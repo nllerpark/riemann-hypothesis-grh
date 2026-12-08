@@ -1,0 +1,11 @@
+{
+  "declaration": "TrackA37.Hybrid.nonvanishing",
+  "failure": "Unknown constant TrackA37.Hybrid.nonvanishing",
+  "member_of_frozen_two_root_union": false,
+  "required_during_elaboration_of": "OrbitalMasses.Nonvanishing.SharpEndpoint",
+  "restored_original_module": "OrbitalMasses/Nonvanishing/HybridEndpoint.lean",
+  "sha256": "6a999e5414c5ab2f9eec2a6ca36f86011fda62e88341c41e4e6f65929a2e0ac4",
+  "transitive_missing_project_predecessors": [],
+  "trial_build_exit": 1,
+  "whole_module_restored_to_frozen_bytes": true
+}

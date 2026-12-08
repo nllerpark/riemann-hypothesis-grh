@@ -1,0 +1,95 @@
+\section{Summability over arbitrary denominator sets}
+\label{sec:euler-supply}
+
+\subsection*{The rational prime below a place}
+\begin{lemma}[Prime-square budget]\label{lem:prime-square}
+For any number field \(E\), let \(g=[E:\mathbb Q]\). Write \(q_w=\#\kappa(w)\) and \(p(w)\) for its least prime factor. For every finite set \(S\) of finite places of \(E\),
+\[
+                     \sum_{w\in S}\frac1{p(w)^2}\le\frac g2 .
+\]
+\end{lemma}
+\begin{proof}
+We have \(q_w=p^{f_w}\) at a place over \(p\), so \(p(w)=p\), and there are at most \(g\) distinct places above \(p\), including the ramified ones. For any finite set of rational primes the sum of their reciprocal squares is at most
+\[
+ \frac14+\sum_{j\ge1}\frac1{(2j+1)^2}
+   \le\frac14+\frac14\sum_{j\ge1}\frac1{j(j+1)}=\frac12.
+\]
+More explicitly, if \(m_S(p)\) is the number of members of \(S\) over \(p\), then the ideal factorization of \(p\mathcal O_E\) gives \(\sum_{w\mid p}e_wf_w=g\) and \(m_S(p)\le g\). The sum is \(\sum_p m_S(p)p^{-2}\), so the assertion follows. For ideal factorization and the residue-degree identity see \cite[Thms.~3.7 and 3.34, pp.~49, 59]{milne}. The telescoping inequality includes the rational prime \(2\) separately.
+\end{proof}
+
+\subsection*{The uniform ideal-zeta estimate}
+\begin{proposition}[A degree-uniform Euler bound]\label{prop:euler}
+Let \(\widehat{\mathcal O}_E\) denote the integral finite adeles of \(E\); its ideal zeta function sums the negative \(\sigma\)-th powers of finite indices. For \(u,v,n\in\mathbb Z_{\ge0}\) with \(ng\le2^v\),
+\[
+ \zeta_{\widehat{\mathcal O}_E}(u+v+4)^n
+          \le 1+\left(\frac{\pi^4}{90}-1\right)2^{-u}.
+\]
+The estimate holds also for the product restricted to any finite set of places. Every omitted local Euler factor is at least one at this argument. \end{proposition}
+\begin{proof}
+
+To see this, put \(t=u+v\), and write \(F(Q,s)=(1-Q^{-s})^{-1}\). For \(q_w\ge p(w)\ge2\), Bernoulli's inequality gives
+\[
+ (1-q_w^{-t-4})^{2^t}\ge1-2^tq_w^{-t-4}
+                  \ge1-p(w)^{-4}.
+\]
+For each \(p\), the total multiplicity after the \(n\)-th power is at most \(ng\). Hence, for a finite set \(S\),
+\[
+ \left(\prod_{w\in S}F(q_w,t+4)^n\right)^{2^u}
+         \le \prod_{p\in p(S)}F(p,4)\le\zeta(4).
+\]
+To justify the passage to all places, a finite-index ideal of the integral finite adeles contains an integer multiple of the entire ring: the index annihilates the quotient additively. The quotient by this multiple is a finite product of finite local rings at places dividing the integer. Its ideals split coordinatewise by the product idempotents. Pulling back gives local uniformizer powers, with exponent zero outside finitely many places. Conversely every such tuple gives a finite-index ideal of index \(\prod_w q_w^{e(w)}\). The sum over tuples supported in a finite set is the product of the corresponding geometric series. These nonnegative sums increase to the full series; the finite-product upper bound therefore also bounds the limit. If \(Z\) denotes the \(n\)-th power of that product, then \(1+2^u(Z-1)\le Z^{2^u}\). Using \(\zeta(4)=\pi^4/90\) proves the bound. \end{proof}
+The coefficient \(\zeta(4)-1\) is sharp for this full
+uniform statement: take \(E=\Q,\ n=1,\ u=v=0\) and all places.
+The left side is \(\zeta(4)\). Since \(\zeta(4)-1<1/4<1\),
+the proposition meets both the quarter-excess and the unit-excess
+thresholds with the same restriction \(n[E:\Q]\le2^v\).
+This sharpness concerns the uniform class of fields; it asserts
+no optimality for an individual CM filling.
+The prime grouping is the same as in Lemma~\ref{lem:prime-square}; the sharper zeta constant in Proposition~\ref{prop:euler} comes from retaining the product at \(4\).
+
+\subsection*{The auxiliary product charged to the cover}
+In the CM datum \(f=g/2\). At an unselected orbit represented by \(w\), the allowance is
+\[
+                      c_w=1+b^{-101}p(w)^{-2}.
+\]
+The single-orbit estimate uses \(q_w\ge4096\), valid at every finite place of a CM field containing a primitive \(5040\)-th root of unity. Indeed the prime-to-\(p\) part of the group of \(5040\)-th roots injects
+into the multiplicative residue group in characteristic \(p\):
+the kernel of reduction has no torsion of order prime to \(p\).
+If \(p\nmid5040\), then \(5040\mid q_w-1\).
+For \(p=2,3,5,7\), write \(q_w=p^a\). The following two orders,
+computed in prime-to-\(p\) moduli, must both divide \(a\):
+\[
+\begin{array}{c|c|c}
+p&(m_1,\operatorname{ord}_{m_1}p)&
+       (m_2,\operatorname{ord}_{m_2}p)\\\hline
+2&(5,4)&(7,3)\\
+3&(16,4)&(7,6)\\
+5&(16,4)&(7,6)\\
+7&(5,4)&(9,3)
+\end{array}
+\]
+Thus \(12\mid a\) in these four cases and \(q_w\ge2^{12}\).
+The required roots are present because \(5040\mid q_1\).
+The least prime factor in \(c_w\) may be smaller than the residue cardinality. Applying \(\log(1+t)\le t\) and Lemma~\ref{lem:prime-square} to a finite set of places \(S\), then using \(1000f\le b\) for the datum, gives
+\[
+              \log\prod_{w\in S}c_w
+              \le b^{-101}f\le\frac1{1000\,b^{100}} .
+\]
+There is no factor counting the number of selected or auxiliary primes on the right. For comparison, the explicit headroom estimate for any \(b\ge1000,\ C\ge1\) with \(\log C\le(1000b^{100})^{-1}\) reads
+\[
+     \left(1+\frac{500001}{1000000}b^{-6}\right)(C-1)
+          \le\frac{100020001}{10^{11}}\,b^{-100}.
+\]
+The two prices have different functions: the ideal-zeta price is uniform in a dimension and an exponent, while the logarithmic product prices the particular unselected orbits of a denominator-clearing set.
+
+\begin{corollary}[One representative of each orbit]\label{cor:orbit-product}
+Let \(\mathcal U\) be any finite collection of distinct conjugation orbits and choose \(w_U\in U\). If \(1\le c(U)\le1+b^{-101}p(w_U)^{-2}\), then
+\[
+                 0\le\log\prod_{U\in\mathcal U}c(U)
+                       \le (1000b^{100})^{-1}.
+\]
+\end{corollary}
+\begin{proof}
+Distinct orbits are disjoint. Thus \(U\mapsto w_U\) is injective and its image is a finite set to which Lemma~\ref{lem:prime-square} applies. Taking the logarithm before summing, one has
+\(\log c(U)\le c(U)-1\le b^{-101}p(w_U)^{-2}\). Summation gives the result since \(g/2=f\le b/1000\). The empty collection has product one and obeys the same estimate.
+\end{proof}

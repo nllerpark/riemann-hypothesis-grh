@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript by Park Junhu and identify the formal source revision used."
+type: software
+title: "Orbital Masses, Integral Determinants and Nonvanishing of Dirichlet L-Functions"
+authors:
+  - family-names: Park
+    given-names: Junhu
+version: 1.1.0-rc.2
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Park
+      given-names: Junhu
+  title: "Orbital Masses, Integral Determinants and Nonvanishing of Dirichlet L-Functions"
+  year: 2026
+  month: 12
+  notes: "A47 v1.1.0. Manuscript dated December 7, 2026, with a December 8 revision expanding the local arithmetic proofs and making the marked-level coverage explicit."

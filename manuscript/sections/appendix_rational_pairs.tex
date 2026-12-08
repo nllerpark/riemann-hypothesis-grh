@@ -1,0 +1,314 @@
+\section{Rational pairs and the one-prime projector}\label{app:pairs}
+
+\subsection*{Realization of the source and the target}
+The source is the space on the middle lattice at the pullback of the principal level. Its level stabilizers in each definite class are trivial. At the two selected primes, reduction is onto the product of the split general linear groups. One can therefore lift \(s\) in \eqref{eq:physical-block} before taking a matrix entry. Two such lifts differ by the principal level, which acts trivially. The admissible filling uses the level \(\pi_N\) and the Bessel system at each infinite place of this same lattice. The differing scales \(\kappa_\tau\) determine the archimedean system. They do not change the finite reduction map. The target dimension is the dimension of the good summand on the terminal definite space; forgetting the summand bounds it by the dimension at principal level. Counting the definite classes with their stabilizer weights gives \(|\Gamma|\mathfrak m(E,r)\) times the dimension of the archimedean coefficient representation. The Weyl dimension product at its parameters is \(\deg_{\rm B}\): the discrete-series formal-degree product and the compact Weyl product have the same shifted weights and the same factorial denominator. This is the target factor used in Proposition~\ref{prop:common-map}.
+
+Here is the mass normalization in \eqref{eq:mass-ratios}. Write \(d_{\rm B}=|\mathcal B|\), \(L=\log b\), and \(U_M=M^{f\varrho(2k+2\varrho+1)}\), the order of the finite unipotent group at the principal level. The class count at the split prime \(N\) has the factor \((N^k-1)^f\), since the stabilizer fixes a nonzero vector independently at each of its \(f\) places. In the ratio the remaining definite masses have ranks \(k\) and \(r\). With the counting normalization of Section~\ref{sec:global-assembly}, the identity reads
+\[
+ \frac{M_0}{J_0}=\frac{d_{\rm B}(N^k-1)^f\,\mathfrak m(E,k)}
+ {U_M\,\deg_{\rm B}\,\mathfrak m(E,r)} .
+\]
+In logarithmic form the degree and mass comparisons give
+\[
+ \left|\log(M_0/J_0)-kf(\log M-\tfrac{15}2L)
+     -\log(d_{\rm B}((k-1)!)^f)\right|\le kfL/4.
+\]
+The factorial comes from the index \(k-1\), the sole index in the degree product from \(k-1\) to \(r-1\) absent from the telescoping mass product from \(k\) to \(r-1\). The logarithm of the factorial factor including \(d_{\rm B}\) lies between zero and \(5kfL/4\). At the upper end the coefficient of \(kfL\) is therefore \(-15/2+1/4+5/4=-6\). At the lower end \(M\ge b^{19}\) gives \(19-15/2-1/4\ge11\). Positivity of \(J_0\) permits exponentiation and multiplication by \(J_0\).
+
+\subsection*{Counting pairs before taking the square}
+In a fixed pair of classes \(c,c'\), a near representative is one representative per double coset of the rational frame-fixing unipotents at principal level for which the archimedean cutoff box meets its translate. The residue condition includes integrality of the translated isometry in the lattice group. The block is agreeing when the two integral unipotent characters coincide whenever their reductions obey \(\bar u s=s\bar u'\). Integration over these unipotents kills a nonagreeing block by character orthogonality. In the agreeing block the rational link records the two middle coordinates of a vector orthogonal to both isotropic frames. A nonsingular term has
+\(|D_n|^2-N^2|D_{n-1}|^2\ne0\), where \(D_i\) is the leading \(i\)-th minor of the two-frame Gram matrix (the square denotes the CM norm). Keep together the terms of the same nonsingular link.
+
+Write \(n_p=|B||\mathcal C|/N^{kf}\). For a pair of representatives let \(L_{12}\) be the intersection of their two term lattices in the saturated common definite subspace. Specifically a vector in the middle class lattice belongs to a term lattice if, after addition of an element of \(M\) times the isotropic lattice, it is orthogonal to that term's translated frame. Write \(d\) for the Hermitian discriminant of \(L_{12}\) and \(\ell=k-\operatorname{rank}L_{12}\). It is this saturated rational subspace intersected with the two \emph{integral} term lattices that enters the count. At cell \(j\), write \(G_\gamma=M^{2f\min(j,\varrho)}g_\gamma\), with \(g_\gamma\) the larger of the discriminant gauge and the leading-minor gauge. The normalized single-orbit majorant is
+\[
+ w_\gamma=\tau^2\sqrt{D_j/(n_p G_\gamma^k)},\qquad
+ D_j=\begin{cases}M_0&j=\varrho+1,\\J_0/\tau^{16}&j\le\varrho.\end{cases}
+\]
+The majorant estimates a summed cut orbit in units of \(\nu\). Section~\ref{app:all-coranks} gives both denominators before taking the maximum and follows the two index factors through Schur's inequality. In particular a comparison for a discriminant-only majorant cannot prove an estimate for the smaller two-gauge expression by reversing an inequality.
+
+Suppose \(\Omega\subseteq\Gamma\) and every element of \(\Omega\) has meet norm at least the positive integer \(z\). On the same nonsingular link one has \(\ell=1\) and \((zd)^2\le G_\gamma G_{\gamma'}\). The link is the graph of an isometry after exchange of the distinguished coordinates. Requiring both output and input to have zero distinguished coordinate cuts this graph down to dimension \(k-1\) in the nonsingular cell. In particular, multiplying the two single-term bounds gives \(w_\gamma w_{\gamma'}\le \tau^4 M_0/(n_p z^k d^k)\). There is no choice of independent residue for the second member of the pair.
+
+For clarity, the discriminant count used at this point is
+\[
+ \sum_{c,c'}\sum_{\rm nonsingular\ pairs\ of\ definite\ corank\ one} d^{-k}
+         \le n_p\,\tau^2 b^{2260 n^4 f}.
+\]
+Here are the hypotheses of Lemma~\ref{lem:marked-average} on this pair.
+With \(K_c^0\) the kernel of the marked residue row, each term lattice
+is the intersection of \(K_c^0\) with the inverse image of the
+isotropic frame congruence. Thus
+\(L_{12}=\operatorname{Sat}(V_{12})\cap L_\gamma\cap L_{\gamma'}\)
+lies in \(K_c^0\), for the left representative of this very block.
+To check its rank, first take the common link subspace and the
+first term lattice. The link splitting over the agreeing block
+gives there a full lattice in the common link. Imposing the
+second frame congruence on this lattice gives \(L_{12}\): the
+quotient maps injectively into the torsion group of that frame
+by the residual frame products. The torsion index is finite and
+positive at its cell rank. Thus the two lattices have the same
+rank \(\dim_E V_{12}\); in the corank-one sum this is \(k-1\).
+For a near pair, put \(i=k+1-\dim(\operatorname{link}\gamma\cap
+\operatorname{link}\gamma')\). The gauge comparison in
+Section~\ref{app:all-coranks}, with meet norm at least one, gives
+\(d^2\le(2/M)^{2if}G_\gamma G_{\gamma'}\).
+Each near gauge is at most \(H=b^{n^3 f}\), and \(M/2\ge1\);
+hence \(d\le H\). The left class, common residue label, rank and
+discriminant therefore belong to the same summation.
+
+The sum is over bounded-discriminant near representatives above one agreeing block, with \(d\le b^{n^3 f}\). The following explains the factors in the count. At fixed left class, finite Bessel label and lattice \(L_{12}\), a single representative takes at most \(b^{148n^3 f}\) frame-Gram values. At fixed Gram the phase and integral correction coordinates cost at most \(b^{640n^4f}\) and the final isotropic residues at most \(b^{342n^4f}\). In the latter count the modulus \(M|D_j|^2\) has index at most \(b^{(46+296n^2)f}\), raised to the power \(\varrho n\le n^2\). Thus one member costs at most \(b^{1130n^4 f}\), and the square gives \(b^{2260n^4 f}\). The sum of the remaining \(d^{-k}\) weights over the rank \(k-1\) lattices of all left classes is at most \(|\mathcal C|\tau^2/N^{kf}\). The finite label gives the factor \(|B|\). This order of counting permits different right classes and fixes the lattice before squaring. The required fibre estimate is the following finite count.
+
+\begin{lemma}[A fibre with fixed nonsingular Gram matrix]\label{lem:fixed-gram-corank-one}
+Fix the left integral class, a single finite Bessel label, and a
+rank \(k-1\) adelic lattice of discriminant \(d\) contained in the
+term lattice of every member. Let \(Z\) be their common frame Gram
+matrix, realized by a near representative with nonzero term
+discriminant. Set \(a=M\det Z\), \(a'=M\det Z\,\overline{\det Z}\),
+and write \(\mathfrak N(t)=[\widehat{\mathcal O}:t\widehat{\mathcal O}]\).
+Allowing every right class, the cardinality of this fibre is at most
+\[
+ b^{(296n^2+120n+2)f}
+ \big(\mathfrak N(a)d^2\big)^{\varrho}
+ \mathfrak N(a')^{\varrho n}.
+\]
+\end{lemma}
+\begin{proof}
+An empty fibre contributes nothing. Fix the Gram matrix \(Z\) and one member in a nonempty fibre. Write \(Y_\gamma\) for the middle part of its frame, \(e_{\rm top}\) for the last coordinate vector and \(\delta\) for the nonzero term discriminant. The cofactor residual \(v_\gamma=Y_\gamma\operatorname{adj}(Z)e_{\rm top}\) satisfies \(N\langle v_\gamma,v_\gamma\rangle=\delta\). Containment of the common lattice puts the residual in its one-dimensional orthogonal complement. Relative to the reference residual, it is therefore multiplied by a scalar \(\zeta\) of CM norm one. Pairing with the reference residual gives \(\delta\zeta=N\langle v_{\rm ref},v_\gamma\rangle\) in the convention linear in the second variable. The frame-integrality bound clears this pairing after a further factor of \(N\). The algebraic integer to be counted is \(N\delta\zeta\); it is essential to keep the denominator. Bounding its conjugates in the frame box gives at most \(b^{(296n^2+120n+2)f}\) choices.
+
+At equal residual, let \(P\) be the first \(\varrho\) rows of \(Z\). The differences of the middle parts factor as \(Y_\gamma-Y_{\rm ref}=M\eta P\): their row differences annihilate \(\operatorname{adj}(Z)e_{\rm top}\), so lie in the span of the first \(\varrho\) rows, which are independent. Write \(a=M\det Z\). In an integral class basis the correction columns \(v\) satisfy \(av\in\widehat{\mathcal O}^k\) and \(Bv\in\widehat{\mathcal O}^{k-1}\), where \(B\) is pairing with the common lattice columns. The first assertion uses the inverse of \(Z\); the second uses their defining integral lifts in both frames. Let \(Y\) be the matrix of those lattice columns in class coordinates. Then \(G=BY\) is their Gram matrix, invertible over the finite adeles, and \([\widehat{\mathcal O}:(\det G)]=d^2\). Here and below the brackets denote the additive index of the principal ideal.
+
+To count these correction classes modulo integral vectors, put \(Q=\widehat{\mathcal O}/a\widehat{\mathcal O}\). The map \(v\mapsto av\bmod a\) injects them into \(\ker(B:Q^k\to Q^{k-1})\); its kernel in the original module is precisely the integral vectors. As \(\operatorname{im}(BY)\subseteq\operatorname{im} B\), finite kernel-image counting gives \(|\ker B|\le |Q|\cdot|\ker(G\bmod a)|\). The latter square matrix has as many cokernel as kernel elements. Reduction surjects onto its cokernel from \(\widehat{\mathcal O}^{k-1}/G\widehat{\mathcal O}^{k-1}\), of order \(d^2\) by the determinant index formula. Thus all \(\varrho\) correction columns together cost at most \((|Q|d^2)^\varrho\). This argument permits nonsaturated lattices and pairs conjugate places in the global Gram matrix.
+
+Equal corrections modulo the class lattice give an integral difference in \(M\eta P\). The permitted unipotent translation with this difference matches the middle parts. In the nonsingular top cell the remaining upper isotropic coordinates, \(\varrho n\) in number, are read modulo \(M\det Z\,\overline{\det Z}\); equality there gives the same class and the same near double coset by integral frame separation. The bounds on the indices of \(a\) and of this last modulus are \(b^{(148n^2+46)f}\) and \(b^{(296n^2+46)f}\). Inserting \(d\le b^{n^3f}\) gives the two exponents \(640n^4 f\) and \(342n^4 f\) above. In fact \(\varrho\le n\), so before rounding, the phase and the
+correction columns have joint exponent in units of \(f\) at most
+\[
+ 296n^2+120n+2+\varrho(148n^2+46+2n^3)\le640n^4.
+\]
+The final coordinates cost at most
+\(\varrho n(296n^2+46)\le342n^4\). This proves the displayed
+fibre estimate and its rounded bound \(b^{982n^4 f}\) when
+\(d\le b^{n^3 f}\).
+\end{proof}
+One may now sum over the Gram image, of size at most
+\(b^{148n^3 f}\), before squaring. The resulting exponent per
+member is at most \(1130n^4f\), for the same left class, finite
+label and common lattice. Independent choices of a second label
+or of a second lattice would invalidate the pair estimate.
+
+Multiplying the two estimates cancels \(n_p\), and \(b^{2260n^4 f}\le\tau\) by the rank reserve. The residue and rational link of a pair are uniquely determined by either nonsingular member and its block, so the pair is charged at most once. Restoring the factor \(\nu^2\) gives the physical bound
+\begin{equation}\label{eq:rational-inventory}
+ \sum_{c,c'}\sum_{s\in\Omega}\sum_{\Lambda}
+       \|A^{\rm cut}_{c,s,c',\Lambda}\|_{\rm HS}^2
+       \le \nu^2\tau^7 M_0/z^k .
+\end{equation}
+Here the sum in \(A^{\rm cut}_{c,s,c',\Lambda}\) includes only nonsingular terms of rational link \(\Lambda\).
+
+For the other pairs put \(i=k+1-\dim(\Lambda_1\cap\Lambda_2)\). At each corank \(\ell\le n^3\) the discriminant count is \(n_p\tau^{\ell+2}\). The product bound is \(\tau^4 D/(n_p\eta^k d^k)\) whenever the cell masses are at most \(D\) and \((\eta d)^2\le G_\gamma G_{\gamma'}\). If the links coincide in the complementary sum, both discriminants vanish, \(\ell=0\), and the lower-cell mass is \(J_0/\tau^{16}\); take \(\eta=1\). For distinct links the lattice index gives \(\eta=(M/2)^{if}\), \(i\ge1\), and \(\ell\le i+1\). Then, writing \(m'=kf\) and \(u'=\tau(2/M)^{m'}\le1\), we have
+\[
+ \frac{\tau^{\ell+6}M_0}{\eta^k}\le \tau^7(u')^i M_0
+       \le \tau^8 (2/b^6)^{m'}J_0\le\tau^{-12}J_0 .
+\]
+The last inequality uses \(\tau^4=b^{m'}\) and \(b\ge2\). The singular equal-link case costs \(J_0/\tau^{10}\) at its corank. More precisely both kinds of products obey the common pointwise majorant \(J_0d^{-k}/(n_p\tau^{\ell+12})\): in the singular case \(\ell=0\). Hence their \emph{combined} cost per corank is at most \(J_0/\tau^{10}\). Summing over at most \(n^3+1\le\tau\) coranks costs \(J_0/\tau^9\). All majorants are nonnegative, so these groupings follow by summing finite subfamilies and taking suprema. The additional full-minus-cut squared error is \(b^{-40}J_0\) in normalized units; it is the archimedean cutoff estimate, distinct from the rational pair count.
+
+The exclusion of scalar terms at a marked place has a short independent check. A scalar \(\zeta\in\mathcal O_E\) of CM norm one is a root of unity: the monic polynomials of its positive powers have integral coefficients bounded in terms of \([E:\Q]\), since every conjugate has modulus one. Two powers must coincide. A nontrivial torsion element reducing to one at a place of characteristic \(p\) has order divisible by \(p\), since summing the geometric series at its exact order and reducing gives zero modulo \(p\). Such an element would place a primitive \(p\)-th root in \(E\), forcing \(p-1\le [E:\Q]=2f\), excluded by the selected-prime size. In the frame a Bessel element is upper unipotent. Its product with a scalar can have a nonzero fixed vector only when that scalar reduces to one. In inverse-adjoint coordinates the multiplier is inverted, with the same consequence. This proves the scalar exclusion used at a single marked site.
+
+\subsection*{The complete one-prime trace}
+\begin{lemma}\label{lem:bad-trace}
+At either selected prime the bad Bessel trace \(d_i\) of Proposition~\ref{prop:common-map} satisfies \(d_i/u\le b^{-1236/125}/2\).
+\end{lemma}
+\begin{proof}
+Put \(q=p_i\). On the product \(G_i\) let \(\mu(t)\) be the full conjugacy average of the reduced Bessel character, normalized to one at the identity. The compact trace in class coordinates, divided by \(u\) and tested by a central element \(e\), is \(\operatorname{Re}\sum_t e(t)\mu(t)\). Indeed the model is unitary on \(B\), and class conjugation leaves the coefficients of \(e\) fixed. Conjugators at distinct sites are chosen independently, and the reduced character is the product of the local characters. Consequently
+\[
+ \sum_{t\ne1}|\mu(t)|^2
+   \le(1+4q^{-k-1})^f-1\le b^{-36}.
+\]
+The first inequality is the full-group counting-energy estimate of Section~\ref{sec:krylov-pairs}, with counting measure. For the second, \(q\ge b^{10}\), \(k\ge3\), \(f\le2b\) give \(4fq^{-k-1}\le8b^{-39}<1\); use \(e^t-1\le2t\) for \(0\le t\le1\) and \(16b^{-39}\le b^{-36}\).
+
+For a self-adjoint central idempotent, the coefficient of \(1\) in \(e^*e=e\) gives \(\sum_t|e(t)|^2=e(1)\in[0,1]\). The off-identity coefficient energy is \(e(1)(1-e(1))\le1/4\). Cauchy--Schwarz gives a discrepancy at most \(b^{-18}/2\), in units of \(u\), even if the central test couples the sites.
+
+For the regular contribution put \(Q=q_2\), \(L=10\log b\), and \(a=(1-r/q)q^{-r}\). A label is a monic squarefree polynomial of degree \(r\) and nonzero constant term. An allowed label does not vanish at a \(Q\)-th root of unity in the ground field. A primitive label has a root generating \(\mathbb F_{q^r}^{\times}\). The good tuples have all entries allowed and at least one primitive entry. For a squarefree label with irreducible factor degrees \(d_j\), the regular idempotent coefficient is at least \(a\). Indeed the regular semisimple degree formula gives the character degree \(\prod_{h=1}^r(q^h-1)/\prod_j(q^{d_j}-1)\), with the identity coefficient its square divided by \(|{\rm GL}_r(q)|\). The denominator product is at most \(q^r\), and \(\prod_{h=1}^r(1-q^{-h})\ge1-r/q\). Tensoring gives a lower bound \(a^f\) for each good tuple.
+
+There are at most \((1+Q+r)q^{r-1}\) forbidden monics: a prescribed root costs \(q^{r-1}\), with at most \(1+Q\) choices including zero. A repeated monic factor of degree \(j\ge1\) contributes at most \(q^j q^{r-2j}\le q^{r-1}\) for each \(j\le r/2\). Hence the allowed count times \(a\) is at least \(1-(1+Q+2r)/q\). There are \(\varphi(q^r-1)/r\) primitive labels, as Frobenius has orbit length \(r\) on generators. For \(m=q^r-1\), ordering its \(h\) distinct prime divisors gives \(m/\varphi(m)\le\prod_{j=1}^h(j+1)/j=h+1\le1+2r\log q\). Thus the primitive proportion among all monics is at least \(\theta=1/(2r(1+2r\log q))\). The nonprimitive count times \(a\) is at most \(1-\theta\). Subtracting tuples with no primitive entry, then using Bernoulli's inequality, bounds the bad regular coefficient by
+\[
+         f(1+Q+2r)/q+\exp(-f\theta)
+      \le f(1+Q+2r)/q+b^{-10}.
+\]
+Here \(f\theta\ge L\) is the label-counting horizon on the datum. The level count at this horizon satisfies \(f(1+Q+2r)/q+b^{-10}\le b^{-1236/125}/4\). To see the slack along the required trajectories, \(Q=(q_0d)^{s+6}\) grows at most polynomially in \(x\) for fixed \(q_0,d\), since \(s\le32\log x\); \(f,r\) also grow at most polynomially. But \(q\ge b^{10}\) and \(\log b\ge x^\alpha\) for fixed \(\alpha>0\). Thus \(4(f(1+Q+2r)+1)\le b^{10-1236/125}\) eventually. The regular contribution pays \(b^{-1236/125}/4\); \(b^{-18}/2\) pays at most a further \(b^{-1236/125}/4\). Adding these contributions proves the assertion.
+\end{proof}
+
+\section{Two gauges, lattice averages and the cost of truncation}\label{app:all-coranks}
+
+\subsection*{Choosing the gauge on a double coset}
+Let \(D_j(\gamma)\) be the \(j\)-th leading minor of the frame pairing matrix and \(\delta_*(\gamma)\) its minor on the first \(j\) positions together with the distinguished last position (include that position only once). Set
+\[
+ \begin{split}
+ d_\gamma&=\prod_{v\mid\infty}
+  \big|\,|D_n(\gamma)_v|^2-N^2|D_{n-1}(\gamma)_v|^2\,\big|,\\
+ m_j(\gamma)&=|\mathrm N_{E/\Q}D_j(\gamma)|/
+                N^{2\max(0,j-\varrho)f},\\
+ h_j(\gamma)&=|\mathrm N_{E/\Q}\delta_*(\gamma)|/
+                 (N^f i_\gamma i'_\gamma).
+ \end{split}
+\]
+Here \(i_\gamma,i'_\gamma\) are the indices of the integral isotropic row lattices of the class-translated matrix and its inverse at cell \(j\). The gauge in Section~\ref{app:pairs} is \(g_\gamma=\max(d_\gamma,h_j(\gamma))\). To use this maximum in a denominator, split the cell at \(d_\gamma>N^f m_j(\gamma)\). Both sides of this last inequality are invariant under the two frame unipotents, by the triangular row and column operations preserving the leading minors. The split can thus be made before choosing representatives.
+
+More precisely, if \(U,U'\) are the forward and inverse row
+indices, the bordered-minor formula at cell rank \(j\) gives
+\[
+ |\mathrm N\delta_*|=N^{2f}m_j,\qquad
+ h_j=\frac{N^fm_j}{UU'},\qquad
+ g_\gamma=\frac{\max(d_\gamma,N^fm_j)}{UU'}.
+\]
+For the last equality, when the discriminant vanishes the first
+numerator is zero. Otherwise the defining difference of the two top
+Gram minors is nonzero; the cell is the last one and both lists of
+isotropic rows are already complete, so \(U=U'=1\).
+This verifies that splitting the numerator before including the
+indices is consistent with taking the maximum in the original
+definition. It also explains why replacing the two denominators
+by a single discriminant away from the last cell would change the sum.
+
+On the strict side \(d_\gamma>0\), so the cell is the top one. The row indices are one there, \(h_j=N^f m_j\), and \(g_\gamma=d_\gamma\). The discriminant is an algebraic integer of the totally real subfield; its nonzero norm gives \(d_\gamma\ge1\). Unfold the cut integral on a reduced domain for the rational frame-fixing unipotents. Its translates partition with total weight one; if no point and its inverse translate both lie in the archimedean boxes, the integral vanishes. On the remaining orbits the product of the squared real pairing estimates has the form
+\[
+ \frac{C_{\rm pair}}{d_\gamma^{\,10^5n^4+k-1}},
+ \qquad C_{\rm pair}\le
+ \left(\frac{\nu\tau^2}{2}\right)^2
+         \frac{M_0}{n_p M^{2\varrho f k}} .
+\]
+For the precise Haar factors, let \(R\) be the frame-box radius,
+\(s_{v,a}=M_v^{2(\varrho-a)}/N\) the squared length scale of column
+\(a=0,\ldots,n-1\), and \(D_v=\prod_a s_{v,a}\). Here \(M_v\)
+is the positive scale of the real frame. Let \(B_v\) count the local
+Bessel basis, \(e_v\) be its formal degree in the chosen Haar measure,
+and \(c_G\) the open-cell measure constant of the shape. Then
+\[
+ C_{\rm pair}=\prod_{v\mid\infty}
+ \left(\frac{R^{9n}}{D_v^2}\right)^{10^5 n^4}
+ \frac{B_v^2}{e_v c_G(D_v^2/2)^{k-1}}.
+\]
+Indeed in the local squared bound the scaled Gram discriminant gives
+one copy of the absolute local discriminant in each of the powers
+\(10^5n^4\) and \(k-1\). Taking their product over \(v\) gives
+exactly the two indicated powers of \(d_\gamma\); all other factors
+are displayed here. For admissible data
+\(b^{-60n^2}\le D_v\le b^{46n^2}\), and
+\(\prod_a s_{v,a}^{k+2(\varrho-a)}\le D_v^k b^{92n^3}\).
+The \(D_v^k\) carries the frame-volume normalization through the
+comparison. Here \(\nu\) is the rational-unipotent covolume. Each place contributes its own norm of the same algebraic discriminant. Since \(d_\gamma\ge1\), the retained exponent \(k\) is sufficient. The square root costs at most \(\nu w_\gamma/2\); the absolute error on the cut orbit costs the other half in the open-cell comparison.
+
+On the weak side \(d_\gamma\le N^f m_j(\gamma)\) the cell-rank identity gives \(g_\gamma=h_j(\gamma)>0\). Apply the row and column tests to the two integral isotropic lattices before removing their indices. If the translate contributes, its entire fibre of terms is contained in the double coset of its chosen near representative. For the nonnegative cut majorants \(a_\delta\) in this double coset, the row and column Schur estimate is obtained by writing each majorant as the geometric mean of its two weighted majorants, summing and applying Cauchy--Schwarz. The two weights use the forward and inverse lattice indices, respectively. More explicitly, put \(i=\min(j,\varrho)\), \(U=i_\gamma\), \(U'=i'_\gamma\), \(m=m_j(\gamma)\), and \(C=\nu|\mathcal B|\tau^2(b^{13}/M^2)^{ikf}\). The forward Schur integral over the orbit is at most \(C(U/\sqrt m)^k\). To see the index factor, partition its isotropic rows into \(U^k\) cosets. For each coset the translates of a fundamental domain of the column lattice tile the additive space, so integration of the summed majorant over this domain gives its full additive integral. The product of the archimedean kernel bounds is at most \(\tau (b^{13}/M^2)^{ikf}m^{-k/2}\); summing the remaining cutoff against the squared Bessel norm costs \(\nu|\mathcal B|\tau\). Inversion exchanges the two class lattices, preserves \(m\), and gives the bound with \(U'\). Cauchy--Schwarz for counting measure on the orbit now gives
+\[
+ \left(\sum_\delta a_\delta\right)^2
+   \le C^2(UU'/m)^k=C^2\big(N^f/h_j(\gamma)\big)^k .
+\]
+The last equality uses the minor identity \(m=|\mathrm N\delta_*|/N^{2f}\) on this cell. This calculation keeps the two row indices until the same datum occurs on both sides. For \(i=\min(j,\varrho)\ge1\), the remaining scalar estimates are
+\[
+ b^{13}/M^2\le (b^4 M)^{-1},\qquad
+ |\mathcal B|\le b^{2kf}=\tau^8,\qquad
+ \tau^8 J_0/\tau^{32i}\le D_j^{\,\rm mass},
+\]
+where \(D_j^{\,\rm mass}=J_0/\tau^{16}\) on a lower cell and \(M_0\) on the top cell. The first follows from \(M\ge b^{19}\); the third follows below the top from \(8-32i\le-24\), and at the top from \(M_0\ge\tau^{44}J_0\). In the notation of Section~\ref{app:pairs} the resulting bound is
+\[
+  \Big(\sum_\delta a_\delta\Big)^2
+       \le \nu^2\tau^4\,
+       \frac{D_j^{\,\rm mass}}{n_p(M^{2if}h_j(\gamma))^k}.
+\]
+Nonagreeing blocks vanish before this split. On the agreeing blocks the triangle inequality is applied only after assigning the appropriate estimate to each of the two stable subsets. This establishes the role of both individual orbital estimates; computing a larger discriminant-only sum and replacing its denominator by a maximum would be invalid.
+
+\subsection*{The lattice average at every corank}
+Write \(H=b^{n^3f}\), \(\tau=b^{kf/4}\), \(\delta_E=|\operatorname{disc}E|^{1/(2f)}\), and \(r_0=k-l\), \(0\le l\le k\). For a finite adelic unitary matrix \(u\), let \(\Lambda=E^k\cap u\widehat{\mathcal O}_E^k\), with Euclidean norm from the \(f\) complex embeddings. In the following calculation \(d(V)\) is the discriminant of the saturation of the rational subspace \(V\) in this lattice. The Hermitian discriminant is normalized so that a sublattice of index \(I\) has discriminant \(d(V)I\).
+
+\begin{lemma}[Weighted count of saturated subspaces]\label{lem:saturated-height}
+For every such \(u\),
+\[
+   \sum_{\operatorname{codim}_E V=l}d(V)^{-k-1}
+             \le (200 f k\delta_E)^{f(k+1)l}.
+\]
+\end{lemma}
+\begin{proof}
+For \(l=0\) there is one subspace with unit discriminant. For \(l>0\) put \(W=V^\perp\) and choose a rational column basis \(Y\) for \(W\). In that basis take a finite adelic matrix for the saturated lattice on \(W\) and at each complex place a change \(a_v\) making \(Y_va_v\) isometric. Denote the combined change by \(A\). The complementary-minor identity in a unimodular lattice identifies the determinant ideals of the primitive orthogonal complements with their dual metric factors. In particular \(|\det A|_{\mathbb A}\,d(V)\ge1\). To see the comparison in coordinates, the vector of top exterior minors of \(Y\) represents the line \(\bigwedge^l W\); its complementary conjugate minors represent \(\bigwedge^{k-l}V\). An integral unitary basis at each finite place preserves the primitive exterior lattices. At infinity Cauchy--Binet gives \(\det(Y_v^*Y_v)=\sum_J|\det Y_{v,J}|^2\), the same sum for the complementary minors. The scalar ambiguity of a rational exterior basis disappears on multiplication over all places by the product formula.
+
+Apply the adelic successive-minima inequality of Bombieri and Vaaler \cite[Theorem~3, (3.3), p.~18]{bv} in \(E^l\). Its body is the image under \(A\) of the product of unit Euclidean complex balls and finite integral modules. The infinite factors are bounded, symmetric and convex; the finite factors are compact open modules and standard almost everywhere. With quotient covolume one the body's volume is
+\[
+              \big((2\pi)^l/l!\big)^f\delta_E^{-fl}
+                          |\det A|_{\mathbb A}.
+\]
+The theorem says that this volume times \((\lambda_1\cdots\lambda_l)^{2f}\) is at most \(2^{2fl}\). Vectors at successive minima are independent over \(E\); their images \(x_i\) in \(\Lambda\cap W\) have length at most \(\sqrt f\,\lambda_i\). One can approach the minima from above and use discreteness to attain the bounds. Since \(l!\le l^l\), substitution and the determinant comparison imply
+\[
+   \Big(\prod_{i=1}^{l}\|x_i\|\Big)^{2f}
+                \le (8fl\delta_E)^{fl}d(V).
+\]
+Choose one ordered tuple per \(V\). Its common orthogonal kernel recovers \(V\), so this choice is injective.
+
+Every nonzero \(x\in\Lambda\) has length at least one. Its Hermitian norm is a totally positive algebraic integer by unitarity at the finite places, and its algebraic norm is at least one; arithmetic--geometric mean at infinity gives the assertion. The real dimension is \(D=2fk\). Packing balls of radius \(1/2\) gives at most \((1+2R)^D\) vectors of length at most \(R\). Put \(s=2f(k+1)\). Layer integration of the nonnegative counting function from \(1\) to infinity gives
+\[
+ \sum_{x\ne0}\|x\|^{-s}\le 3^D s/(s-D)=3^{2fk}(k+1)\le 5^s.
+\]
+Summing over the injective tuples costs at most the \(l\)-th power of this sum. Since \(25\cdot8l\le200k\), the claimed constant follows.
+\end{proof}
+
+For a bounded-discriminant sublattice write \(L=\Lambda_V A_0\) inside its saturation, with index \(I\). Primitive columns locally complete to a basis. In those coordinates the vanishing of a residue row on \(L\) prescribes \(xA_0=0\bmod\pi_N\) on \(r_0\) entries and leaves \(l\) entries free. Send a solution \(x\), lifted integrally, to \(xA_0/\pi_N\bmod\operatorname{row}(A_0)\). Changing the lift adds a row multiple of \(A_0\). If two images coincide, multiply the difference equation by \(A_0^{-1}\); the solutions coincide modulo \(\pi_N\). There are at most \(I\) constrained rows and \(N^{fl}\) choices on the free coordinates. Distinct stabilizer cosets give distinct marked rows, so the total multiplicity is at most \(IN^{fl}\).
+
+For \(d=d(V)\), \(dI\le H\), the elementary weight inequality is
+\[
+ I(dI)^{-k}\le H^6 d^{-k-1}I^{-r_0-4}.
+\]
+Indeed it reduces to \(dI^{5-l}\le H^6\), since \(d,I\ge1\). In the finite adelic saturation the sum of \(I^{-r_0-4}\) over finite-index submodules is at most \(\zeta_E(4)^{r_0}\). For example, at a prime of norm \(q\), triangular normal form with diagonal exponents \(a_1,\ldots,a_{r_0}\) gives index \(q^{\sum a_i}\) and at most \(\prod_iq^{(r_0-1)a_i}\) choices. Sum the geometric series and then multiply over primes; all summands are nonnegative. Moreover
+\(\log\zeta_E(4)\le2\sum_{\mathfrak p}{\rm N}\mathfrak p^{-4}\le f\), since at most \(2f\) primes lie over a rational prime, \(p^{-4}\le p^{-2}/4\), and \(\sum_{m\ge2}m^{-2}\le1\). Hence the submodule sum is at most \(3^{fk}\).
+
+These estimates include both boundary ranks. At \(l=0\) the only
+rational span is \(E^k\); finite-index sublattices in that span
+still occur and are summed with their index. At \(l=k\) the only
+sublattice of rank zero is zero, its saturated index is one, and
+all \(k\) residue coordinates are free. In particular the upper
+bound \(N^{fl}\) for the free row positions counts zero rows as
+well. The averaging denominator below counts only \emph{nonzero}
+rows at each of the \(f\) split residue places, because these are
+the orbit of the distinguished row. An upper bound on the former
+count can be divided by this latter orbit size without identifying
+the two sets.
+
+Group \(L\)'s by their rational span. The row multiplicity, the weight inequality and Lemma~\ref{lem:saturated-height} bound the unnormalized sum by
+\[
+       N^{fl} H^6 (200fk\delta_E)^{f(k+1)l}3^{fk}.
+\]
+For the admissible filling \(12+72n^3\le k,\ 3^6\le b\). Raising \(b^fH^63^{fk}\) to the twelfth power bounds it by \(b^{3fk}=\tau^{12}\). Also \(N\le b^{60n}\), \((200fk\delta_E)^{1000}\le b\), and \(k\ge2000n\), whence \(N^f(200fk\delta_E)^{f(k+1)}\le\tau\). The required lower bound for the row-coset count is \((N^k/b)^f\), the stabilizer-index hypothesis of an admissible filling. For the split full general linear factors it follows by transitivity on nonzero rows and \((N^k-1)^f\ge(N^k/b)^f\). Right invariance gives the following statement for the marked classes, with the specified row retained in the summation.
+\input{sections/marked_lattice}
+
+At fixed left class, residue label and common lattice, let \(F_l=b^{(406l+858)n^4 f}\) be the single-frame count. Its two factors are \(b^{148n^4f}\) for the frame-Gram image and \(b^{(406l+710)n^4f}\) for the correction and residue choices in a fixed cell Gram. For the proper cells this count uses the following quotient. Let \(\Sigma\) be the finite integral row span of the isotropic rows of the frame Gram matrix, and \(\Sigma_{\rm sat}\) its saturation. Projection \(\pi\) to the first \(j\) coordinates is injective on their adelic span: in the padded leading-minor coordinates the rows have zero tail and the lower rows of the change of basis are identity rows. Thus \((M^{-1}\Sigma_{\rm sat})/\Sigma\) embeds under \(x\mapsto M\pi x\) in the \(j\)-generated quotient \(Q'=\widehat{\mathcal O}_E^j/(M\pi\Sigma)\). The leading \(j\)-row minor gives \(|Q'|\le[\widehat{\mathcal O}_E:M^j D_j\widehat{\mathcal O}_E]\). If \(B\) is the pairing matrix of the common lattice and \(Y\) its integral companion, then \(BY\) is its Gram matrix. For any such quotient \(Q'\), the finite group identity
+\[
+ |\ker B|=|Q'|^{l}|\operatorname{coker} B|
+ \le |Q'|^{l}|\operatorname{coker}(BY)|
+ \le |Q'|^{l}\operatorname{disc}(L)^{2j}
+\]
+holds for \(B:(Q')^k\to(Q')^{k-l}\). For the middle inequality use \({\rm im}(BY)\subseteq{\rm im}(B)\); for the last, a presentation by \(j\) generators makes the new cokernel a quotient of \(j\) copies of the integral square cokernel. Equality of the correction classes now means that the middle-frame difference is an integral combination of the original isotropic rows. An adelic integral solution of this rational linear system gives a rational one with the same integrality: parametrize the solutions by one rational particular solution plus a rational basis for the kernel, and use density of the rational parameters in their finite adeles on the resulting open set. The corresponding unipotent change matches the middle columns. The shared vectors cost at most \(b^{366n^4 f}\) by packing their integral entries of archimedean size at most \(b^{182 n^2}\). The remaining \(\varrho n\) isotropic coordinates are taken modulo \(M D_j\bar D_j\). After these coordinates agree the two near representatives coincide. The fixed proper-cell price is at most \(b^{(194l+710)n^4f}\); the top-cell residual-vector price is \(b^{(406l+344)n^4f}\). Counting the pair consisting of the cell and its Gram matrix costs at most \((n+1)b^{148n^3f}\le b^{148n^4f}\), which gives \(F_l\) for their union.
+
+An ordered pair injects into the product of the two sets of possible frames, even when both members have the same right class. Therefore the all-cell pair sum at corank \(l\) is bounded by \(n_p\tau^{l+1}F_l^2\); the factor \(n_p\) includes the finite Bessel label. For \(l\le n^3\) the squared frame price is at most \(\tau\) in the rank reserve. At nonsingular equal links \(l=1\) and Section~\ref{app:pairs} uses the sharper \(b^{2260n^4 f}\) bound. If \(l>k\) there is no common subspace of the specified corank.
+
+\subsection*{The archimedean cutoff in the same units}
+Put \(I=r^3f\) and \(L(y)=\prod_v\max(1,\operatorname{length}_{\rm B}(y_v)/b^{6n})\), where the local length is the infimum of \(\|s y_v\|+1\) over the real Bessel subgroup. Write \(\beta_c\) for the class cutoff which sums to one along its rational unipotent translates. The full and cut pair kernels at \(y,\gamma^{-1}y\) can differ only if \(L(y)L(\gamma^{-1}y)\ge b\). At each place a left-unipotent invariant decay majorant \(w_v\) bounds the local Bessel norm times the \(3I\)-th power of its scaled length, with \(w_v\le a_v\) and
+\(a_v\int w_v\,d\dot y\le b^{400r^2}|\mathcal B_v|\).
+Consequently the difference of the pair kernels is bounded by
+\[
+ 2 b^{-2I}\left(\prod_v w_v(y_v)a_v\right)L(\gamma^{-1}y)^{-I}.
+\]
+Indeed, each of the two tensor products satisfies this bound without the factor two: retain \(I\) powers at the second point and use \(2I\) powers at each point for the cutoff gain.
+
+For fixed \(y,c,s\) the weighted number of terms with \(L(\gamma^{-1}y)\le R\), \(R\ge1\), is at most \((b^{6n^2}R^2)^{2nrf}\), weights being \(\beta_{c'}(\gamma^{-1}y)\). These are the integral frame coordinates of length at most \(b^{6n+2}R\) at every infinite place. With \(d=2nrf\), integration of \(I R^{-I-1}(b^{6n^2}R^2)^d\) from \(1\) to infinity is at most \(2 b^{12n^3rf}\), since \(I>4d\). Explicitly, with \(a_\gamma=L(\gamma^{-1}y)\ge1\) and
+weights \(u_\gamma=\beta_{c'}(\gamma^{-1}y)\), Tonelli gives
+\[
+  \sum_\gamma u_\gamma a_\gamma^{-I}
+    =\int_1^\infty I R^{-I-1}
+                  \sum_{a_\gamma\le R}u_\gamma\,dR
+    \le b^{6n^2 d}\frac I{I-2d}.
+\]
+The weighted counting bound is used before integrating \(y\).
+The ratio is less than two in the stated range; the resulting
+majorant has no remaining dependence on the second point. All integrands are nonnegative. Multiply by \(\beta_c(y)\prod_v w_v(y_v)\), unfold this cutoff along its translation lattice of covolume \(\nu\), and take the product of the majorant integrals. The sum of the absolute row errors is at most
+\[
+   4\nu b^{-2r^3f+12n^3rf+400r^2f}|\mathcal B|
+        \le \tfrac12\nu b^{-k^3f}.
+\]
+For the last inequality use \(|\mathcal B|\le b^{2kf}\), \(8\le b\), and
+\(1+12 n^3rf+400r^2 f+2kf+k^3f\le2r^3f\) on the rank reserve. In particular the integrable majorant also justifies the subtraction of the two infinite amplitude sums.
+
+Squaring the row costs at most the square of its absolute sum. The number of residues is at most \(M^{r^2 f}\), since reduction takes values in the product of general linear groups at the two selected primes, and \(M\le b^{23}\). The inequality \(23r^2 f+40\le2k^3 f\) follows from \(k\ge1000(2\varrho+2)\) and \(r=k+2\varrho+1\). Multiply by the number of left classes, which is at most \(J_0\), and divide by \(\nu^2\). This gives the normalized squared error bound \(b^{-40}J_0\) used in Section~\ref{app:pairs}, uniformly for subsets of the residues and of the rational terms.

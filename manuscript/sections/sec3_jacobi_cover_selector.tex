@@ -1,0 +1,91 @@
+\section{A common quadratic prime for a finite character family}
+\label{sec:jacobi-selector}
+
+\subsection*{The finite Gram sum}
+We begin with the finite Jacobi second moment and its application to three Gaussian tests (Lemma~\ref{lem:jacobi} and Proposition~\ref{prop:channels}). The character-sum input used for its off-diagonal terms is specified below.
+\begin{lemma}[Uniform Jacobi second moment]\label{lem:jacobi}
+For a positive integer \(n\) let \(n_{\mathrm o}=n/2^{v_2(n)}\), and put
+\(J_v(n)=\bigl(\frac{-v}{n_{\mathrm o}}\bigr)\), with the Jacobi symbol of denominator one equal to one. Given \(\delta>0\), there is a nonnegative \(C_\delta\) such that for all integers \(X\ge0,\ N\ge1\), all \(I\subseteq\{1,\ldots,N\}\), and all complex \(a_n\) with \(|a_n|\le A\), \(A\ge0\),
+\[
+ \sum_{1\le v\le X}\left|\sum_{n\in I}a_nJ_v(n)\right|^2
+ \le A^2\left\{ C_\delta XN^{1+\delta}
+                    +2(1+2/\delta)N^{3+\delta}\right\}.
+\]
+In this paragraph \(N\) is a summation cutoff. The constant is uniform in the coefficients and the set \(I\). One may take
+\[
+ C_\delta=(1+2^{1+\delta})\,D(\delta/2),\qquad
+ D(t)=\bigl(1+(2^t-1)^{-1}\bigr)^{\lceil 2^{1/t}\rceil}.
+\]
+
+\end{lemma}
+\begin{proof}
+Expanding a finite square and interchanging the three finite sums gives
+\[
+   \sum_{n,m\in I}a_n\overline{a_m}
+          \sum_{v=1}^X J_v(n)J_v(m).
+\]
+Both symbols are real, including when a prime divisor of the denominator divides \(v\). Multiplicativity in the odd denominator therefore applies without a coprimality restriction on \(n,m\). The Gram entry at \(n,m\) is the incomplete sum of the Jacobi symbol with odd denominator \(n_{\mathrm o}m_{\mathrm o}\). If this denominator is square, then \(nm\) or \(2nm\) is a square, according to the parity of \(v_2(nm)\). Ordinary square-product pairs lie in the box of side \(N\); doubling the first coordinate embeds the second class into square-product pairs in the box of side \(2N\). Grouping square-product pairs by the common squarefree kernel, or counting the divisors of the square, gives at most \(C_\delta N^{1+\delta}\) such ordered pairs; each entry costs at most \(X\). For a nonsquare odd denominator the character is nonprincipal. Finite Fourier inversion and the Gauss-sum estimate give the initial-interval Pólya--Vinogradov bound \(2\sqrt h(1+\log h)\) at modulus \(h\) (for the interval inequality and the primitive estimate see \cite[(1), Thm.~1]{pomerance}), with the imprimitive case obtained by removing the additional conductor primes. Since \(h\le nm\) and \(\log y\le(2/\delta)y^{\delta/2}\) for \(y\ge1\), an individual entry costs at most \(2(1+2/\delta)(nm)^{(1+\delta)/2}\). This is at most \(2(1+2/\delta)N^{1+\delta}\). Multiplying by \(|I|^2\le N^2\), then by \(A^2\), proves the claim.
+\end{proof}
+
+\subsection*{Gaussian weights and a common auxiliary prime}
+For the two parities \(j=0,1\), let \(\Theta_j(c;u)\) denote the Gaussian theta sum of coefficient sequence \(c\), with the normalization
+\[
+        \Theta_j(c;u)=\sqrt u\sum_{n\ge1}c_n(nu)^j e^{-\pi(nu)^2}.
+\]
+For \(u>0\) and bounded coefficients this series converges absolutely. For every \(\delta>0\) there are constants depending only on \(j,\delta\) such that, for each \(T>0\), \(u\ge T^{-1}\), and every sequence \(|\alpha_n|\le1\),
+\[
+ \sum_{1\le v\le\lfloor T^2\rfloor}
+      |\Theta_j(\alpha J_v;u)|^2
+      \le C_{j,\delta}T^2 u^{-2\delta}.
+\]
+The integrated estimate required by the detector is
+\[
+ \sum_{1\le v\le\lfloor T^2\rfloor}
+   \int_{T^{-1}}^\infty |\Theta_j(\alpha J_v;u)|\,\frac{du}{u}
+      \le C'_{j,\delta}T^{2+\delta}.
+\]
+Here is a derivation of the passage from the polynomial to the integrated mean. For \(1/T\le u\le1\), split the positive integers at \(u^{-1}\) and then at \(2^l/u\), \(l=1,2,\ldots\). On the first block the Gaussian monomial is bounded uniformly. On subsequent blocks its supremum is at most \(2^l\exp(-\pi 4^{l-1})\) for either parity. Apply Lemma~\ref{lem:jacobi} to each block and take the triangle inequality in the finite \(\ell^2\) space of \(v\)'s before summing the blocks. With \(N_l\le 2^l/u\), the square-root costs, including \(\sqrt u\), are bounded by constants times the block supremum times
+\[
+   T\,2^{l(1+\delta)/2}u^{-\delta/2}
+        +2^{l(3+\delta)/2}u^{-1-\delta/2}.
+\]
+The inequality \(u^{-1}\le T\) absorbs the second term, and the Gaussian tail sums both geometric weights. Squaring gives the asserted estimate since \(u\le1\). For \(u\ge1\) the Gaussian series is at most \(3e^{-u}/\sqrt u\) per row, which is bounded by a constant times \(u^{-\delta}\). For the integral, Cauchy--Schwarz in \(v\) gives
+\[
+        \sum_v|\Theta_j(\alpha J_v;u)|
+        \le \lfloor T^2\rfloor^{1/2}
+            (C_{j,\delta}T^2u^{-2\delta})^{1/2}.
+\]
+Integrate the resulting \(\sqrt{C_{j,\delta}}T^2u^{-\delta-1}\) from \(T^{-1}\) to infinity. This gives \(C'_{j,\delta}=\sqrt{C_{j,\delta}}/\delta\). When \(T<1\) the row set is empty.
+
+\begin{proposition}[Three tests at one prime]\label{prop:channels}
+Fix a primitive character \(\psi\) of modulus \(M_0\), a real \(\tfrac12<\sigma<1\), and height \(H\ge0\). Put \(u_0=\sigma-\tfrac12,\ \eta=u_0^2/1024\). For all sufficiently large \(T\) the number of primes \(d\equiv7\bmod 8\), \((d,M_0)=1\), \(M_0d\le T^2\), at which the quadratic twist has a zero with \(\operatorname{Re}s\ge\sigma,\ |\operatorname{Im}s|\le H\), is at most \(3C_{j,\eta}'T^{2-\eta}\) with the parity \(j\) of the twist.
+\end{proposition}
+\begin{proof}
+Take \(X=\lfloor T^{u_0/32}\rfloor,\ L=\lfloor T^{1/4}\rfloor\), and \(a_0=u_0^2/512\). Write \(A=(1+|D(a_0)|)T^{a_0}\); this bounds the divisor function up to \(LX\). For \(1\le X\le L\) define
+\[
+ h(n)={\bf1}_{n\le L},\quad
+ b(n)=A^{-1}{\bf1}_{X<n\le LX}
+          \sum_{\substack{ab=n\\a\le L,\ b\le X}}\mu(b).
+\]
+All three multipliers \(1,h,b(\cdot)\) have absolute value at most one. They are chosen before \(d\). Multiplying the two Dirichlet polynomials of lengths \(L\) and \(X\), the latter with Möbius coefficients, gives 1 plus the band polynomial with coefficients \(A b(n)\). Indeed for \(1<n\le X\) all divisor pairs occur and \(\sum_{b\mid n}\mu(b)=0\).
+
+Write \(J_j(c;T)=\int_{1/T}^\infty|\Theta_j(c;t)|\,dt/t\).
+We spell out the quantitative use of the Gaussian Mellin comparison. Its factor
+\(\Gamma_j(s)=\tfrac12\pi^{-(s+j)/2}\Gamma((s+j)/2)\)
+has a positive minimum \(g\) in modulus on \(1/2\le\operatorname{Re}s\le1,\ |\operatorname{Im}s|\le H\). For a bad twist \(\chi\), the complete Mellin integral is \(\Gamma_j(s)L(s,\chi)=0\). Primitivity and the prescribed parity give the theta transformation at scale \((M_0d)^{-1/2}\). This scale is at least \(1/T\). The folded integral, its truncation to \(n\le L\), and the finite band \(X<n\le LX\) give the following sharp cutoff estimate: if the three masses have sum at most \(T^{2\eta}\), then
+\[
+\begin{split}
+|\Gamma_j(s)|\le{}&
+ X\{L^{-u_0/2}(3T^{2\eta}+6)+6/L\}\\
+ &+A\{X^{-u_0/2}(T^{2\eta}+6)+6/X\}.
+\end{split}
+\]
+To verify the cutoffs, write \(F_c(t)=\Theta_j(c;t)/\sqrt t\). Uniformly for \(j=0,1\) the Gaussian monomial has modulus at most \(3e^{-2nt}\). For a head of length \(D\le\sqrt T\) this gives \(\int_0^{1/T}|\Theta_j|\,dt/t\le6D/\sqrt T\le6\). For coefficients supported on \(n>U\), use \(e^{nt}\ge(Ut)^3/6\) and \(\sum_{n\ge1}e^{-nt}\le1/t\) to get \(|F_c(t)|\le18 U^{-3}t^{-4}\). Hence for \(1/2\le s_1=\Re s\le1\) the part of \(\int F_c(t)t^{s-1}dt\) above \(U^{-1/2}\) costs at most \(18U^{-1-s_1/2}/(4-s_1)\le6/U\). Below that point the weight multiplying \(|\Theta_j|\,dt/t\) is at most \(U^{-u_0/2}\). For the full twist the absolute mass below the self-dual point equals that above it by the primitive theta transformation; complex conjugating the coefficients preserves its modulus. Thus the full mass is at most twice its measured mass. At a zero the Mellin integral for the head equals minus the integral for its complementary tail. Bound the latter's low-\(t\) mass by the sum of the full and head masses, and use the finite-head estimate for the unmeasured part of the head. This gives \(3T^{2\eta}+6\). For the band alone, \(LX\le\sqrt T\), so its low-\(t\) mass is bounded by \(T^{2\eta}+6\). Taking \(U=L\) and \(U=X\), respectively, gives the two braces.
+
+The two braces bound respectively the partial and band polynomials after multiplication by \(\Gamma_j(s)\); the coefficients \(X,A\) follow from the finite convolution identity and \(|\sum_{b\le X}\mu(b)\chi(b)b^{-s}|\le X\). The upper bound is at most
+\((15+13(1+|D(a_0)|))T^{-\eta}\) eventually. For example, the potentially largest exponents in the two leading terms are \(u_0/32-u_0/8+2\eta\) and \(a_0-u_0^2/64+2\eta\), both smaller than \(-\eta\). The floors change the constants only. For large \(T\) this contradicts the definition of \(g\).
+
+Each bad \(d\) therefore contributes at least \(T^{2\eta}\) to the sum of the three masses. Quadratic reciprocity at \(d\equiv7\bmod8\) identifies the twist on positive integers with \(\psi(n)J_d(n)\). Each channel can be summed over all \(1\le v\le T^2\), since the summands are nonnegative. The integrated estimate applies to each common coefficient sequence, giving \(3C'_{j,\eta}T^{2+\eta}\). Division by \(T^{2\eta}\) proves the proposition.
+\end{proof}
+
+Fix the admissible modulus and a rectangle with \(1/2<\sigma<1\) and height \(H\ge0\). The three-Gaussian detector gives a parameter \(0<\eta<1\) for this rectangle. Applying the integrated mean to its forcing alternative and discarding the union of bad primes over the base characters gives a sublinear count in the chosen reduced progression, with exponent \(1-\eta/2\). Indeed for \(q\) divisible by \(18480\), \(q/2-1\) is odd, prime to \(q\), and is \(7\bmod8\). For candidates \(d\le Y\) and a fixed primitive conductor \(M_0\mid q\), take \(T=\sqrt{M_0Y}\). Proposition~\ref{prop:channels} discards \(O_{q,\sigma,H}(Y^{1-\eta/2})\) primes after a finite union over characters. Additional Euler factors at imprimitive moduli have no zero with positive real part. By the prime number theorem in this fixed reduced progression \cite{davenport} the candidate count is asymptotic to \(Y/(\varphi(q)\log Y)\). The ratio of the error to this main term tends to zero because \(Y^{-\eta/2}\log Y\to0\). The resulting prime serves every base character at once, including complex base characters; it is their quadratic twists which are tested. At a putative zero with real part \(\beta>1/2\), one takes \(1/2<\sigma<\min(\beta,1)\) and \(H=|\operatorname{Im}s|\). The quantifier over the modulus and rectangle precedes the selection of the prime.

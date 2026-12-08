@@ -1,0 +1,113 @@
+\begin{lemma}[Local defects in the denominator of a row]\label{lem:defect-price}
+Put \(t_0=5r,\ H=r^8,\ M=p_0p_1\) and
+\[
+ J=(2b)!\left(\prod_{\max(0,b-30H^3)<n\le b+30H^3}n\right)^{H^3},
+ \qquad D_\ell=10^6(m/k)\{b\,v_\ell(M)+v_\ell(J)\}.
+\]
+For one of the distinguished rows, let \(r'\ge1\) be the main
+rank and \(t'\le t_0\) the number of character summands. The sum
+of the local dual-lattice defects used on the main block and on
+these characters is at most \(r'L_\ell\), where
+\(L_\ell=4fD_\ell\). Lengths are divided by
+\({\rm length}_O(O/\ell O)\).
+\end{lemma}
+\begin{proof}
+For \(v\mid\ell\) let \(d_v=[E_v:\mathbb Q_\ell]\). A local
+defect here is the length of the quotient of the crystalline
+cocycles on the Tate dual by those annihilating the prescribed
+local classes under cup product. Restriction to these quotients
+has kernel the simultaneous annihilator. Its image has length
+at most the sum of their lengths. This applies at finite torsion
+level and to each finite family of classes in the divisible
+module. In particular the same bound applies to the crystalline
+colength imposed on the global cocycles.
+
+We spell out the numerical form of the local test. For a summand
+of rank \(\rho\), set \(z=1\) on the main summand and \(z=t_0\)
+on a character. Write \(\lambda=v_\ell(J)\), \(Q=kt_0\).
+The weights of the main summand and their conjugates are the
+two-window weights of the row: the small absolute jumps in
+\([0,2H^2]\), counted by absolute value, have multiplicity at most
+\(r'm/k\); every other jump lies in the specified window about a
+lift weight. A character has its single jump \(c<t'\), hence its
+Tate dual has the single jump \(-1-c\). The source and dual
+windows have opposite signs, with near radius \(H^2+1\) and far
+width \(4t_0\). The allowed local class uses only jumps of these
+summands. Thus the small-jump test for the main summand and the
+single nonpositive-window test for the characters apply to these
+very lattices, after one coefficient-ring enlargement for the
+finitely many places.
+
+In the crystalline case, the two parts of the window estimate
+for the normalized length, divided by \(d_v\), are bounded by
+\[
+ 10^5\left\{\rho m\left\lfloor\frac{2\lambda}{kt_0}\right\rfloor
+           +\left\lfloor\frac{\rho m}{kz}\right\rfloor\lambda\right\}.
+\]
+Here the first term prices the common cup exponent and the second
+prices the low jumps. More precisely, if \(\ell\le Q\) or
+\(\lambda\ge H^3\), the cup multiplier has exponent at most
+\(10^4m\lfloor2\lambda/Q\rfloor\). In the complementary case
+no positive integer in \((b-30H^3,b+30H^3]\) is a multiple of
+\(\ell\), since any such multiple would contribute at least
+\(H^3\) to \(\lambda\). Set \(K=\lfloor 2\lambda/Q\rfloor\) and
+\(\mu=\lfloor\rho m/(kz)\rfloor\). In this unramified case the
+residue degree is \(d_v\). In the separated-window local length
+test the strip of negative jumps has length \(2(\lambda+1)\).
+If \(\lfloor H/5\rfloor\le\lambda\) and the few-low-jumps
+alternative holds, the test bounds the length by
+\(11d_v\{\mu(2\lambda+3)+\rho(4t_0+1)\}\). Here
+\(2\lambda+3\le6\lambda\) and \(4t_0+1\le K\) by
+\(99(Q^2+(4t_0+1)Q+Q+4t_0+m)\le H\).
+Otherwise the negative jumps avoid the required strip, or all
+the dual jumps are nonpositive in the near window; the local
+test gives zero. These are the two contributions to the stated
+length bound. The displayed
+bound is at most \(3\cdot10^5\rho m\lambda/(kz)\), because
+\(1\le z\le t_0\), and hence is at most \(\rho D_\ell/z\).
+
+In the tame alternative \(\ell=p_i\), inertia has the tame type
+of degree at most \((r+t_0)r\). The two opposite windows give
+cup exponent
+\(h=3r^2((r+t_0)r+1)^2+150(H^2+4t_0+2)\).
+To pass from this exponent to length, the integral crystalline
+cocycle module has rank at most \(2d_v\rho\): the rational
+dimension formula gives the summand rank plus \(d_v\) times the
+averaged number of negative jumps, at most \(\rho+d_v\rho\).
+The defect is a quotient of this free module modulo \(\ell^h\),
+so its normalized length is at most \(2d_v\rho h\). Here
+\(2h\le10^6(m/k)b/t_0\): substitute \(H=r^8,\ t_0=5r\),
+\(k\le r+1,\ r\le3x^5,\ m\ge1,\ b\ge x^{10^{12}}\).
+Since \(v_\ell(M)\ge1\), this gives the same \(d_v\rho D_\ell/z\)
+bound. In both alternatives the factor \(d_v\) counts the local
+embeddings; normalization of length has already divided out the
+coefficient ramification index.
+
+The sets of embeddings above distinct \(v\) are disjoint, so
+\(\sum_v d_v\le [E:\mathbb Q]=2f\). Summing the last bound on
+the main block and each rank-one character now gives
+\[
+ \sum_{v,i}{\rm defect}_{v,i}
+ \le \left(\sum_v d_v\right)(r'+t'/t_0)D_\ell
+ \le 4fr'D_\ell=r'L_\ell .
+\]
+This proves the claimed charge also when \(t'=0\) or
+\(D_\ell=0\).
+\end{proof}
+
+\input{sections/galois_local_derivation}
+
+For the same chosen twist the distinguished row has
+\[
+ v_\ell(G_*^2s_x)\le {\it sel}+2t'{\it ram}+r'L_\ell+E_\ell .
+\]
+The Selmer and ramification bounds are each at most
+\(\epsilon_\ell\) on this twist. One further \(G_*\) in the
+pairing therefore gives at most \(r'K_\ell\), with \(K_\ell\)
+as in the prime summation below, using \(r'\ge1,\ t'\le t_0\)
+and the nonnegativity of the charges. For a projected space of
+dimension \(s\) the determinant allowance is \(sr'K_\ell\);
+this is the normalization per dimension and rank in the first
+denominator test. The line test adds \(v_\ell(h_1)\).
+Thus the local term of the two tests in Proposition~\ref{prop:regular}
+is paid by \(L_\ell\) inside \(K_\ell\), once.

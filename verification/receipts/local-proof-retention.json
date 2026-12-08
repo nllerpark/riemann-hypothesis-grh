@@ -1,0 +1,27 @@
+{
+  "additional_removed_modules_required": 0,
+  "changed_source_sha256": "154ecf67221f61c86cd1db01e1bbc9f8ea34f2a6014d04ba8a09761b055cf785",
+  "clean_build_trial_exit": 1,
+  "missing_identifiers_reported": [
+    "New.multinomialMonomial",
+    "New.toPoly_mem_span_multinomialMonomial_iff"
+  ],
+  "protected_module_graph": "all declarations, both type and proof predecessors",
+  "protected_modules": [
+    "New.Reduction.RamifiedPoincare",
+    "New.UpperBound.Divisibility.ChainValuation",
+    "New.UpperBound.Divisibility.ColengthAtLevel",
+    "New.UpperBound.Divisibility.JetExponent"
+  ],
+  "repeat_terminal_removal_candidates": 0,
+  "restored_commands_verbatim": true,
+  "restored_transitive_predecessors": [
+    "New.exists_toPoly_eq_sum_multinomialMonomial",
+    "New.firstColumnExponent_injective",
+    "New.multinomialMonomial",
+    "New.toPoly_mem_span_multinomialMonomial_iff"
+  ],
+  "source": "src/Lib/GLn/SchurModule/GramMatrix.lean",
+  "trial_failed_declaration": "New.Data.weylGauge_le_one_iff_mem_span",
+  "trial_source_module": "New.UpperBound.Divisibility.ChainValuation"
+}

@@ -1,0 +1,192 @@
+\section{Supplementary estimates on a common arithmetic observation}
+\label{sec:common-observation}
+
+The completed determinant argument of Section~\ref{app:calcs} uses a
+basis of the target and a comparison of lift volumes. A different
+calculation is possible on the occupied columns alone. We give its
+signed finite-place estimate because it identifies exactly what
+information an observation retains. No subsequent step in the proof of
+Theorems~\ref{thm:nonvanishing} and~\ref{thm:grh} uses this calculation.
+
+\subsection*{The numerator of the observed determinant}
+Fix one datum, one common integral observation chart, and $r>0$
+independent source columns. Let $F$ be the full source dimension.
+All the coefficients in the following calculation lie in one number
+field $K$ stable under the chosen complex conjugation. Put
+$d_K=[K:\Q]$, $e_w=v_w(p)$, $Nw=p^{f_w}$ at $w\mid p$, with
+$v_w$ the uniformizer valuation. Use the original rational normalization
+of the lift on both sides. Let $Z_0\ne0$ be the untwisted observed Gram
+determinant. For each dictionary of an admissible twist $t$ the row
+matrix $V_t(z)$ has one column per source column. Its entries are linear
+forms in the \emph{same} tuple of dictionary variables. If $I$ indexes
+$r$ distinct filling rows, put
+\[
+ q_{I\alpha}=[z^\alpha]\det V_{t,I}(z),\qquad
+ d^t_{\alpha\beta}=\sum_I n_I\overline{q_{I\alpha}}q_{I\beta}.
+\]
+Here $n_I$ is the product, over the selected rows, of the numbers of
+orderings of identical-height slots giving that row. This formula is
+Cauchy--Binet applied before specializing the two sets of variables.
+Conjugation takes the first factor at $w$ to the valuation of the
+original coefficient at $\bar w$.
+
+Write $z_w=v_w Z_0$. Let $m_w$ be the least valuation of the mixed
+coefficients over the dictionaries whose twist modulus is prime to $p$,
+with empty minimum $+\infty$. The untwisted fallback gives the signed
+gain
+\[
+ G_{\mathcal J}=d_K^{-1}\sum_w(z_w-m_w)_+\log Nw .
+\]
+Use zero for the summand with empty menu. The sums have finite support.
+Let $j_w$ be the local source change cost in units $v_w/e_w$.
+Concretely, a local integral column change $D_w$ on the $r$ columns
+puts them in the simultaneously cleared source, and
+$v_w(\det D_w)/e_w\le j_w$. Such a change is obtained by taking
+the inverse image of the cleared source in the free module on the
+columns. Its quotient injects into the original source quotient, and
+diagonalization over the DVR gives the determinant and its length.
+Use the source colength budget
+$d_K^{-1}\sum_p\sum_{w\mid p} e_w f_w j_w\log p\le FE_*$. If the
+chart is moved at a single prime $\ell$, let $H_\ell$ bound the
+resulting per-column logarithmic norm increase at each of its embeddings.
+It is zero on an integral chart. In what follows local bounds refer to
+this same choice of representatives and scalar.
+
+\begin{proposition}[Common numerator and the collision before row summation]\label{prop:common-numerator}
+Put $c_w=\min((z_w)_+,(m_w)_+)$ and
+$\mathfrak c=\prod_w\mathfrak p_w^{c_w}$. Then
+\[
+ 0\le G_{\mathcal J}-
+ d_K^{-1}\log\frac{N\operatorname{num}(Z_0)}{N\mathfrak c}
+ \le 2FE_*+2rH_\ell .
+\]
+Let $G_{\rm rows}$ use the same local positive parts, replacing $m_w$
+by the least valuation of a nonzero unweighted product
+$\overline q_{I\alpha}q_{I\beta}$ with the same $I$ on both sides.
+With the archimedean upper bound
+$d_K^{-1}\sum_{\sigma:K\hookrightarrow\C}\log|\sigma Z_0|
+\le r(\mathcal A-T+4U+2b+\log r)$ on the chosen columns, one has
+\[
+ T\le\mathcal A-G_{\rm rows}/r+4U+2b+\log r+2FE_*/r+2H_\ell .
+\]
+Here $T$ is $m$ times the signed total remainder, $U=fa(\log b)^3$,
+and $\mathcal A$ is the direction amount multiplied by $mk$.
+\end{proposition}
+\begin{proof}
+In the integral frame the changed matrix is $V_{t,I}(z)D_w$.
+Its minor coefficients are integral up to the $r$ observation prices.
+Undoing the change divides all of them by the single determinant
+$\det D_w$. Applying the same argument at $\bar w$ shows that every
+paired row product, its sum with integral multiplicities, and the
+reference have valuation at least $-P_w$, where
+\[
+ P_w=e_w\big(j_w+j_{\bar w}+2r{\bf1}_{p=\ell}H_\ell/\log p\big).
+\]
+If $m_w\ge0$, then $(z_w-m_w)_+=(z_w)_+-c_w$.
+If $-P_w\le m_w<0$, their difference is between zero and $-m_w$.
+This also handles a vanishing coefficient and the empty menu. Summing
+with weight $\log(Nw)/d_K$, and using $\sum_{w\mid p}e_wf_w=d_K$,
+gives the first assertion. For the second, the local row gain is at
+most $z_w+P_w$: the product has valuation at least $-P_w$, and the
+reference itself satisfies $z_w+P_w\ge0$. The product formula identifies
+the weighted sum of $z_w$ with the stated archimedean sum, counting
+complex conjugate embeddings separately. Rearrangement proves the bound.
+\end{proof}
+These inequalities permit cancellation between different row subsets.
+To infer the requisite independent prime estimate one would still need
+a gain of order $r\mathcal A-O(rfa x^\nu)$ on suitable detecting
+nodes, with the rank and observation costs paid there. The numerator
+identity alone supplies no such lower bound.
+
+\subsection*{Higher jets of the fixed CM frame}
+Use the normalized additive coordinate of Section~\ref{app:two-arrow},
+the level-one cyclotomic frame of order $N$ and $n$ coordinate directions.
+Let $p$ be odd and inert in the ground CM field, prime to $N$ and the
+orders of the torsion shifts. At a chosen coefficient embedding all
+congruences are modulo $p\mathcal O_{\C_p}$. Write
+$x=(\tau,j)$, $\eta x=(\eta(\tau),j)$, where the cyclotomic labels
+satisfy $a_{\eta(\tau)}=-p a_\tau\pmod N$. For
+$A=\sum_\beta A_\beta Z^\beta$, put
+$b_\tau(\beta)=\sum_j\beta_{\tau j}$ and
+$W_\beta=\prod_\tau b_\tau(\beta)!$.
+\begin{proposition}[Transfer through degree $2p-1$]\label{prop:fixed-higher-jets}
+For an integral linear combination of the prime-to-$p$ translates of
+the normalized theta product, $0\le k\le p-2$, $|\beta|=k$, and
+$\alpha=p e_x+e_{\eta x}+\beta$, one has
+\[
+ W_\alpha A_\alpha\equiv
+ h_1(1+b_{\eta(\tau)}(\beta))W_\beta A_\beta .
+\]
+Here $h_1=[z^{p-1}](\wp(z+t_2)-\wp(t_2))$ in the normalized
+coordinate is the unit computed in Section~\ref{app:two-arrow}.
+\end{proposition}
+\begin{proof}
+Write $A=F_0 U$, with $F_0$ the untranslated product. The torsion
+translation ratios are integral through degrees $<p^2$ in the normalized
+additive coordinate: if $n v$ is a period and $(n,p)=1$, the integral isogeny
+factorization on the same lattice gives
+$\theta_v(nz)=\theta(z)^{n^2}R_v(z)$ and
+$\theta(nz)=\theta(z)^{n^2}R_0(z)$, with both $R$'s integral in
+the formal parameter and $R_0(0)=1$. Division by $R_0$ works even
+when the shifted numerator has zero constant. The change from the
+integral parameter has integral additive coefficients below $p^2$ by
+the coefficient recursion in Section~\ref{app:two-arrow}; undoing
+$z\mapsto nz$ multiplies the degree-$j$ term by the unit $n^{-j}$.
+This applies to the product and its integral linear combinations. Write
+$-\log F_0=\sum_{i,j}N g(L_{ij})$, with $g=-\log\theta$,
+$L_{ij}=N^{-1}\sum_\tau\zeta^{-ia_\tau}Z_{\tau j}$, $i\bmod N$.
+The series $g$ is even, begins in degree two, and
+$g''=g''(0)+\wp(z+t_2)-\wp(t_2)$. In degrees $<2p$ the only
+possible pole in its coefficients occurs at $p+1$, by integrating the
+integral coefficients twice, using $g_p=0$. All exponential factorials
+in the regular part in those degrees have index $<p$. Modulo $p$ the
+polar term multiplied by $p$ is
+\[
+ \frac{h_1 N^{1-p}}{p+1}\sum_x Z_x^p Z_{\eta x}.
+\]
+Indeed Frobenius applied to $L_{ij}^p$ and the finite Fourier sum over
+$i$ retain precisely the partner $\eta x$. Up to order $2p-1$ only
+one copy of the polar term enters the exponential. Thus $p[A]_{p+1+k}$
+is congruent to minus the displayed polynomial times $[A]_k$.
+As $1+k<p$, the exponent at least $p$ determines $x$ uniquely.
+Wilson's theorem gives
+$W_\alpha/p\equiv-\prod_\sigma(b_\sigma(\beta)+
+{\bf1}_{\sigma=\eta(\tau)})!$. Multiplication yields the assertion,
+also if the partner has the same place label.
+\end{proof}
+
+One can distinguish higher directions within a \emph{fixed} frame.
+Here is the construction. For one coordinate the arguments of the
+translated factors at the origin are
+$v_i(y)=-\Omega\operatorname{Tr}_{E/K_0}(y\bar\zeta^i)/N$,
+where $K_0$ is the imaginary quadratic ground field and $2t_2$ is a
+period of the curve. Choose $y_0=-N(t_2/\Omega)/[E:K_0]$.
+Thus $v_0(y_0)=t_2$. Let $J$ consist of the indices for which
+$v_i(y_0)+t_2$ is a period. At each such index the theta section
+has a simple zero and $v_i(y_0)\ne0$. With $y=(1+u)y_0$, small
+positive rational $u$, all factors at the origin are nonzero.
+Differentiate their logarithms in the direction with
+$L_i(h)=v_i(y_0)$, realized by $h_\tau=-\Omega\Phi_\tau(y_0)$.
+The sum is $N|J|/u+O(1)$: at each simple zero the logarithmic
+derivative has residue one, and the translation exponential has bounded
+derivative. Some coordinate $\tau_*$ therefore gives a nonzero slope.
+Opposite translations give $F_{-y}(Z)=F_y(-Z)$. The difference has
+zero constant and a nonzero slope $b_*$; the untranslated factor has
+constant one and zero slope. In these normalized coordinates $b_*$
+is algebraic: integrality of the first jet at every embedding at one
+good inert prime excludes transcendence, since a transcendental element
+can be sent to arbitrarily large $p$-adic norm by extending a
+transcendence basis. Hence $b_*$ is a unit away from a finite set.
+
+For $J'\subseteq\{1,\dots,n\}$ put the difference in coordinates
+of $J'$ and the untranslated factor elsewhere. Its coefficient at
+$\prod_{j\in I}Z_{\tau_*j}$ is exactly
+$\mathbf1_{I=J'}b_*^{|I|}$. The proposition transfers these
+entries to distinct higher jets with unit factors for $|I|\le p-2$.
+The resulting residual rank is at least
+$\sum_{k=0}^{\min(n,p-2)}\binom nk$ at the good inert primes of
+this frame. Distinct $x$ above a single low jet give only one
+direction. Neither the finite exceptional set nor the chosen frame
+is uniform in a moving determinant datum; the final observation can
+annihilate input directions. These supplementary estimates are
+manuscript results.

@@ -1,0 +1,22 @@
+{
+  "DirichletCharacter.LFunction": {
+    "module": "Mathlib.NumberTheory.LSeries.DirichletContinuation",
+    "source": ".lake/packages/mathlib/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean",
+    "source_sha256": "1c69c37e826c6bd7918f03afbc02bde8da8dcd9852ae91d3829aec863e3f435d"
+  },
+  "DirichletLZerosOnLine": {
+    "module": "Statements",
+    "source": "src/Statements.lean",
+    "source_sha256": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf"
+  },
+  "RiemannHypothesis": {
+    "module": "Mathlib.NumberTheory.LSeries.RiemannZeta",
+    "source": ".lake/packages/mathlib/Mathlib/NumberTheory/LSeries/RiemannZeta.lean",
+    "source_sha256": "b20642cb97508fc0be50896e2922bf1b780c74c966525cc1b079d1a1dc030fef"
+  },
+  "riemannZeta": {
+    "module": "Mathlib.NumberTheory.LSeries.RiemannZeta",
+    "source": ".lake/packages/mathlib/Mathlib/NumberTheory/LSeries/RiemannZeta.lean",
+    "source_sha256": "b20642cb97508fc0be50896e2922bf1b780c74c966525cc1b079d1a1dc030fef"
+  }
+}

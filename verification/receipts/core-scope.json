@@ -1,0 +1,21 @@
+{
+  "roots": [
+    "OrbitalMasses.riemannHypothesis",
+    "OrbitalMasses.generalizedRiemannHypothesis"
+  ],
+  "transitive_declarations": 222565,
+  "local_reachable": 52321,
+  "local_module_declarations": 69320,
+  "proof_source_files": 1250,
+  "proof_source_lines": 513558,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "graph_sha256": "210762ae8a9dcaaa9d095c12284ef4d93bce3e55593485dba4d2729e98136a40",
+  "scope": "Two-root core with identical mathematical sources, toolchain, dependency pins and verification programs in the checked source tree.",
+  "audit_source_files": 4,
+  "supplementary_proof_sources": 0,
+  "audit_source_scope": "Three core audit programs and one upstream comparison program outside the mathematical sources."
+}

@@ -1,0 +1,48 @@
+# Modified from the readable edition of Levent Alpöge’s project (Copyright 2026 Anthropic, PBC).
+# Project configuration changes: Copyright (c) 2026 Park Junhu. SPDX-License-Identifier: Apache-2.0
+name = "orbital_masses_grh"
+defaultTargets = ["GRH"]
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+pp.unicode.fun = true
+maxHeartbeats = 4000000
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Statements"
+srcDir = "src"
+
+[[lean_lib]]
+name = "Lib"
+srcDir = "src"
+globs = ["Lib.+"]
+
+[[lean_lib]]
+name = "UnifiedHodgeheg"
+srcDir = "src"
+globs = ["UnifiedHodgeheg.+"]
+
+[[lean_lib]]
+name = "Portfolio"
+srcDir = "src"
+globs = ["Portfolio.+"]
+
+[[lean_lib]]
+name = "New"
+srcDir = "src"
+globs = ["New.+"]
+
+[[lean_lib]]
+name = "OrbitalMasses"
+globs = ["OrbitalMasses.+"]
+
+[[lean_lib]]
+name = "GRH"

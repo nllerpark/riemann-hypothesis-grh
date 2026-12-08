@@ -1,0 +1,91 @@
+\section{Correspondence with the formal library}\label{sec:formal}
+The predicates of the public theorems are given in \texttt{Statements.lean}
+in terms of Mathlib's \texttt{DirichletCharacter.LFunction} and
+\texttt{riemannZeta}. Theorem~\ref{thm:nonvanishing} includes every
+positive modulus and excludes the principal-character pole.
+Theorem~\ref{thm:grh} concerns the open strip \(0<\Re s<1\);
+specializing the character gives the primitive case.
+Corollary~\ref{cor:rh} has Mathlib's type \texttt{RiemannHypothesis}.
+Its expanded type assumes
+\(s\ne1,\ s\ne-2(n+1)\), \(n\in\mathbb N\).
+
+For the arithmetic comparison, the formal parameters satisfy
+\(0<\delta\le\epsilon<1/100\).
+In the full library, \texttt{New.eventually\_primeRemainder\_real\_logarithmic\_totient}
+has coefficient \((401/200)\varphi(q)\) and exponent
+\(-1/2+4\epsilon+\delta\); putting \(\epsilon=\delta=\alpha\)
+gives \eqref{eq:prime-bound}. The single-orbit version instantiates
+the quarter-error supply with the actual priced cover.
+The separate sampling library, in \texttt{OrbitalMasses.Sampling}, gives the scalar conclusion of \eqref{eq:occupied-sharp-price} after the geometric price has been supplied, \eqref{eq:any-prefactor}, the
+unit-prefactor estimate at every positive exponent margin, and weighted
+summability of \(R(k^4)_+\) in Theorem~\ref{thm:sampled-mass}.
+For the Abel limit the library also proves convergence for any nonnegative
+node weights dominated by \(Ck^{3-4u}\) and a summable weighted node
+error. The choice of actual hats and the deduction of the hypotheses
+from \eqref{eq:node-error} are made in the text. The interpolation, the estimate for the actual hat integrals, and the
+residue argument are proved in Section~\ref{sec:sampling}.
+
+Tracing the types and proof terms from the public critical-line theorem
+reaches the following five internal arithmetic results. The names below
+are relative to \texttt{New}. The reference to the regular family includes
+the divisible Selmer-length estimate used in its construction.
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Use in the manuscript & Lean declaration\\\midrule
+Integral see-saw, Proposition~\ref{prop:seesaw} &
+\texttt{Data.seesaw\_identity}\\
+Selmer length, Section~\ref{app:simultaneous-data} &
+\texttt{Selmer.exists\_mFoldTwist\_hasDivisibleSelmerLengthLe}\\
+Regular family, Proposition~\ref{prop:regular} &
+\texttt{exists\_isRegularFamily}\\
+Signed lift-volume height, Section~\ref{app:two-arrow} &
+\texttt{Data.heightLe\_liftDeterminant\_ratio}\\
+Normalized chain determinant, Section~\ref{app:two-arrow} &
+\texttt{Data.exists\_chainDeterminant\_one\_div\_eq}\\
+\bottomrule
+\end{tabular}
+\end{center}
+All five have proof terms. The public endpoint uses the rebuilt determinant
+and prime estimates; the named \(401/200\) declaration is a parallel
+formal proof with these five constituents. The endpoint does not call
+\texttt{New.grh}. The code distribution records which inherited
+declarations and proof bodies are used and which files were modified.
+
+The standalone source distribution imports the two principal theorem
+declarations through the public module \texttt{GRH}. Their names are
+\texttt{OrbitalMasses.riemannHypothesis} and
+\texttt{OrbitalMasses.generalizedRiemannHypothesis}. Their types unfold to the
+statements at the beginning of this section. The accompanying audit
+compares the unfolded types, traverses types and proof bodies, and
+checks the axioms reached. It distinguishes the constants in that
+graph from all the declarations in the source modules needed to
+elaborate it. Native kernel replay uses the endpoint modules; a
+separate export of the two roots is checked by the Rust kernel
+\texttt{con-ron} in verified mode. The release receipts identify
+the export and the three foundational axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The sampling extension
+was checked separately in the development library; the general distribution contains the two-root proof. Section~\ref{sec:common-observation}
+is a mathematical supplement to the integral argument. The identification
+of the manuscript's normalizations, quantifiers and intermediate
+estimates with their formal counterparts requires mathematical reading.
+
+The finite-place argument following Lemma~\ref{lem:selected-signed-gram}
+constructs the source module at each coefficient embedding before any
+prime-to-level twist, as in the upper-chain divisibility theorem used
+by the formal ramified map. In Lemma~\ref{lem:defect-price} one formal
+dependency is the integral cup-coboundary bound on each actual summand.
+The separate small-weight argument on page~\pageref{local:fl-zero}
+uses a Fontaine--Laffaille extension; the formal proof of that case
+proceeds through the Kummer chart.
+
+\paragraph{Conclusion.}
+The theta chain has length of order \(\sqrt{x}\). Its local and global
+comparisons expose different opportunities for transfer. A valuation
+tuple on one conjugation orbit suffices for the complementary orbital
+mass. At a coefficient place the choice of output rows preserves the
+required integral tests with the original determinant valuation.
+At the analytic end, convexity of the prime weights makes the positive
+part accessible on a sparse grid. Each assertion specifies the object
+preserved and the cost paid. These intermediate results can be applied
+and checked separately within a common proof architecture.

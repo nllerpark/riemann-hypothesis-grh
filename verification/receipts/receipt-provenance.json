@@ -1,0 +1,18 @@
+{
+  "verification": "Fresh clean verification of the v1.1.0 release candidate (bash ./verify.sh)",
+  "scope": "Proof source, substitution tables, build configuration, dependency pins and verification programs compared byte for byte; historical receipt files compared to verifier output.",
+  "checked_input_count": 1261,
+  "input_list_sha256": "913eabdaa636fcbce1148eccf9609d3c791b3aa85199d36a43a9d230e7969a82",
+  "receipt_sha256": {
+    "replay.json": "d33333d41c1357b03c58676754690ea2ccb26f423909f8fe399d29a9e26e9a50",
+    "theorems.log": "01b43d2eebbdfd273565d6ac6f00bcc0e92791ea9ecfda7e04ac9cb73d8a488d",
+    "leanchecker.log": "7d55bd3de228519d074a90bd826724f490c385a197d63c0ab04c640f679ec82d",
+    "con-ron.log": "36b721da51d5db04f036c3aa7cc12d8b4037dfe1e5e5fd84437587ce54f93ef5",
+    "analytic-objects.json": "a09dc8beb8a88b63852717d4307d3a33bc6abb46f1f52f1727b39da129e49dd0",
+    "olean-sha256.tsv": "d845b4cc88ea515b6ccb352c928326afdc800da4eece3b30ff9737b44b511647",
+    "reachable-modules.tsv": "8befb9be5b12f67f4932706c54246d31e5eb8fd0c0e4dc951015b97f3f81234b",
+    "local-arithmetic-paths.json": "b0acf53ce92785b05af9a3666105e5a820dcbfb0aa08d6eb0924a51747dace80",
+    "verification-status.txt": "6c5671f72cfa6f4856f08d4afdb5a3d41a80c874925b73123eef4604d9849555"
+  },
+  "status": "verify.sh exit=0"
+}

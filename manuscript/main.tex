@@ -1,0 +1,88 @@
+% !TeX program = lualatex
+% Omit the optional path-dependent PDF trailer identifier.
+\pdfvariable suppressoptionalinfo 512\relax
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable,tabularx}
+\usepackage{fancyvrb}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{fontspec}
+\setmonofont{Latin Modern Mono}[Scale=0.94,Ligatures=NoCommon]
+\setlength{\emergencystretch}{1.5em}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Orbital Masses, Integral Determinants and Nonvanishing of Dirichlet L-Functions},
+  pdfauthor={Park Junhu}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\OO}{\mathcal{O}}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\vol}{vol}
+
+\title{\textbf{Orbital Masses, Integral Determinants and Nonvanishing of Dirichlet \(L\)-Functions}}
+\author{Park Junhu\\[4pt]
+\small Seoul National University\\
+\small \texttt{\href{mailto:nller.park@snu.ac.kr}{nller.park@snu.ac.kr}}}
+\date{December 7, 2026\quad\textnormal{(v1.1.0)\\[2pt]\small Local arithmetic revision of the standalone proof edition, December 8, 2026}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We prove right-half-plane nonvanishing for Dirichlet \(L\)-functions, apart from the principal pole, by comparing a one-sided prime remainder with a Gram determinant of integral theta lifts. We retain the ramified theta chain of Alpöge's AI-assisted approach and apply selective response estimates and integral lattice duality to its intermediate constructions. A Jacobi second moment selects one quadratic prime for all base characters. Cyclic-subspace moments and single-orbit valuation tuples give two estimates for one Poincaré map with error \(2.000001\,b^{-6}\). Integral completion charges only the missing dimensions, giving a normalized determinant coefficient at most \(2+3/(10^{12}-1)\). At fourth-power cutoffs the positive parts of the prime remainder and the normalized signed determinant are both summable with weight \(k^{3-4u}\) for every \(u>1/2\). Interpolation in the reciprocal cutoff connects this sampled estimate to the order of a zero. Reflection gives the critical-line conclusions for Dirichlet characters and the Riemann zeta function. The Lean~4 companion checks nonvanishing and exports both critical-line theorems. A supplementary calculation identifies the finite-place gain on an observed column family with a quotient of numerator ideals up to explicit colength and observation costs.
+\end{abstract}
+
+\tableofcontents
+
+\input{sections/sec1_introduction}
+\part{The prime test and the Hermitian datum}
+\input{sections/sec3_jacobi_cover_selector}
+\input{sections/sec2_seesaw_and_parameters}
+\part{Local orbital mass and its global price}
+\input{sections/sec5_sharp_euler_supply}
+\input{sections/sec4_krylov_selected_pairs}
+\input{sections/appendix_local_comparisons}
+\input{sections/sec6_quadric_plancherel}
+\input{sections/sec7_single_orbit_shells}
+\part{Rational pairs, spectral moments and rank}
+\input{sections/appendix_rational_pairs}
+\input{sections/sec8_global_assembly}
+\input{sections/appendix_mathematical_calculations}
+\part{Integral realization and the exclusion of zeros}
+\input{sections/appendix_arithmetic_specializations}
+\input{sections/appendix_integral_construction}
+\input{sections/determinant_and_zeros}
+
+\input{sections/sampling}
+\input{sections/two_cutoff_increment}
+\input{sections/observed_response}
+\input{sections/formal_correspondence}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\paragraph{AI Assistance.}
+Artificial intelligence tools and large language models were used to assist the author in exploring and developing mathematical arguments, checking quantitative estimates, reviewing existing mathematical results, conducting adversarial proof checks, implementing the companion Lean~4 formalization, and preparing the manuscript. Park Junhu is the sole author and retains responsibility for the mathematical content, conclusions, attribution, and integrity of the work.
+
+\end{document}

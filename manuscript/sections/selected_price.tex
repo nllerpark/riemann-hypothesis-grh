@@ -1,0 +1,77 @@
+\paragraph{Charging the full source once per selected translate.}
+The following refinement can be made on exactly the columns entering
+Proposition~\ref{prop:long}. Write $u$ for the full source dimension,
+$D=D_{\rm tar}$ and $t$ for the selected translates. The construction
+of Section~\ref{sec:translates} proves $|t|u/D\le K_0$ before
+restriction to the ramified subspace. Assign every occupied column to one
+translate producing it and write $t_*\subseteq t$ for the used translates.
+Put $L_1=\log x_1$. The term $4K_0 U$ in the preceding inequality
+may be replaced by
+\begin{equation}\label{eq:unrounded-selected}
+  2\frac{|t_*|u}{D}\min\{U,16faL^2 L_1(1+L_1),U_{\rm BT}\},
+\end{equation}
+where the last alternative applies for $x_1\ge m^2$, and
+\[
+ U_{\rm BT}=2faL^2\{2L_1+
+ 4\log(m^2+1)(1+\log(m+1))+16(1+L_1)\}+2mfb\log N .
+\]
+Here $N$ is the boundary prime. We give the local and global accounting
+to specify the integrality content of this substitution.
+
+Use the finite-place divisibility test for the upper chain with gain
+$g_p$ and error $e_p$ in the original scalar. Before rounding, its
+integral ramified source has a simultaneous clearing submodule of
+normalized colength at most $u e_p$. On it the gauge is at most
+$p^{e_p-g_p}$ for all twists coprime to $p$, and
+$\sum_p e_p\log p\le U$. The explicit alternative allowance $a_p$
+in this same test is zero at the split or large primes away from $N$,
+is $2faL^2/p$ at the small nonsplit primes, with the extra factor $m$
+at the residues $\pm1\bmod m$, and is $2mfb$ at $N$.
+These allowances record the four source tests before taking a global
+sum. Off the small nonsplit set and $N$, the gain is zero and the weak
+chain preserves the integral gauge. At an ordinary small nonsplit prime
+the full source is allowed: the empty-mark collision sum times $m$ is
+at most $a_p/2$. At an exceptional small prime the full mark has
+scaled Hecke product $Y$. For the original integral lattice $M_s$
+the source $Y^m M_s+p^{\lceil2mfa/p\rceil}M_s$ has normalized
+colength at most $ua_p/2$, and the full-mark gauge costs at most
+$a_p$. At $N$ the lift-level integral submodule has colength at most
+$umfb$, and $x_1\le N$ makes the gain zero.
+Intersecting its clearing submodule with the ramified
+source preserves its colength upper bound by injection of quotients.
+At an embedding over $p$, take the witness for the smaller of $e_p$
+and $a_p$. It still clears for the original scalar with exponent
+$\lfloor g_p-e_p\rfloor$. Pull back this submodule to the free module
+on the chosen columns of one translate. The quotient injects into the
+source quotient. In particular its eliminating matrix has determinant
+valuation at most $u\min(e_p,a_p)$ in $v(p)=1$ units. For all used
+translates take the direct sum of their matrices. Its determinant is
+the product; every corrected column still passes every permitted twist
+at this embedding. The index divided by $D$ thus costs at most
+$(|t_*|u/D)\sum_p\min(e_p,a_p)\log p$. A Gram determinant charges
+this index twice.
+
+For the elementary estimate write $X=x_1$. Charge ordinary primes to
+$c=p$ and exceptional primes to $c$ for which $p=mc\pm1$, so
+$m/p\le2/c$. There are at most four charges at any $c$, including
+the separate label $N$ at $c=1$. Each is at most
+$4faL^2L_1/c$ (at the boundary use $m\le2\sqrt x$, $a=xb$ and
+$\log N\le25mL$ on the determinant trajectory). Summing the harmonic
+series gives the second alternative. For the last, the factorial
+identity at the beginning of the section gives
+$\sum_{p\le X}(\log p)/p\le2\log X$. Up to $m^2$ the two
+exceptional progressions cost at most
+$4\log(m^2+1)(1+\log(m+1))$ after multiplying by $m$.
+For $t\ge m^2$, each residue is coprime to $m$. The
+Brun--Titchmarsh inequality \cite[Theorem~2]{montgomery-vaughan}
+bounds its prime count by $2t/(\varphi(m)\log(t/m))$.
+Together the two Chebyshev sums are at most $8t/\varphi(m)$.
+Partial summation from $m^2$ to $X$ now costs at most
+$8m(1+\log(X/m^2))/\varphi(m)\le16(1+L_1)$, since $m$ is a
+power of two. This gives $U_{\rm BT}$. In particular its value is
+$O(faL^2L_1)$ on the fixed-parameter trajectory where
+$\log^2(m+1)=O(L_1)$, $m^2\le4x$ and $L_1^6\le L$.
+This improves the clearing price to $O(K_0faL^{13/6})$ per target
+dimension. All occupied and missing-column archimedean terms in the
+same comparison retain their original prices. The coarser
+$4K_0 U$ suffices for the ensuing numerical coefficient.

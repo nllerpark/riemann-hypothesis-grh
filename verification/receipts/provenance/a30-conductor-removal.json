@@ -1,0 +1,14 @@
+{
+  "case": "a30-conductor",
+  "producer": "New.A30.ConductorCut",
+  "consumer": "New.A30.ConductorCut",
+  "deleted": "conductorShell_localTracePrice",
+  "producer_source_sha256": "d324d7acdfc1cd68dc0a0297a3df949739b608d5968323e0d4a718b161edec47",
+  "consumer_source_sha256": "d324d7acdfc1cd68dc0a0297a3df949739b608d5968323e0d4a718b161edec47",
+  "edited_source_sha256": "2ffe538b68ab3b7057fb73333c509e1acfd8237e5ec110a85f265389e19988eb",
+  "producer_exit": 1,
+  "consumer_exit": 1,
+  "diagnostic": [
+    "New/A30/ConductorCut.lean:41:14: error(lean.invalidField): Invalid field `conductorShell_localTracePrice`: The environment does not contain `New.Data.conductorShell_localTracePrice`, so it is not possible to project the field `conductorShell_localTracePrice` from an expression"
+  ]
+}

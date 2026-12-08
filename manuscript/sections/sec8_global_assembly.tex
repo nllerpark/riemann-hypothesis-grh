@@ -1,0 +1,139 @@
+\section{From a priced cover to witnessed rational links}\label{sec:links}
+\subsection*{From a rational amplitude to a finite density}
+Keep the same cover \(T\), intermediate subgroup \(Y\), and class representatives as in Section~\ref{sec:priced-cover}. Group the finite list of rational representatives by the last entry \(t\). Within one group the archimedean matrix \(R_{pq}\) is the Gram matrix of the normalized cut orbital vectors indexed by the two earlier heads. The normalized scalar for a head \(p\) times its finite head density at the identity equals
+\[
+             c_{k-1}\left(\prod_{v\mid\infty}
+                    (|t_v|^2-N^2)\right)^{(k-1)/2}.
+\]
+This is independent of \(p\): the moduli of its rational head coordinates cancel by the product formula because both each head and its inverse are integral off \(T\). Multiplying the last-entry factors leaves the displayed square root. It is positive at each of the retained top representatives.
+
+To a representative attach its left class \(c\) and the definite component \(u\) of the image of the distinguished vector. The isometry equation gives \(u^*u=\beta=(t\bar t-N^2)/N\). The basis and its inverse are integral off \(T\); the representatives preserve the integral lattice there. Thus \(h_c^{-1}u\) is integral off \(T\). Within a fixed pair \((c,u)\), two lifts in the same congruence coset have a quotient in the floor stabilizer and in the frame unipotent. Their intersection here is trivial. Equality of their right class, residue and rational element then follows, and the assumed injectivity of the original quadruples identifies the indices. This is the disjointness needed for summing the squares at that pair.
+
+At a point \(e\) of the last-vector quadric take the matrix of pairings of the finite orbital vectors for the heads, integrated over the stabilizer of the definite part. Pair it entrywise with \(R_{pq}\) and sum. It is nonnegative, being an integral of squared norms in a tensor product. Extend the finitely many compactly supported locally constant pairings to step functions on the ambient vector space, take the positive part of the real sum, and average over the compact integral stabilizer at the congruence level. This gives a nonnegative \(\Psi\) with unchanged values on the quadric. The extension can be made on compact open boxes: refine finitely many boxes on which the prescribed values are constant to a disjoint cover of the compact support, and put zero off it. Orthogonality of the disjoint cosets at fixed \((c,u)\) bounds their squared sums by this full fibre pairing. Off-diagonal entries of \(R\) are retained in this operation.
+
+In Hilbert-space coordinates this last disintegration has no sign
+ambiguity. Use inner products linear in the second variable, let
+\(u_p\) be the real-place vectors and \(v_p(e,s)\) the finite-place
+vectors above \(e\), with \(s\) in its stabilizer fibre. For a finite
+head list the relevant contraction is
+\[
+ \int\Big\|\sum_p u_p\otimes v_p(e,s)\Big\|^2 ds
+ =\sum_{p,q}\langle u_p,u_q\rangle
+          \int\langle v_p(e,s),v_q(e,s)\rangle\,ds .
+\]
+To pass from the rational list to this fibre, take the selected
+disjoint congruence cosets. On the fibre the coset components have
+disjoint supports, so their squared norms add. The omitted cosets
+contribute a nonnegative integral of the same square. This justifies
+enlargement even though a single off-diagonal summand in the displayed
+Gram expansion can have negative real part. Compact averaging at the
+level preserves the fibre integral by Haar invariance.
+
+Let \(B_{\pi_T}\) denote the change from lattice to split coordinates, and let \(z\) be the distinguished last vector of the middle space. The last-vector embedding in lattice coordinates is \(e_t(y)=B_{\pi_T}^{-1}(0,y,-t/N,0)^{\mathsf T}\). Its norm is \(y^*y-t\bar t/N\), and its pairing with \(z\) is \(t\). Define the adelic test \(\Phi(y)={\bf1}_{\mathrm{integral\ off}\ T}(y)\Psi(e_t(y_T))\). It is locally constant, compactly supported since \(e_t\) is a closed affine embedding, and invariant at the source level. Enlarge the sum over \((c,u)\) to the full representation sum of \(\beta\) by positivity. The one-vector coefficient of the convergent Siegel--Weil formula \cite[Théorème~5]{weil} gives this sum as
+\[
+ |\mathcal C|\,|\operatorname{disc}E|^{1/4}
+       \prod_{v\mid\infty}\frac{\pi^k\beta_v^{k-1}}{(k-1)!}
+                         \operatorname{dens}(\Phi,\beta).
+\]
+Indeed the source form is definite of rank \(k\ge3\), all \(\beta_v>0\), and the level is free, so its class sum of one is \(|\mathcal C|\). The density uses \(\psi_f(s(y^*y-\beta)/2)\), the codifferent of volume one in the self-adjoint frequency variable, and \(\widehat{\mathcal O}_E\) of volume \(V_E=2^f/\sqrt{|\operatorname{disc}E|}\) in one vector coordinate. Radial integration of the complex Gaussian on \(k\) coordinates yields the sphere factor \(\pi^k\beta_v^{k-1}/(k-1)!\); these conventions give the displayed discriminant factor.
+
+Retain the entire \(T\)-test during Fourier inversion. Off \(T\), the same character-differencing calculation as for Lemma~\ref{lem:solved-block} bounds the absolute Gauss integral for an ideal of index \(q\) by \(V_E^k q^{-k/2}\) in the global volume convention. At most \(q\) frequency cosets contribute for that conductor. The ideal sum is therefore bounded by the Euler factor at \(\mu=3\varrho+4\), since \(k/2\ge\mu+1\). The bound of Section~\ref{sec:euler-supply} gives the allowed \(1+b^{-6}\). At \(T\), integrate over increasing compact frequency boxes: each gives a normalized characteristic function of a shrinking norm slab. On a compact step test the resulting limit is the fibre integral \(I_t=\int\Psi(e_t(y))\,d\nu_{\beta_T}(y)\) in the prescribed skew coordinate. Absolute integrability follows by differencing on each of the finitely many translated scalar boxes of the test; their linear phases have modulus one. Thus sums, products and inversion are justified on the same test.
+
+The level identity \(\pi_T\bar\pi_T=N\) and the fact that \(N\) is a unit off \(T\) give \(|\pi_T|=N^{-f}\). At the real places the corresponding identity is
+\[
+ \prod_v\beta_v^{k-1}
+     =N^{-f(k-1)}\prod_v(|t_v|^2-N^2)^{k-1}.
+\] The latter product cancels the squared head factor above. By disintegration, \(I_t/|\pi_T|\) is exactly the real contraction of \(R\) with the last-entry density. Dividing by the common intermediate mass ratio \(\mu(Y)\mu(C)/\mu(U)^2\), with \(\mu(U)\) the finite unipotent mass, and summing over the distinct \(t\)'s gives the first inequality for \(Z_{\rm top}\) in the proof of Proposition~\ref{prop:link}.
+
+For the second inequality, tensor the finite head kernel with the real-place band kernels. The constant contribution is the bottom mass times \(\prod_v(1+b^{-10})/\deg_v\). At each of the \(n\) removals by Poisson summation, the squared head weights are bounded by the preceding Poisson constants times \(b^{400n^9 f}\); the nonzero frequency sum is bounded by \(b^{2002n^9 f}\) times the decay constant. Summing the two errors at every removal costs at most \(2n\le b^{n^9 f}\). Hence the total nonconstant contribution inside the product of Poisson constants is at most \(b^{2403n^9 f}\) times the decay constant. Positivity permits restriction of the last entries to those in the original finite list. The two inequalities now concern the identical finite kernel, so the constants combine as in the common-prime construction.
+
+
+\begin{proposition}[Witnessed link moment]\label{prop:link}
+Let \(S_g\) be any finite set of places chosen above the first principal-level prime, with a frame vector specified at every chosen place. Restrict the rational sum to nonzero discriminant and the residue to the fixer with a joint minor witness. If \(M_2\) is the main second moment and \(V_U\) the unipotent covolume, the covering estimate yields
+\[
+ \mathcal L_2
+ \le\left(1+\frac{20000001}{10000000}b^{-6}\right)
+              b^{-6k|S_g|}\,M_2V_U^2 .
+\]
+There is also the fourth-order bound with factor \(1+b^{-4}\) and the same \(b^{-6k|S_g|}M_2V_U^2\). \end{proposition}
+\begin{proof}
+Use the same clearing set for all the rational entry heads and their inverses. In a finite set of nonzero witnessed blocks each key consists of the left class, right class, residue and rational link. Pick a representative with last entry \(t\) and floor element \(\sigma\) for that key. The reconstruction of the rational link from \(\sigma\) makes the resulting list injective in the two classes, residue and \(\sigma\). The earlier heads range over tuples in the finite entry set; their amplitudes are summed before taking the squared norm. All representatives lie in the required integral group off the cover. The canonical intermediate group on the cover contains the reduced fixer representatives and satisfies the relative estimate obtained from Proposition~\ref{prop:fixer} at each specified site, with factor \(4^{|S_g|}b^{6k|S_g|}\). Its absolute estimate is \eqref{eq:goal-cover}.
+
+For clarity, the two inequalities used in summing these blocks are the following. Denote by \(Z_{\rm top}\) the sum over the last entries and both tuples of earlier heads of the product of the real band kernels with the final-place density divided by the intermediate mass ratio, taking its real part. Write \(c_{k-1}\) for the open-cell normalizer, \(C_{\rm S}\) for the scaled Siegel constant, \(P_i\) for the Poisson constants of the \(n\) floors, \(d_v\) for the real Bessel degrees, and \(D_{\rm dec}\) for their decay constant. The Siegel comparison followed by the finite-place sieve gives
+\[
+\begin{aligned}
+ c_{k-1}^2\sum_{\rm blocks}\Big\|\sum_{\rm heads} A^{\rm cut}\Big\|^2
+    &\le(1+b^{-6})C_{\rm S} Z_{\rm top},\\
+ Z_{\rm top}&\le \Big(\prod_{i<n}P_i\Big)
+ \left[\Big(\prod_{v\mid\infty}\frac{1+b^{-10}}{d_v}\Big)
+       (1+b^{-6})b^{-6k|S_g|}
+       +b^{2403n^9f}D_{\rm dec}\right].
+\end{aligned}
+\]
+The first comparison requires the top entries to have squared absolute value strictly greater than \(N^2\) at every infinite place; these are the top representatives of a nonzero cut block. The second uses the same last entries and the same local density. In units of \(c_{k-1}^2 M_2V_U^2 b^{-6k|S_g|}\), the Siegel and degree products each cost at most \(1+b^{-9}\) and the decay term costs at most \(b^{-10}\) inside the outer correction. Thus the total factor is bounded, with \(t=1/b\), by
+\[
+ (1+t^6)\{(1+t^9)^2(1+t^6)+t^{10}\}\le1+2.0000001t^6.
+\]
+Indeed \((1+t^6)^2\le1+2t^6+t^{12}\), \((1+t^9)^2\le1+3t^9\), and \(t\le10^{-3}\). Beyond \(1+2t^6\) the terms sum to at most \(t^{12}+12t^9+2t^{10}<10^{-7}t^6\). Divide by the positive normalizer and take the supremum over finite sets of blocks. The summands are nonnegative. Finally \(2.0000001b^{-6}\le b^{-4}\), giving the second estimate.
+\end{proof}
+
+\subsection*{The finite trace identity in the rank comparison}
+This identity explains why the second inequality of Section~\ref{sec:global-assembly} has its stated normalization. If \(F\) maps a finite-dimensional Hilbert space \(X\) to \(Y\), \(g\mapsto U_g\) is a unitary action of a finite group, and \(D=\dim Y\), put
+\[
+ C=\frac1{|\Gamma|}\sum_g U_gFF^*U_g^* .
+\]
+Cyclic invariance of the trace and the substitution \(g^{-1}h=t\) give
+\[
+ \operatorname{tr}(C^2)
+  =\frac1{|\Gamma|^2}\sum_{g,h}
+       \operatorname{tr}\bigl((F^*U_{g^{-1}h}F)(F^*U_{g^{-1}h}F)^*\bigr)
+  =\frac1{|\Gamma|}\sum_t\|F^*U_tF\|_{\rm HS}^2 .
+\]
+Every \(t\) occurs \(|\Gamma|\) times. Also, for any \(A\) on the source-to-target spaces,
+\(\|AP_U\|_{\rm HS}^2=\operatorname{tr}(P_UA^*AP_U)\). Optimizing
+\(\dim U-\|AP_U\|_{\rm HS}^2\) over \(U\) gives
+\(\operatorname{tr}(1-A^*A)_+\): diagonalize \(1-A^*A\) and take the span of its positive eigenspaces. For arbitrary \(U\), deleting its nonpositive spectral contribution can only increase the trace and the diagonal entries of \(P_U\) lie in \([0,1]\). These two identities explain the simultaneous lower trace and upper second-moment inputs to the translate selection. In the actual comparison \(A=E_0\Pi\) in the first identity involving \(U\), while \(F=\Pi\) in the group average. The specified projection cannot silently be dropped.
+
+\subsection*{Failure of a simultaneous minor}
+We apply finite Fourier orthogonality to two orbits of the same Hilbert--Schmidt operator. The stabilizer on the vector side and that on the covector side can differ.
+Put \(M_0=s_0^2/(\deg_{\rm B}\,\mathfrak m(E,r))\), where \(\deg_{\rm B}\) is the Bessel degree and \(\mathfrak m(E,r)\) the Hermitian mass. At the first selected prime \(p\), a tested minor of order \(l<n\) has matrix \(Z_i=C_i^{\mathsf T}g_i A_i\) at site \(i\): the columns of \(A_i\) are the first \(l\) frame vectors and \(C_i\) their images under the split Gram matrix. Let \(\beta(g)=\|\Pi^*\rho_\Gamma(g)\Pi\|_{\rm HS}^2\). Lemma~\ref{lem:all-flag-masses} bounds the \(\beta\)-mass of each simultaneous vector or covector stabilizer on \(j\) sites by \(2M_0 W^{-j}\), where \(W=p^{\lfloor k/2\rfloor+2n}\); the other prime remains unrestricted.
+
+Fix a nontrivial additive character \(\psi\) of \(\mathbb F_p\). Summing first over \(v\) gives
+\[
+ K_i=|\ker Z_i^{\mathsf T}|=p^{-l}\sum_{y,v\in\mathbb F_p^l}\psi(y^{\mathsf T}Z_i v).
+\]
+When all \(f\) minors at this order fail, \(\prod_iK_i\ge p^f\). Expand the product first. Only sites where both test vectors are nonzero contribute phases. For \(j\) such sites, the unnormalized Fourier matrix on \((\mathbb F_p^r)^j\) has operator norm \(p^{rj/2}\), by row orthogonality. The stabilizer masses enter as follows. Write \(\beta(g)=\langle B,U_gB\rangle\) for \(B=\Pi\Pi^*\) and the conjugation action \(U\) on Hilbert--Schmidt operators. Replace \(g\) by \(a^{-1}b\) in the sum and divide by \(|\Gamma|\). Group the two orbit sums of \(U_a B,U_b B\) by their dual-vector and vector images. The squared norm in one fibre is the stabilizer order times its \(\beta\)-mass: each stabilizer element occurs once for each group element in the fibre. Summing over fibres replaces the stabilizer order by \(|\Gamma|\) on each side. Cauchy--Schwarz for the Fourier matrix therefore bounds the original sum by \(p^{rj/2}\sqrt{M_yM_v}\), where \(M_y,M_v\) are the two stabilizer masses. As \(l+r/2\le\lfloor k/2\rfloor+2n\), this is at most \(2M_0p^{-lj}\).
+
+At one site the \(2p^l-1\) pairs with a zero component carry weight one, and the \((p^l-1)^2\) remaining pairs carry weight \(p^{-l}\). Including the character normalization \(p^{-l}\), the single-site total is \(3-3p^{-l}+p^{-2l}\le3\). Multiply the deterministic test weights, divide by \(p^f\), and sum over the at most \(n\) orders. Writing \(\mathcal F\) for the residues failing the joint test, we obtain
+\begin{equation}\label{eq:minor-failure}
+ \sum_{g\in\mathcal F}\beta(g)\le 2n(3/p)^f M_0 .
+\end{equation} This argument never factors \(\beta\). With \(n\le b,\ p\ge b^{10},\ f\ge1\), its relative price is at most \(6b^{-9}\). The regular cut-amplitude comparison costs \(4b^{-15}\). With the witnessed term the total relative error is at most
+\[
+          b^{-6}(2.0000001+4b^{-9}+6b^{-3})\le2.000001b^{-6}
+          \qquad(b\ge1000).
+\]
+
+
+\section{Two moment bounds for the same Poincaré map}
+\label{sec:global-assembly}
+
+\subsection*{The two Poincaré inequalities}
+Let \(\Pi\) be the scaled Poincaré map, \(s_0\) the source dimension, \(D_0\) the target dimension, \(\Gamma\) the chosen finite group, \(\rho_\Gamma\) its unitary representation on the principal forms, and \(E_0\) the action of the distinguished group-algebra projector. For a subspace \(U\) of the source write \(P_U\) for orthogonal projection onto \(U\). The simultaneous estimates consumed by the determinant argument are
+\begin{align}
+  \dim U-e s_0 &\le \|E_0\Pi P_U\|_{\rm HS}^2
+                         &&\text{for every }U,\label{eq:near}\\
+  \frac{D_0}{|\Gamma|}\sum_{g\in\Gamma}
+               \|\Pi^*\rho_\Gamma(g)\Pi\|_{\rm HS}^2
+                &\le (1+e)s_0^2 .\label{eq:mixed}
+\end{align}
+The first loss is measured in units of the full source dimension, including for a proper \(U\). The second is an average over the same finite representation. The determinant argument uses these two estimates on one datum: its translates must control the images of the forms to which the integral seesaw applies. For each fixed translate and archimedean functional, the scalar is common to all twists. A bound for one filling in the first inequality and another in the second would not give columns of one determinant.
+
+To pass from Theorem~\ref{thm:priced} to these inequalities, fix a set \(S_g\) of marked places and a frame at each marked place. The canonical fixer contains the images of the lattice stabilizers that fix those frames. Putting \(h=|S_g|\), its relative price satisfies
+\[
+ \mathcal I_T(Z)\mu(K_T)\,4^h b^{6kh}
+        \le\mathcal I_T(K_T)\mu(Z).
+\]
+This follows by using the selected compact-quotient inequality for each fixed coordinate with the index on that coordinate, and the unrestricted factor at each other coordinate. The link calculation uses an archimedean bound for the cut Bessel kernel and an arithmetic bound on the discriminant of a pair of rational representatives. The rational pairing, its two gauges and its finite realization are computed in Sections~\ref{app:all-coranks} and~\ref{sec:links}. The finite-place sieve takes this inequality and~\eqref{eq:goal-cover} with the same filling. Its error parameter is \((1+b^{-6})b^{-6kh}\). In the link moment the blocks are indexed by the two lattice classes, the residue and the rational link subspace; the squared norm is taken \emph{after} summing the amplitudes in a block. For each finite family of nonzero blocks the common cover clears the entries for every contributing rational representative. The witnessed-link estimate of Proposition~\ref{prop:link} applies to their squared norms. Taking the supremum over the finite families gives the full nonnegative sum. Since \(2.0000001\le b^2\), its sixth-order error also fits the fourth-order version of the same bound.
+
+\input{sections/section8_trace_comparisons}
+The tolerance for the determinant argument is \(v/4=x^{-63}/4\). The scale inequalities give \(\log b\ge10^{12}\log x\), hence \(4(2.000001)x^{63}\le b^6\) at the stated scale. Increasing the tolerance simultaneously in \eqref{eq:near} and \eqref{eq:mixed} preserves both inequalities.

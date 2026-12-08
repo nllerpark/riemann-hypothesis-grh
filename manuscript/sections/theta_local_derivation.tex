@@ -1,0 +1,667 @@
+\subsection*{Finite-place divisibility on the source of the signed estimate}
+\phantomsection\label{local:theta-coordinates}
+
+Fix the datum of Section~\ref{sec:seesaw-parameters}. Write
+\(u=\dim_{\C}X_0^{\rm forms}\) for the \emph{full} source dimension.
+For each prime \(p\) fix an embedding \(\iota:\C\to\C_p\), put
+\(v=-\log_p|\iota(\cdot)|_p\), and let \(O=\{z:v(z)\ge0\}\).
+Thus \(v(p)=1\), also at a ramified coefficient place. In a coefficient
+field with integral uniformizer valuation \(v_w\), the same number is
+\(v_w(z)/v_w(p)\). The coefficient of a form \(b\) at an adelic point
+\(g\) means a coordinate of
+\(\rho_{\kappa,e}(g^{-1})\iota(b(g))\) in the integral Weyl basis,
+with the local component in each weight embedding. Denote the maximum
+of the absolute values of these coordinates by \(\|b(g)\|_{g,p}\).
+Changing a local frame by an integral invertible matrix preserves the
+maximum, since the matrix and its inverse act on the integral Weyl
+lattice. The transformation law cancels the action of a rational change
+of representative. At a point integral above \(p\) this is just the
+supremum of the ordinary Weyl coordinates.
+
+Let \(M_p\) consist of the source forms whose gauges are at most one
+at every point. Write \(M_p^R=M_p\cap X_{\rm ram}\). We use the following
+meaning of a colength certificate over \(O\). For a finite list
+\(\phi_1,\ldots,\phi_n\) in the ambient module there must be
+\(A\in M_n(O)\) with \(\det A\mid p^l\) such that all the rows
+\(\sum A_{ij}\phi_j\) belong to the indicated submodule. This definition
+also works over the nondiscrete valuation ring \(O\). It implies
+\(v(\det A)\le l\). It is preserved by pulling back a list, and two
+successive certificates multiply by matrix multiplication.
+
+For each \(p,\iota\) we will construct \(S_{p,\iota}\subset M_p^R\) and
+a certificate \(l\le u e_p\). The same module will satisfy
+\[
+ v\bigl(\operatorname{coeff}_{g,I}
+       B_{\vartheta,\Psi}\phi\bigr)\ \ge\ g_p-e_p
+ \quad(\phi\in S_{p,\iota},\ (p,\operatorname{Nm}Q_\vartheta)=1)
+ \tag{D1}\label{local:D1}
+\]
+for every admissible \(\Psi\) of every such twist, every \(g\), and every
+Weyl index \(I\). Only \(p,\iota\) and the fixed arithmetic datum enter
+the selection of the module. The errors \(e_p\) depend on the datum
+and \(p\) alone. The marked-prime and boundary calculations below follow the upper-chain
+arithmetic; compare Wang \cite[Chapter~3, Theorems~3.20--3.21]{longtengwang}.
+We first compute the kernel to which the estimate applies.
+
+\paragraph{Coefficient of the composite.}
+Write \(I_j\) for an integral Weyl index in rank \(n_j=k+j(t+1)\).
+The differentiation scale at every stage is \(cJ_{\rm CM}\), where
+\(c=\overline{\pi_{M,\mathrm{bar}}}\) and
+\(J_{\rm CM}=(\text{period factor})\sqrt{2\pi/\sqrt d}/\Omega\)
+in the fixed CM frame. The integral CM integer \(c\) satisfies
+\(|\iota(c)|_p\le1\). The period factor is accounted for in the
+local coordinate calculation below.
+For finite representatives \(g_j,g_{j+1}\), define
+\[
+ K_j(I',I;g_j,g_{j+1},x)=
+ \left. [\operatorname{Schur}_{\kappa}(Z)]_{I'I}(\partial)
+ \,F_{j,\omega_\vartheta(g_j,g_{j+1})v_{x,j}}(Z)\right|_{Z=0}.
+ \tag{D2}\label{local:D2}
+\]
+Here \(v_{x,j}\) is the normalized translated vacuum,
+\(F_{j,v}\) the Taylor series of its theta section at the stated scale.
+The notation \(P(\partial)F(0)\) includes the factorial \(\prod_i n_i!\)
+on the monomial \(Z^n\). The kernel uses the finite Weil action for
+the two twisting characters; summation in \(I\) is ordinary matrix
+multiplication. If \(R_{I_m}^{I}(g)\) denotes the final restriction
+matrix, including its scalar and the target gauge change, the coordinate
+is
+\[
+ \sum_{x}\Psi'(x)
+ \sum_{(g_0,\ldots,g_{m-1})}
+ \sum_{I_0,\ldots,I_m}
+ R_{I_m}^{I}(g)\,K_{m-1}(I_m,I_{m-1})\cdots
+ K_0(I_1,I_0)\,\phi(g_0)_{I_0}.                       \tag{D3}
+\]
+The terminal \(g_m\) is the block inclusion of \(g\), with the
+translation in the definition of restriction. The middle sum is
+over the double classes of the stated level at each stage.
+To see the coefficients, first expand the glued tensor as
+\(\sum_x\Psi(x)\sum_y\bigotimes_{j<m}v_{x+t_y,j}\), over the boundary
+gluing classes \(y\); the \(t_y\) are supported above \(N\).
+This is the expansion of the indicator of the glued lattice in its
+disjoint classes. In taking the Heisenberg translates, the original
+\(x\) vanishes at these boundary places. Collecting equal tuples gives
+\(\Psi'\). At \(p\nmid\operatorname{Nm}Q_\vartheta\) its coefficients
+are integral. Joint invariance makes the integrand at the last step
+constant on the level classes after summing in \(x\). Their weight is
+one because the chosen level has trivial rational stabilizers. Repeating
+with the last kernel absorbed into the output functional proves (D3)
+by induction. Inserting each local Weyl frame and its inverse between
+successive factors leaves the product unchanged. One may therefore
+estimate every factor in its own gauge. The finite sums cost nothing
+in a nonarchimedean norm. At \(p=N\) one must keep the gluing in order
+to use the stronger boundary estimate below.
+
+\paragraph{One-curve calculation.}
+We give the local calculation for \(p\) nonsplit. For inert \(p\)
+put \((\pi,q_p)=(p,p^2)\), and for the ramified prime \(p=d\)
+put \((\pi,q_p)=(\sqrt{-d},p)\). Both cases have \(p\) odd.
+Set \(v_0=v(\pi)\), \(\rho=v_0/(q_p-1)\) and
+\(\gamma=1/(p-1)-\rho\). The exponent set \(I^\circ_p\) consists of
+odd positive \(e\) at an inert prime and all \(e\ge0\) at the ramified
+prime. Put \(I_p=I^\circ_p\setminus\{0\}\).
+Let \(\theta(0)=1\) be the even translated theta section of our CM curve,
+\(g=-\log\theta\), and \(x_c(z)=\wp(z+t_2)-\wp(t_2)=z^2+\cdots\) in
+the normalized coordinate. Write \(y\) for the integral local parameter
+with linear term \(z\). The relation \(g''=g''(0)+x_c\) follows by
+two logarithmic differentiations of the translated sigma function.
+We use coefficients in \(\mathcal O_{\C_p}\).
+
+Here are details of the integral coordinate used in the calculation.
+In the generators \(x_c,y\) the translated cubic is
+\(y^2+a_1x_c y=x_c^3+x_c\); in particular \(x_c\in O_p[[y]]\),
+where \(O_p=\mathcal O_{\C_p}\), by solving for \(x_c\) with unit
+linear coefficient. Projection of \(y\) to degrees \(1\bmod(q_p-1)\)
+gives a parameter \(t\) of this same ring. Indeed the projection is
+the character average of \(y(\zeta z)\) over \(\mu_{q_p-1}\).
+The multiplications by \(\zeta\) are limits of integral CM multiplications
+at \(p\), act integrally and have this linear character. The coefficient
+of \(y\) in \(t\) is one, so recursive inversion is integral.
+In this parameter multiplication by \(\pi\) has expansion
+\[
+ t(\pi z)=\pi t(z)+b_1t(z)^{q_p}+b_2t(z)^{2q_p-1}+\cdots,\qquad
+ b_1\in O_p^\times .
+\]
+Commutation with the prime-to-\(p\) roots gives the indicated degrees.
+The special-fiber local multiplicity of a degree-\(q_p\) isogeny is
+at most \(q_p\): the length at the identity contributes to a fiber
+of length \(q_p\). The linear coefficient reduces to zero, and the next
+possible degree is \(q_p\), forcing its coefficient to be a unit. This
+argument uses good reduction of the normalized CM model at the prime
+in question. Equivalently its reduced-order bound follows by composing
+with the conjugate isogeny and using the degree of multiplication by
+\(p\); both choices of \(\pi\) give the same local order for conjugates.
+Choose \(\varpi^{q_p-1}=-\pi/b_1\). Then
+\(Y(z)=t(\varpi z)/\varpi\) has integral coefficients and
+\(Y-Y^{q_p}\equiv z\bmod\pi\). In fact substitution in the preceding
+display gives \(Y(\pi z)/\pi=Y-Y^{q_p}+\pi E(Y)\) with \(E\) integral
+of order at least two. In degree \(n>1\) the coefficient of \(Y_n\)
+is a unit \(1-\pi^{n-1}\); the other terms involve lower coefficients.
+Induction proves integrality and, on reduction,
+\(Y\equiv\sum_{i\ge0}z^{q_p^i}\). Also \(t(z)\) and \(O_p[[t(z)]]\)
+are integral in degrees below \(q_p\), since \(t(z)=z+O(z^{q_p})\).
+
+We detail the theta isogeny calculation underlying the gain. Pull back
+the even degree-one section by \(\pi\) and divide by \(\theta^{q_p}\).
+The quotient is an even elliptic function with poles only at the divisor
+of \(\theta\), so it is \(R(x_c)\) with \(2\deg R<q_p\)
+(the pole of \(x_c\) is double and \(q_p\) is odd). Thus
+\(R(x_c)=\exp(q_p g(z)-g(\pi z))\).
+For \(2<n<q_p\),
+\(n(n-1)g_n=[z^{n-2}]x_c\). In this range \(v(n(n-1))\le v_0\)
+and the right side is integral. In degree two one has
+\(\sqrt{-d}\,2g_2\) integral: for the two conjugate quadratic integer
+generators \(a,\bar a\), the quadratic coefficients of
+\(\theta(az)/\theta(z)^{a\bar a}\) are \(a(\bar a-a)g_2\) and the
+conjugate-parameter expression, whose difference is
+\(\pm\sqrt{-d}\,g_2\). These integral section ratios are justified
+below. Hence \(\pi g_n\) is integral through degree \(q_p-1\).
+Since \(v(q_p)=2v_0\), the coefficients of \(q_pg-g(\pi z)\)
+in these degrees are divisible by \(\pi\); its constant and linear
+coefficients vanish. For \(n\ge1\),
+\((n-1)v_0\ge v_p(n!)\), since \(v_0\ge1/(p-1)\) and
+\(v_p(n!)\le(n-1)/(p-1)\). Exponentiation therefore preserves the
+congruence to one through these degrees. In ascending powers of \(x_c\)
+compare the coefficients of \(z^{2i}\), \(2i<q_p\):
+\(x_c=z^2+\cdots\) is integral to this order. This gives
+\(R-1\in\pi O_p[X]\). Taking the logarithm gives
+\[
+ q_p g(z)-g(\pi z)\in\pi O_p[[t(z)]] .
+ \tag{D4}\label{local:D4}
+\]
+Here \(\log(1+\pi h)/\pi\) is integral because
+\(\pi^{j-1}/j\) is integral for every positive \(j\) and
+\(h(0)=0\).
+
+For clarity, the integrality of the section ratios used here can be
+tested on torsion. For a half-period \(u\), set
+\(s_C(u)=288\wp(u)^2/\wp''(u)-64\). If \(e_i=\wp(u_i)\) are
+the three roots and \(\delta_i=e_{i+1}-e_{i+2}\) cyclically, then
+\(s_C(u_i)=-16\delta_i^2/(\delta_{i+1}\delta_{i+2})\):
+substitute \(\wp''(u_i)=2(e_i-e_{i+1})(e_i-e_{i+2})\) and
+\(\sum e_i=0\). The three values have sum \(-48\) and product
+\(-2^{12}\). Write \(b=\omega=(1+\sqrt{-d})/2\) or \(1-\omega\)
+in the next calculation only. The isogeny with kernel \(\{0,bt_2\}\)
+takes the lattice in class \(C\) to a homothetic one in
+\(C'=\mathfrak g C\), where \(\mathfrak g=[(1,b/2)]\). The
+complementary two-division values satisfy
+\[
+ s_C(bt_2)s_{C'}((1-b)t'_2)=2^{12},\qquad
+ s_{C'}(bt'_2)s_{C'}(t'_2)=-s_C(bt_2).
+\]
+For the first formula take \(u_1=bt_2,\ u_2=(1-b)t_2,\ u_3=t_2\).
+If \(c\) is the scale of the quotient lattice, splitting the sum for
+\(\wp''\) into its two cosets gives
+\(\wp_{C'}''(cu_2)=2(e_2-e_3)^2/c^4\).
+Similarly \(g_2(C')=(g_2(C)+10\wp''(u_1))/c^4\), by splitting
+the sum of inverse fourth powers. From \(\wp''=6\wp^2-g_2/2\)
+one obtains \(\wp_{C'}(cu_2)^2=4e_1^2/c^4\).
+Substitution gives the first identity (the image of \(u_2\)
+is the complementary point); the three-value product gives the
+second. If \(|s_C(bt_2)|>1\), the complementary value at \(C'\)
+has norm at most one. The other two values at \(C'\) have integral
+sum and product of norm \(|s_C(bt_2)|>1\); hence they have the same
+norm, its square root. Iterating around the finite ideal-class orbit
+would give \(u=u^{2^n}\) for a real \(u>1\).
+Thus both choices \(b=\omega,1-\omega\) give integral values and the
+three-value sum gives integrality at \(t_2\). Cancelling the permuted
+product in the second identity gives \(\prod_C s_C(t_2)=(-1)^{h_K}\).
+As \(s_C(t_2)=a_1^4-64\), each discriminant is a unit.
+For the homogeneous torsion pair
+\((w_0,w_1)=(\theta[u]^2,\sigma[u]^2)\) the two duplication polynomials are
+\((w_0^2-w_1^2)^2\) and
+\(w_0w_1(4w_0^2+a_1^2w_0w_1+4w_1^2)\).
+They have no common projective zero in the reduction by the discriminant
+identity. Doubling raises the maximum norm to its fourth power.
+Two iterates of any torsion point agree modulo periods, whose normalized
+multipliers are roots of unity. Thus the maximum norm is one.
+To check the multipliers, write \(E_\Lambda(v,w)=
+\operatorname{Im}(\bar v w)/\operatorname{area}(\Lambda)\); this
+Riemann form is integral on periods. In the chosen CM data \(t_2\) is
+the two-division point with both components nonzero under
+\(\mathcal O_K/(2)\simeq\mathbb F_2\times\mathbb F_2\). Thus neither
+\(\omega t_2\) nor \(\bar\omega t_2\) is a period. The translated
+sigma multiplier \(\chi(l)\) for \(l\in\Lambda\) equals \(-1\) if
+\(t_2+l/2\) is a period and \(1\) otherwise: multiply the sigma sign
+(\(+1\) on \(2\Lambda\), \(-1\) on its other three classes) by the
+Weil pairing with \(t_2\). For \(a=\omega,\bar\omega\) we have
+\(\chi(al)=1\): if \(t_2+al/2\in\Lambda\), multiplication by \(1-a\)
+and subtraction of \(a(1-a)l/2\in\Lambda\) give
+\((1-a)t_2\in\Lambda\), a contradiction. Here \(a(1-a)=(1+d)/4\) is
+even. Apply the semicharacter identity to \(l=\omega l+\bar\omega l\):
+\[
+ \chi(l)=\exp\!\left(\pi i E_\Lambda(\bar\omega l,l)\right)
+        =(-1)^{|l|^2\sqrt d/(2\operatorname{area}(\Lambda))}.
+\]
+It follows that \(\chi(al)=\chi(l)^{a\bar a}\) for every CM integer
+\(a\), including \(\omega,\bar\omega\). The Hermitian part of the
+multiplier scales by the degree \(a\bar a\). For \(a=\bar\delta\)
+and the translated section \(T_u\theta\) with \(\delta u\in\Lambda\),
+the extra commutator on a period \(l\) is
+\(\exp(2\pi i E_\Lambda(\bar\delta l,u))=1\), since
+\(E_\Lambda(\bar\delta l,u)=E_\Lambda(l,\delta u)\).
+Thus the translated pullback divided by \(\theta^{\delta\bar\delta}\)
+is regular off the zero of \(\theta\), hence has the form
+\(P_0(x_c)+yP_1(x_c)\). Choose prime-to-\(p\) torsion test points
+with distinct residual \(x_c\)'s away from infinity and the branch
+locus of the double cover. There are arbitrarily many, since a
+prime-to-\(p\) multiplication is finite étale on the good model and
+the residue field is algebraically closed. At these points
+\(\theta[u]\) is a unit by the maximum-norm test and
+\(x_c=\sigma[u]^2/\theta[u]^2\). Values of the ratio at both points
+over each \(x_c\) are integral by the torsion test. Their difference
+divided by \(2y+a_1x_c\), a unit there, gives the values of \(P_1\);
+subtraction gives those of \(P_0\). Taking more points than the
+degrees and inverting a unit Vandermonde matrix proves integrality
+of the two polynomials. This proves the same integral expansion for
+\(\theta(az)/\theta(z)^{a\bar a}\) by taking \(u=0\).
+
+Set \(Q=q_p-1,\ \kappa_\pi=\varpi^{p+1}/p\), and let \(g^\flat\)
+be the part of \(g\) of degree \(p+1\bmod Q\). The discarded factor
+\(\exp(g^\flat-g)\) belongs to \(O_p[[t]]\). Indeed its \(Q\)-th
+power is the product over \(\zeta^Q=1\) of
+\(\exp(\zeta^{-p-1}g(\zeta z)-g(z))\).
+Approximate \(\zeta\) in the local quadratic integers by CM integers.
+Their norms converge to \(\zeta^{p+1}\): locally conjugation is
+Frobenius on the inert Teichmüller roots and fixes the ramified
+ones. Apply the integral pullback ratio and raise its inverse to the
+reciprocal norm, a \(p\)-adic unit in \(\mathbb Z_p\).
+Binomial expansion preserves integrality coefficientwise in the
+limit. Taking a \(Q\)-th root with constant one does so as well.
+Project (D4) to the retained character. Since \(t\) has character
+one, the result is \(\pi(\lambda_0t^i+t^{i+Q}H)\) for integral
+\(\lambda_0,H\), with \(i=p+1\) in the inert case and \(i=2\)
+in the ramified case. Write \(\xi=-g^\flat(\varpi z)/\kappa_\pi\).
+Substitute \(t(\varpi z)=\varpi Y\) and divide by \(-q_p\kappa_\pi\).
+The scalar \(\pi\varpi^i/(q_p\kappa_\pi)\) is a unit in both cases.
+Thus for a single integral \(\lambda\) and all \(n\),
+\[
+ (1-\pi^n/q_p)[z^n]\xi-\lambda[z^n]Y^i\in\pi O_p.
+\]
+Below degree \(i\) both series vanish. For \(n\ge i\) the first
+factor is \(1\bmod\pi\), except at \(n=2\) in the ramified case,
+where \(\pi^2=-p\) makes it exactly two. Hence \(\xi\) is integral;
+its reduction modulo \(\pi\) is \(\lambda Y^{p+1}\) or
+\(\lambda(Y^2-z^2/2)\), respectively. In the former expression
+the exponents in \(Y^pY\) occur in pairs \(p^{2h+1}+p^{2j}\);
+in the latter they are \(p^h+p^j\). Factoring the smaller power of
+\(p\) from each exponent writes the result as an integral combination
+of \((z^{p^e+1})^{p^j}\), \(e\in I_p^\circ,\ j\ge0\).
+Each degree sees finitely many pairs.
+
+\paragraph{Passage to the actual vacuum.}
+In the standard cyclotomic frame use the vectors
+\(w_i=\zeta_{q_1}^i,\ 0\le i<q_1\). Their mixed embedding sums are
+zero for different embeddings and \(q_1\) on the diagonal, by summing
+a geometric progression. Repetition gives a frame of square bound
+\(b_0^2\) with \(b_0=q_1\). At a nonsplit prime \(p\nmid q_1\)
+this is a unit (the primes of \(q_1\) split in the quadratic field).
+The product of one-curve sections pulled back along the frame has the
+vacuum automorphy law: its Hermitian pairing is the sum of the pulled-back
+pairings, equal to the original one by this frame identity. Its value at
+zero is one. Write \(F\) for the product section and \(v\) for the
+unscaled vacuum. Let \(t_i\) represent \(b_0^{-1}\Lambda/\Lambda\)
+and \(\gamma_j\) represent \(\Lambda/b_0\Lambda\), with
+\(\Lambda=\mathfrak a_0^n\). Set \(M_0=(b_0^2)^{|\Sigma_\infty|n}\),
+where \(\Sigma_\infty\) indexes complex places, one per conjugate pair.
+Period translations \(H(\gamma_j)\) include their Heisenberg phases.
+The characters of the latter quotient are indexed by the \(t_i\)
+through the dual lattice pairing. Averaging the periods on
+\(\rho(-t_i)F\) selects the vacuum line: each nontrivial character
+has sum zero and the trivial character has sum \(M_0\).
+Translating these projections back and summing recovers all character
+components. Thus, with the same coefficients on both sides,
+\[
+ \sum_j H(\gamma_j)\rho(-t_i)F=c_i v,\qquad
+ \sum_i c_i\rho(t_i)v=M_0 F .
+\]
+Apply the theta functional to the second identity.
+Since \(\Theta(F)=1\) and \(\Theta(\rho(t_i)v)=v(t_i)\), this gives
+\(\sum_i c_i v(t_i)=M_0\).
+The integral vacuum \(v^\circ\) is a fixed scalar times \(v\).
+Multiply the first identity by \(v^\circ(t_i)/M_0\) and sum over \(i\):
+the result is \(v^\circ\). Each multiplier is integral at \(p\) by the
+integral-vacuum normalization and \(p\nmid b_0\); composition of the
+two translations adds only a root of unity. For a fixed
+standard datum of level \(\delta\ne0\) put \(n_\delta=\delta\bar\delta\).
+For each of its finitely many translated summands choose a rational
+point \(\gamma\) with exactly the same translate by approximation
+inside its open stabilizer (the vector is in the finite part).
+The difference may also be chosen in the standard lattice at \(p\),
+so \(\delta\gamma\) is integral there. Choose a positive integer
+\(m_\gamma\), prime to \(p\), clearing its finitely many other
+denominators in the standard lattice. Let \(k_0\) be a common multiple
+of all \(b_0m_\gamma\), prime to \(p\). Write \(\Omega\) for the CM
+period and \(\Lambda_C=\Omega\mathcal O_K\) for the curve lattice. The torsion shift at coordinate
+\(c\) of the one-curve factor is
+\[
+ u_i=-\frac{\Omega}{b_0}\operatorname{Tr}_{E/K}
+                 (\gamma_c\bar w_i).
+\]
+Self-duality of the standard ideal lattice gives
+\(\operatorname{Tr}_{E/K}(m_\gamma\delta\gamma_c\bar w_i)
+ \in\mathcal O_K\); hence \(k_0\delta u_i\in\Lambda_C\).
+Apply the translated pullback calculation to \(k_0\delta,u_i\).
+The linear forms \(L_i\) are conjugate embedding coordinates of
+\(w_i/(b_0k_0)\) on one coordinate at a time. Their resolution
+multiplicity is \(m_i=k_0^2\); the Taylor series at scale
+\(\bar\delta\sqrt{2\pi/\sqrt d}/\Omega\) of the whole datum is
+\[
+ \left(\prod_i\theta(L_i)^{m_i}\right)^{n_\delta} H ,
+ \qquad H\in O_p[[\,y(L_i):i\,]] .
+\]
+Indeed the isogeny degree in each factor is \(k_0^2 n_\delta\).
+The same \(k_0\) works for every summand, so one can add their
+integral multiples inside the parameter ring. At a small nonsplit
+prime the prescribed level \(M\) is prime to \(p\), and the translated
+data are standard at level \(\delta=1\) there. The period factor is a unit at \(p\nmid q_1\);
+the additional fixed lift scalar is integral.
+
+Write \(L_i=\sum_x\mu_{ix}Z_x\) for these linear forms, \(m_i\)
+for their multiplicities, and \(x=(\tau,c)\) for an embedding and
+coordinate. Modulo \(\pi\), raising a coefficient to \(p^e\) amounts
+to applying residue Frobenius; composing the conjugate in the frame
+with this action pairs \(\tau\) with \([-p^e]\tau\).
+Indeed this holds on the cyclotomic generator by exponentiation and
+on prime-to-\(p\) rational denominators by reduction. The frame
+identity gives
+\[
+ \sum_i m_i\mu_{i,\tau,c}^{p^e}\mu_{i,\tau',c'}
+ \equiv {\bf1}_{\tau'=[-p^e]\tau}{\bf1}_{c=c'}\pmod\pi .
+\]
+Thus in the sum of the \(m_iL_i^{p^e+1}\) the only terms left
+are the corresponding pairings \(\Gamma_e=\sum_{\tau,c}
+ Z_{\tau,c}^{p^e}Z_{[-p^e]\tau,c}\), with the analogous repeated
+coordinate indices for a matrix variable. A common integral scale in
+all \(L_i\) multiplies the corresponding coefficients by integral
+powers of this scale. Frobenius powers respect both addition and the
+integer multiplicities modulo \(\pi\). The discarded exponential
+is integral since \(v(\pi\kappa_\pi)=1/(p-1)\) pays \(v(n!)\)
+in every degree. Consequently every term in the finite vacuum expansion
+has normal form
+\[
+ F(\varpi Z)=W(Z)\exp\!\left(\kappa_\pi
+       \sum_{e\in I_p^\circ,j\ge0} l_{ej}\Gamma_e^{\,p^j}\right),
+ \qquad W\in O_p[[Z]],\quad l_{ej}\in O_p .
+ \tag{D5}\label{local:D5}
+\]
+Bounds proved uniformly on these terms pass to their integral sum.
+
+\paragraph{Counting the divisibility of a Schur coefficient.}
+Fix stage \(j\), put \(n=n_{j+1}\), and let \(B\) be the number of
+boxes of the diagrams in columns of height \(<n\). Only these boxes
+occur in the differential; the determinant character is handled in
+the gauge. Let \(S\) be the marked set of embeddings. After deleting
+height-one columns there, put
+\[
+ A_\tau=a\,1_{\Phi_a\setminus S}(\tau),\quad
+ C_\tau=\sum_{h<n,\ h\ne1}\kappa_{\tau,h},\qquad
+ B_\tau=\sum_{h<n,\ h\ne1}h\kappa_{\tau,h}.
+\]
+Here \(\kappa_{\tau,h}\) is the number of columns of height \(h\);
+\(\kappa_\tau\) without a height subscript is the base weight of
+Lemma~\ref{lem:selected-signed-gram}. At each pair
+\(\tau,\tau'=[-p^e]\tau\), put
+\[
+ d_e(\tau)=\min(A_\tau/p^e,A_{\tau'}+C_{\tau'})
+       +C_\tau/p^e+\min(B_\tau/p^e,B_{\tau'}).
+\]
+We explain exactly what is being paid for by this number. In a
+flag minor of height \(h\), assemble its \(h\) test directions as
+the rows of a matrix. For each \(e\le\lfloor\log_p B\rfloor\)
+in \(I_p^\circ\) we require the pairing of new directions at the
+two ends, with Frobenius on the first, to vanish modulo \(\pi\).
+At the first end use modulus \(\sqrt[p^e]{\pi}\), at the second
+use \(\pi\). Taking \(p^e\)-th roots of the fixed coefficients of
+a pairing at the first end converts it to a linear congruence:
+the mixed binomial terms are multiples of \(p\), which is divisible
+by \(\pi\). Impose the following three groups of congruences.
+For unmarked height one at the first end, either kill the direction
+there or impose its pairing on all partner columns still present.
+Take the cheaper of the two. On each non-one column at the first end
+impose its pairing with the original first direction of the partner.
+For pairs of non-one heights, kill all entries on the cheaper side.
+A changed height-one direction is a multiple of its original first
+direction. These choices cover each pair except the removed height-one
+pairs. On the latter impose a row charge: one of the two entries has
+already been multiplied by a positive power of \(p\).
+The total determinant valuation charged to the column powers is at
+most \(v_0d_e(\tau)\). Indeed for one linear form on the rows, choose
+a pivot of greatest absolute value among its values, subtract integral
+multiples of this pivot row to kill the other values, and multiply the
+pivot row by the required modulus. The zero form costs nothing.
+Pull subsequent forms back to the resulting rows and repeat.
+This constructs simultaneous direction matrices, also when two endpoints
+coincide; all the constraints are imposed against the original rows or
+entries, so integral row combinations preserve the constraints already
+satisfied. The sum of these costs is valid without an independence
+assumption on the congruences.
+
+Substitute the new directions in (D5), including the stipulated charges,
+and take degree \(B\). Every contributing \(\Gamma_e\) is divisible by
+\(\pi\) through this degree: expand its entries as above and pair them.
+The exponential is integral through degree \(B\), by
+\(v(\pi\kappa_\pi)=1/(p-1)\). In the product of column determinants,
+the chain rule extracts
+\(\varpi^Bp^{w}\prod_{\tau,h}\det(U_{\tau,h})^{\kappa_{\tau,h}}\),
+where \(w\) is the sum of the charges on the occupied boxes and \(U\)
+is the corresponding direction change. For a monomial derivative of
+multi-order \(d\), the coefficient multiplier is \(\prod d_i!\).
+There are at most \(fn^3\) direction variables. Legendre's formula
+\(v_p(t!)=(t-s_p(t))/(p-1)\), with each base-\(p\) digit at most
+\(p-1\), gives valuation at least
+\(B/(p-1)-fn^3(1+\log_p\max(B,1))\).
+Thus the valuation of the original derivative plus \(w\) is at least
+\[
+ \gamma B-v_0\sum_{e\in I_p^\circ}\sum_\tau d_e(\tau)
+              -fn^3(1+\log_p\max(B,1)).
+ \tag{D6}
+\]
+Extending the finite sum of the nonnegative deductions only weakens
+the estimate. For \(B=0\) use the constant coefficient directly.
+The test polynomial here is the product of the flag minors of \(Zy\)
+with fixed output filling and arbitrary integral \(y\).
+Cauchy--Binet and integral straightening expand it in the input Weyl
+coordinates, with coefficients the corresponding standard bideterminants
+of \(y\). The latter have distinct leading diagonal monomials:
+in column order the entries in each row are weakly increasing, so their
+row multisets recover the tableau. Their reductions are independent.
+Divide any putative linear combination violating (D6) by a coefficient
+of largest norm. Its reduction is a nonzero polynomial over the infinite
+residue field, and hence is nonzero on an integral specialization of
+\(y\). This contradicts the flag-minor estimate just proved and gives
+(D6) for every coordinate in (D2).
+
+\paragraph{Comparison with the arithmetic gain.}
+Use \(\gamma=v_0\sum_{e\in I_p}p^{-e}\), a geometric series in both
+cases. After subtracting the minima in (D6), the contribution at
+positive \(e\) and \(\tau\), divided by \(v_0\), is
+\[
+ (A_\tau/p^e-A_{\tau'}-C_{\tau'})_+
+       +(B_\tau/p^e-B_{\tau'})_+-C_\tau/p^e .
+\]
+One must add \(\gamma a|\Phi_a\cap S|\), and at the ramified prime
+subtract \(\frac12\sum_\tau d_0(\tau)\); the factorial error in (D6)
+remains. Call the resulting lower bound \(D_j(S)\). Define
+\(\operatorname{Coll}_p(S)\) to be the sum of \(a/p^e\) over
+\(e\in I_p\) and \(\tau,\tau'\in\Phi_a\setminus S\).
+Then
+\[
+ D_j(S)\ge \frac{g_p}{m}-\operatorname{Coll}_p(S)
+       +v_0|\Phi_a\cap S|\,\frac{a}{x_1}
+       -\frac{fa(\log b)^2}{mp}.
+ \tag{D7}\label{local:D7}
+\]
+Here is the comparison, including the errors. The \(k\)-columns of
+the diagram contribute \(k\kappa_\tau\) boxes; the remaining low
+columns give \(k\kappa_\tau\le B_\tau\le k\kappa_\tau+x^{60}\)
+and \(C_\tau\le\kappa_\tau+x^{60}\) by the size and spacing bounds
+on the diagram. Replacing \(B_\tau,B_{\tau'}\) therefore costs at most
+\(x^{60}\) in the bound for \(k(\kappa_\tau/p^e-\kappa_{\tau'})_+\).
+For the long row, if \(\tau\in\Phi_a\setminus S\) and its partner has
+no surviving long row, replacement of \(C_{\tau'}\) by
+\(\kappa_{\tau'}\) costs at most \(x^{60}\). If both long rows survive,
+charge the whole term to the collision. If \(\tau\in\Phi_a\cap S\), the
+available \(a/p^e\) pays the long row and also \(a/x_1\) for \(e=1\),
+as \(\kappa_{\tau'}\ge a/x_1\) and \(p<x_1\). Otherwise there is no
+long-row term. For \(p^e\ge x_1\) both target positive parts vanish.
+Thus, per place, the replacement costs at most
+\(2v_0x^{60}\lceil\log_p\lceil x_1\rceil\rceil\).
+Put \(u_p=a/(pm)\). This quantity and \(\gamma C_\tau\) are each at most
+\(u_p\) by the parameter bounds. In the ramified term, \(\tau\) and
+\(-\tau\) cannot both be in \(\Phi_a\) or both in \(\Phi_b\), since
+the classes are \(1,-1\) modulo \(q\). The smaller long-row comparison
+is bounded by \(b+x^{60}\), the smaller box comparison by
+\(ka/x_1+x^{60}\). Together with \(C_\tau\) this gives
+\(d_0(\tau)\le 3a/(dm)\) under the same parameter bounds.
+Finally \(n^3(1+\log_p\max(B,1))\le u_p\). For explicit size comparisons,
+\(n\le k+m(5r+1)\le 100x^6,\ M\le b^{22},\
+ p\le x_1\le b^{1/10^6},\ b\ge x^{10^{12}}\).
+The cyclotomic degree gives \(\log f=O_P(\log x)\) from \(s\le32\log x\).
+Thus \(1+\log_p\max(B,1)\le 1+2\log(fa+fM+1)\le L^2\),
+and \(100^3x^{18}L^2\le a/(mx_1)\).
+Also \(2x^{60}(2+\log_2 x_1)\le a/(mx_1)\).
+The bound \(\gamma C_\tau\le2(b+x^{60})/p\le u_p\)
+uses \(m\le2\sqrt x\). In the ramified comparison,
+\(b+x^{60}\le a/(dm)\) and \(ka/x_1+x^{60}\le a/(dm)\)
+follow from \(d\) fixed, \(k\le 3x^5+1\), \(x_1\ge x^{10^6}\).
+All these estimates hold at the admissible sufficiently large
+scales used in the determinant argument.
+The sum is at most \(5fu_p\le f(\log b)^2u_p\). Substituting the
+two positive parts in the formula for \(g_p\) in
+Lemma~\ref{lem:selected-signed-gram} proves (D7).
+
+\paragraph{Choice of the local module.}
+Put \(L=\log b\) and
+\[
+ \lambda_p=\frac{faL^2}{p}
+  \begin{cases}m,&p\equiv\pm1\bmod m,\\1,&\text{otherwise}.\end{cases}
+\]
+One may choose \(e_p=a_p\), where \(a_p=2\lambda_p\) for small
+nonsplit primes, \(a_N=2mfb\), and \(a_p=0\) elsewhere. In the
+normalizer it suffices to use any witness with the resulting colength,
+gauge and summed-loss bounds. We spell out the four local alternatives.
+
+For \(p\ne N\) split or \(p\ge x_1\), take the full integral lattice,
+of colength zero. Here \(g_p=0,\ p\ne d\). Ordinary derivative
+integrality suffices in this case. In the one-curve model
+\(x'_c=2y+a_1x_c,\ y'=3x_c^2+1-a_1y\); hence the derivation preserves
+the integral regular parameter ring. Adjoin \(\theta\) and \(g'\)
+to its pullbacks by the frame forms. Their differentiated expressions
+use \(\theta'=-g'\theta,\ (g')'=g''(0)+x_c\); the scaled derivation
+preserves this ring and its constants are integral. The level multiplier
+clears the linear-form denominators: the jet at level
+\(\delta=\pi_{M,\mathrm{bar}}\) therefore has norm bounded by the
+\(B\)-th power of
+\(|\bar\delta|_p/|\bar\delta d|_p=1\) in the actual lift scale.
+For a divisor of \(q_1\) let
+\(j_0=\lceil\log_2q_1\rceil,\ \beta=(1+\sqrt{-d})/2\) and let
+\(e_i\) be \(\bar\beta^{j_0}\) times the trace-dual basis to
+\(1,\zeta,\ldots,\zeta^{\varphi(q_1)-1}\). The trace dual is the
+inverse different; the basis belongs to the self-dual adelic lattice
+after this multiplication. To see the denominator comparison, use
+\(\Phi'_{q_1}(\zeta)\mid q_1\), by differentiating \(X^{q_1}-1\)
+at \(\zeta\). At places where the self-dual lattice is the inverse
+different this already suffices; on the other side \(\bar\beta^{j_0}\)
+clears the denominators since the primes dividing \(q_1\) divide
+\(\beta\bar\beta\), occur on exactly one side, and
+\(j_0\ge v_p(q_1)\).
+Take the negative powers of \(\zeta\) in a complete period and the
+complete root-of-unity and Galois orbits of the \(e_i\). The orbit
+sums are diagonal by character orthogonality. Replace \(\zeta^{-i}\)
+and \(e_i\) in the two lists by their sum, once for each \(i\).
+The two new cross terms give \((\beta^{j_0}+\bar\beta^{j_0})I\) by
+trace-duality. The integral frame has bound
+\(h=q_1(1+\sum_{i,\tau}|\tau e_i|^2)+\beta^{j_0}+\bar\beta^{j_0}\).
+The trace norms are integers by self-duality. For \(p\mid q_1\) the
+datum gives \(p\mid\beta(1-\beta)\); the two roots have residues
+\(0,1\). Thus \(h\equiv1\bmod p\).
+Repeat this frame \(h\) times before Fourier averaging. The vacuum
+period factor clears the local fractional ideal in the linear forms:
+its norm is the inverse norm of the self-dual idele at the weight
+embedding, whereas the conjugate coordinates are bounded by the
+norm of that idele. These
+estimates are in the local frames, hence apply successively in (D3).
+
+At a small nonsplit nonexceptional \(p\), again take the full
+lattice. An unremoved collision requires \(e\) an odd multiple of
+the order of the class of \(-p\) modulo \(q_0\) at the specified
+place; no collision occurs at \(p=d\). A geometric series bounds
+collisions with \(e\ge h\) by \(2fa/p^h\). When \(p\equiv\pm1\bmod m\)
+use \(h=1\). Otherwise nonexceptionality gives either no collision
+or \(h=\lceil\log_p m\rceil+1\). Hence in both cases
+\(m\operatorname{Coll}_p(\varnothing)\le\lambda_p\).
+Apply (D7) at every arrow and (D3); this gives valuation at least
+\(g_p-2\lambda_p\). It is the Frobenius and factorial calculation,
+rather than integrality of the input, that gives the growing \(g_p\).
+
+At a small exceptional prime use the full mark and its operator \(Y\)
+from the following calculation. Before intersection with the ramified
+source the module is
+\[
+ Y^m M_p+p^{J_p}M_p,\qquad J_p=\lceil 2mfa/p\rceil .
+\]
+On the second summand use (D7) with the empty mark and
+\(m\operatorname{Coll}_p(\varnothing)\le J_p\). The first summand
+uses (D7) with the full mark; the additional term pays for moving to
+the Hecke neighbors. At \(p=N\) use the up-integral source module.
+Here \(g_N=0\), and the local index and gauge arise from the boundary
+lattice. We give the calculations for these two cases below.
+
+\input{sections/marked_boundary_calculation}
+
+\paragraph{Integrality on the selected columns.}
+\phantomsection\label{local:theta-integrality}
+In each case intersect the constructed module with \(M_p^R\).
+Apply its colength certificate to a list already in \(M_p^R\); all
+its new linear combinations remain in that module. This proves (D1)
+with \(l\le u e_p\). For a fixed odd inert \(p\nmid qd\) and sufficiently
+large \(x\), the \(e=1\) long-row term alone gives
+\(g_p\ge m|\Phi_a|(a/p-b)\ge m|\Phi_a|a/(2p)\).
+Since \(a_p=2faL^2/p\) eventually and \(f=\varphi(q)|\Phi_a|\),
+the ratio is at least \(m/(4\varphi(q)L^2)\). This verifies directly
+why a bounded divisibility assertion could not substitute for (D7).
+
+We also verify the sum of local losses used by the normalizer.
+Put \(L_1=\log x_1\) and \(T_0=4faL^2L_1\).
+Assign an ordinary small nonsplit prime \(p\not\equiv\pm1\bmod m\)
+to \(c=p\), and a small nonsplit prime \(p=mc\pm1\) to \(c\).
+In the latter case \(1\le c\le p\) and \(m/p\le2/c\).
+In either case \(a_p\log p\le T_0/c\).
+Assign \(N\) to \(c=1\): from \(\log N\le25mL,\ m^2\le4x\)
+and \(a=xb\) its charge is at most \(200faL\le T_0\).
+At each \(1\le c\le x_1\) at most the four numbers
+\(c,mc-1,mc+1,N\) are charged. Consequently
+\[
+ \sum_p a_p\log p\le4T_0(1+L_1)
+       =16faL^2L_1(1+L_1)\le faL^3=U .
+\]
+The last inequality uses \(L_1^6\le L\) from the scale conditions
+and \(L_1\) sufficiently large. This verifies the summed bound for
+the explicit choice \(e_p=a_p\). Every witness used instead in
+the normalization has this same finite-sum bound by its definition.
+
+Now \(v(c_B)=-\lfloor g_p-e_p\rfloor\) at the chosen embedding.
+For every twist with \(p\nmid\operatorname{Nm}\mathfrak Q_\vartheta\), choose its seesaw datum as in
+Lemma~\ref{lem:selected-signed-gram}; it works for every source vector.
+Equation (D1) then gives integral coordinates for \(c_B B_{\vartheta,\Psi}\)
+on \(S_{p,\iota}\). Translation and projection by \(|\bar G| e_0\)
+preserve integrality: the latter is the integral character sum of group
+translates, and the gauge transforms with the local frame.
+This is exactly the target integrality condition for
+\(\mathfrak p_s\phi\). There is no assertion that the initially chosen
+short vectors already lie in every \(S_{p,\iota}\). For each selected
+translate apply the colength certificate at \(p,\iota\) to its original
+list of short integral source columns. Linearity makes the corresponding
+combinations of the actual image columns integral. Grouping by translate
+gives a block diagonal clearing matrix with
+\(v(\det)\le|\mathcal T|u e_p\). In the logarithmic index comparison the
+bound holds at every embedding above \(p\) separately.
+Using \(\sum_p e_p\log p\le U\) and
+\(u\le2\dim_\C X_{\rm ram}\) gives
+\(2|\mathcal T|U\dim_\C X_{\rm ram}\).
+The Archimedean Gram bound is applied to the original columns. The
+local change of columns pays precisely the index just calculated;
+it does not require an Archimedean shortness assertion about the
+locally modified columns.

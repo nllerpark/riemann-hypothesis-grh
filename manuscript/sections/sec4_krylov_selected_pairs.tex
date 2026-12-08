@@ -1,0 +1,160 @@
+\section{The compact quotient at a selected split pair}
+\label{sec:krylov-pairs}
+
+\subsection*{Haar mass and counting energy}
+We use the oriented compact-quotient calculation and its optimized Krylov moment from Proposition~\ref{prop:fixer}. The quotient normalization is needed when this selected-pair estimate is multiplied by the unselected-orbit factors.
+Fix a selected place \(w\) over \(p_0\) and a nonzero frame vector with its prescribed orientation. Let \(T\) be stable under conjugation, with \(w\in T\) and with each \(v\in T\) equal to \(w\) or conjugate to \(w\). Fix compatible place data on \(T\). Put \(q=p_0\), \(G=\mathrm{GL}_r(\kappa_w)\), where \(|\kappa_w|=q\), and write \(f_w(s)\) for the reduced Bessel character evaluated with \(s\) in coordinate \(w\) and the identity in every other coordinate. For a subgroup \(H\subseteq G\) define
+\[
+       A_H f(s)=\frac1{|H|}\sum_{h\in H}f(hsh^{-1}),
+       \qquad \mathcal E_H(f)=\sum_{s\in G}|A_Hf(s)|^2 .
+\]
+Thus the conjugators carry probability measure and the argument \(s\) carries counting measure.
+
+Take \(H\) to be the oriented fixer of the frame vector, \(Z\) its canonical local fixer, \(K\) the integral group, and \(C\) the congruence subgroup. Direct and contragredient orientations have the same orbit size \(I=q^r-1\), since the general linear group acts transitively on the nonzero vectors and on the nonzero covectors. On the compact quotient the two orbital masses are exactly
+\[
+ \mathcal I(Z)=\mu(Z)^2\mu(C)\mathcal E_H(f_w),\qquad
+ \mathcal I(K)=\mu(K)^2\mu(C)\mathcal E_G(f_w).
+\]
+\begin{proof}[Disintegration over residue fibres]
+The kernel of compact reduction is \(C\); all fibres of the surjection \(K\to G\) are its translates. For \(Z\) reduction gives the subgroup \(H\), so a uniform residue in \(Z\) has mass \(\mu(Z)/|H|\). At a point with residue \(s\), the inner integral in~\eqref{eq:mass-definition} is consequently \(\mu(Z)A_Hf_w(s)\). Squaring and integrating over the fibres of the outer variable gives the first equality on the compact group. The two-flag support calculation at the end of this section identifies that integral with the full mass for the allowed fixer; it applies for either orientation. Taking \(Z=K\) gives the second equality. Thus the reduction and the support theorem perform distinct steps in the calculation.
+\end{proof}
+Each conjugation average accounts for one factor of subgroup volume before taking the square; each residue fibre in the outer integral has volume \(\mu(C)\). In particular the quotient energy has no factor \(|G|^{-1}\).
+
+\subsection*{The Krylov estimate}
+\begin{lemma}[Short cyclic subspaces]\label{lem:krylov}
+Let \(V\) be an \(R\)-dimensional space over \(\mathbb F_q\), and choose \(Y\) uniformly from its endomorphisms. Let \(D_d(Y)\) consist of the vectors whose iterates under \(Y\) span a space of dimension at most \(d\). For every integer \(h\ge1\),
+\[
+       \mathbb E_Y|D_d(Y)|^h\le 8q^{h^2d}.
+\]
+\end{lemma}
+\begin{proof}
+The cyclic spaces of an ordered \(h\)-tuple in \(D_d(Y)\) together span an invariant subspace of dimension \(s\le\min(R,hd)\). A given \(s\)-plane is preserved with probability \(q^{-s(R-s)}\), as is seen by setting the lower left block of its matrix to zero. There are at most \(q^{hs}\) tuples in that plane. The Gaussian binomial bound
+\(\genfrac{[}{]}{0pt}{}{R}{s}_{q}\le4q^{s(R-s)}\) and summation of the resulting geometric series give the stated estimate. For completeness, dividing the Gaussian binomial product by \(q^{s(R-s)}\) leaves a quantity at most \(\prod_{i=1}^s(1-q^{-i})^{-1}\). At \(q=2\) the first two factors in the denominator give \(3/8\), and the remaining product is at least \(1-\sum_{i\ge3}2^{-i}=3/4\). The reciprocal is therefore less than four; the cases \(s=0,1\) follow directly. After the block-preservation probability cancels \(q^{s(R-s)}\), one sums \(4q^{hs}\) up to \(s\le hd\). This is at most \(4q^{h^2d}/(1-q^{-h})\le8q^{h^2d}\). Markov's inequality applied to the nonnegative variable \(|D_d|^h\) gives the following consequence: the proportion with \(|D_d(Y)|>q^\alpha\) is at most \(8q^{h^2d-h\alpha}\).
+\end{proof}
+
+For the selected-prime collision estimate take \(R=r=k+2\varrho+1\), \(d\le\varrho\), \(h=20\), and \(\alpha=k/10\). In the additive endomorphism count underlying the positive Fourier estimate the three contributions to the price are bounded in sum by
+\[
+ \frac{q^{d+\alpha}(1+4q^{-k-1})}{q^r-1}
+          +16q^{400d-20\alpha}+8q^{-k-1}.
+\]
+The reserve \(k\ge2000(\varrho+1)\) gives \(400d-2k\le-9k/5\) and \(d+k/10-r\le-9k/10-1\). To see the numerical comparison, use \(q^r-1\ge q^r/2\) and \(1+4q^{-k-1}\le2\) for \(q\ge4,\ k\ge1\). The first term is at most \(4q^{-9k/10-1}\), the second at most \(16q^{-9k/5}\), the last at most \(8q^{-k-1}\). Each exponent is at most \(-9k/10\). At the selected prime the resulting price is at most
+\[
+                 28q^{-9k/10}\le28b^{-9k}.
+\]
+Here the random endomorphisms enter the count of short cyclic spaces; the outer energy in the compact mass formulas above is still a sum over invertible matrices. For any vector \(a\) with a nonzero passive-middle component, the passive-middle subgroup \(M \cong \mathrm{GL}_k(\mathbb F_q)\) centralizing \(f_w\) moves \(a\) through an orbit \(O\) of size \(q^k-1\), and invariance gives \(n_a(Y,w)\le |O|^{-1}n(Y)\), hence the relative bound \(\mathcal E_H(f_w)/I \le (q^k-1)^{-1}\mathcal E_G(f_w)\). Right-spine vectors (with zero passive-middle component) are handled by the involution \(A(s)=J^{-1}s^{-\mathsf T}J\) below. On the left-spine sector the absolute energy bound is
+\(\mathcal E_H(f_w)\le I\,28q^{-9k/10}\); the corresponding finite relative estimate below retains \(\mathcal E_G(f_w)\) on its right.
+
+\begin{lemma}[Counting the successive cyclic quotients]\label{lem:successive-krylov}
+Under the hypotheses of Lemma~\ref{lem:krylov}, for every \(m\ge1\),
+\[
+           \mathbb E_Y|D_d(Y)|^m\le 4q^{dm(m+1)/2}.
+\]
+\end{lemma}
+\begin{proof}
+Given an ordered short tuple \(v_1,\ldots,v_m\), let \(W_i\)
+be the sum of the first \(i\) cyclic spaces, \(s_i=\dim W_i\),
+\(t_i=s_i-s_{i-1}\), \(s_0=0\). In \(V/W_{i-1}\) the first
+\(t_i\) iterates \(v_i,\ldots,Y^{t_i-1}v_i\) form a basis of
+the new cyclic space, so \(0\le t_i\le d\). Append their actual
+lifts in this order. There are at most \(q^{Rs_m}\) ordered
+independent column lists. Inside a nonempty chain the successors
+are fixed by the list; the next image of its last vector has at
+most \(q^{s_i}\) choices in \(W_i\). For an empty chain use the
+same \(q^{s_i}\) possibilities to record \(v_i\) itself. There
+are \(q^{R(R-s_m)}\) extensions of the prescribed linear map on
+these independent columns to \(V\). The record determines both
+\(Y\) and the tuple. After division by \(q^{R^2}\), summing the
+resulting \(q^{\sum_i s_i}\) over the enlarged box of all profiles
+gives
+\[
+ \prod_{j=1}^m\sum_{t=0}^d q^{jt}
+ \le q^{dm(m+1)/2}\prod_{j=1}^m(1-q^{-j})^{-1}
+ \le 4q^{dm(m+1)/2},
+\]
+using the product bound proved above. This includes the zero
+vectors and samples \(Y\) with exactly the original additive measure.
+\end{proof}
+
+In the positive collision calculation one can now use \(m=60\)
+and \(\alpha=k/30\) on the very same frame. Markov's inequality
+makes the exceptional term at most \(8q^{1830d-2k}\); the
+coefficient eight is twice the moment constant. Since
+\(d\le\varrho\le k/2000-1\), its exponent is at most
+\(-217k/200\). The regular-fibre term is at most
+\(4q^{d+k/30-r}\le4q^{-29k/30}\); the fixed term costs
+\(8q^{-k-1}\). Thus the spine costs at most \(20q^{-29k/30}\).
+For vectors with a nonzero passive-middle component, the \(M\)-orbit bound \(1/(q^k-1)\le 2q^{-k}\) is already a relative price; right-spine vectors reduce to the left spine via the involution \(A(s)\) below. On the spine divide the absolute price by
+\(\mathcal E_G(f_w)\ge1\). Both direct and dual frames therefore
+obey
+\begin{equation}\label{eq:cyclic-physical-price}
+ \frac{\mathcal E_H(f_w)}{I\mathcal E_G(f_w)}
+    \le20q^{-29k/30},\qquad
+ 4b^{6k}\frac{\mathcal E_H(f_w)}{I\mathcal E_G(f_w)}
+    \le80b^{-11k/3}.
+\end{equation}
+The sharpened count is proved here for the written comparison.
+The twentieth-moment price recorded above already suffices at the
+same level. Either estimate applies to each specified marked
+vector before multiplying the factors at different places.
+
+\begin{remark}[Why the moment applies to the frame]
+In the finite Fourier expansion the marked vector in the \(d\)-th spine layer has a prescribed nonzero leading coefficient and a remainder in the preceding span. Coordinates of this remainder supply a tag in \(\mathbb F_q^d\); hence there are at most \(q^d\) tags. The nonzero leading coefficient makes the tagged polynomial nonzero. On the short-cyclic-space exceptional set one uses Lemma~\ref{lem:krylov} with the threshold \(q^\alpha\); on its complement the number of marked choices in the collision calculation is at most \(q^{d+\alpha}\). This is the source of the first two terms of the physical price. Transport to the fixed residue frame and transport by the inverse adjoint preserve the counts. Without the tagged frame identity the law of a uniform endomorphism would not by itself bound a Bessel coefficient.
+\end{remark}
+
+To identify the physical orientation, let \(e_z\) be the distinguished column and \(e_{x_0}\) its neighbouring middle column. In the unsheared basis the Gram matrix \(J\) sends \(e_{a_j}\) to \(e_{a_j^*}\) and sends \(e_z\) to \(-e_{x_0}-Ne_z\). Put \(t=1-N^{-1}E_{z,x_0}\); \(N\) is a unit at the selected prime. For \(a=\sum_{j<h}v_je_{a_j}+v_he_z\) one gets \(t^{-1}a=a\) and
+\[
+ t^{\mathsf T}Ja=\sum_{j<h}v_je_{a_j^*}-Nv_he_z .
+\]
+The coefficient of \(e_{x_0}\) vanishes because \(E_{x_0,z}Je_z=-Ne_{x_0}\). Thus both physical directions occur on the opposed wings with no passive component. Alternatively let \(A(s)=J^{-1}s^{-\mathsf T}J\). It interchanges the two wings, preserves the residue unipotent subgroup and has square the identity. The phase on that subgroup is \(\psi(L(s)-L(A(s)))\), where \(L\) sums the forward simple-wing coordinates; its extension vanishes outside the subgroup. Consequently \(f_w(A(s))=\overline{f_w(s)}\) for all \(s\). Changing \(h,s\) to \(A(h),A(s)\) in the two sums defining the energy preserves its value and its stabilizer index. This is why the dual physical frame has the same price.
+
+\subsection*{Why the selected congruence average is supported on the integral group}
+In the split coordinates above, write \(O\) for the valuation ring, \(\pi\) for a uniformizer, \(K_1=1+\pi M_r(O)\) and \(U\) for the strict upper block-unipotent group of type \(1^\varrho,(k+1),1^\varrho\). The test is zero off \(UK_1\); on \(uK_1\) it reads the simple-edge character of \(u\). The shear introduced earlier in this section gives unit coefficients down the spine and singles out \(z\) in the middle block. The induced character on integral simple edges is a nontrivial residue character. Right \(K_1\)-invariance turns averaging by \(K_1\)-conjugation into \(P c(x)=\int_{K_1}c(tx)\,dt\) with probability Haar. This is bi-\(K_1\)-invariant and has the same character covariance on both sides under \(U(O)\), by normality of \(K_1\) and multiplicativity of the character. If it is nonzero off \(K\), its double coset contains a nonintegral \(u\in U\).
+
+Take the least \(m>0\) with \(D=\pi^m u\) integral. Its reduction \(L\) is nonzero, strictly upper by blocks, and has zero middle block. Put \(A={\rm im}\,L\). For \(v=L a\) and \(\lambda L=0\) choose integral lifts of \(a,\lambda\). Then \(1+(Da)\lambda\) is integral with determinant \(1+\lambda Da\equiv1\bmod\pi\); conjugation by \(u^{-1}\) carries it to \(1+a(\lambda D)\in K_1\). Hence if \(v\lambda\) is strictly block upper, an integral unipotent lift of \(1+v\lambda\) acts trivially on \(Pc(u)\): it differs from the stabilizing matrix by a level element. The same holds for every residue scalar multiple. The simple-edge linear functional must consequently vanish on \(v\lambda\). On the other side use \(1+w(bD)\) for \(Lw=0\); conjugation by \(u\) gives \(1+(Dw)b\in K_1\). Thus the transposed test holds for the row space.
+
+Write \(F_i\) for the span through block \(i\). If \(v\in A\) has a last nonzero right-wing coordinate at level \(i\), then for every \(\lambda\) annihilating \(A+F_i\) only the edge to the following level can contribute to \(v\lambda\). Its coefficient is a unit times \(v_i\lambda(e_{i+1})\). This forces \(e_{i+1}\in A+F_i\), by duality, and yields a vector of \(A\) with last coordinate at \(i+1\). The last row of \(L\) is zero, so iteration excludes every right-wing pivot. If a nonzero vector of \(A\) has zero middle component, it is now supported on the left wing. The same test forces successive left pivots, then a vector having precisely \(z\) as its middle component and no later component. At \(z\) the outgoing coefficient is a unit, forcing the already excluded first right pivot. Projection onto the middle block is therefore injective on \(A\). Reversing the flag and transposing proves the same for the row space, since the first column of \(L\) vanishes. In a rank factorisation \(L=VW\) the middle rows of \(V\) thus remain injective and the middle columns of \(W\) remain surjective. Their product has rank \({\rm rank}\,L>0\), but is the zero middle block. This proves the desired vanishing. For \(K_1\subseteq Z\subseteq K\), average first on \(K_1\) and then on its cosets: integral conjugation preserves \(K\), giving vanishing on the entire complement for \(Z\) as well.
+
+\subsection*{Aligned energy and the Fourier collision}
+Use counting measure on the residue group and probability measure on its conjugators. Let \(P_s\subset{\rm GL}_s(\mathbb F_q)\) fix the first vector, and \(\xi\) be the simple-edge character on the finite group \(U\). For the first spine vector the averaged function on \(P_r\) equals \((|U|/|P_r|)\) times the character of \({\rm Ind}_U^{P_r}\xi\), by the induced-character formula. It is zero off \(P_r\). Character orthogonality thus gives energy \(|U|^2/|P_r|\) times the dimension of the commuting endomorphisms of this induced representation.
+
+To compute this dimension, split \(P_s\) as the additive row group of length \(s-1\) extended by \({\rm GL}_{s-1}\). Decompose the induced representation into character spaces of the row group by its finite Fourier transform. The general linear factor permutes these spaces. For a single orbit of frequencies the commuting algebra is the commuting algebra of one fibre under its stabilizer: an intertwiner must preserve the character spaces, and translating its restriction to one space defines the unique converse extension. Concretely, for inducing rows \(R_0\) and tail group \(B\), the possible extensions of the prescribed character are the frequencies restricting correctly on \(R_0\). If \(B\) acts transitively on them, the reference fibre is induced from the stabilizer in \(B\) to the stabilizer in \({\rm GL}_{s-1}\). This follows also in the induced-function model by evaluating Fourier coefficients at the reference frequency; equivariance under its stabilizer is exactly the remaining condition.
+
+At each left-wing step all rows are allowed, with frequency the next spine vector times its prescribed unit. At the distinguished middle vector the rows extend only to the right wing. Consequently the coefficient of the next right vector is prescribed and nonzero, the later ones vanish, and the passive middle component is arbitrary. The tail group translates that next vector by every passive middle column, transitively. Fix its reference value with passive column zero. Fixing this vector removes that column; the next row again reads only the later right columns. Iterating removes all right-wing vectors. The remaining inducing subgroup is trivial in \(P_{k+1}\), so its regular representation has commuting dimension \(|P_{k+1}|\). With \(|P_s|=q^{s(s-1)}\prod_{i=1}^{s-1}(1-q^{-i})\) and \(|U|^2=q^{r^2-(k+1)^2-2\varrho}\), cancellation gives
+\[
+ S_{P_r}=\prod_{i=k+1}^{r-1}(1-q^{-i})^{-1}\le1+4q^{-k-1}.
+\]
+The inequality uses \(\prod(1-u_i)\ge1-\sum u_i\) and \(\sum_{i\ge k+1}q^{-i}\le2q^{-k-1}\). Full-group averaging contracts the norm, so \(1\le S_G\le S_{P_r}\).
+
+For the actual hook write \(U=1+\mathfrak u\), let \(u_0=|U|\), and let \(\mathcal F\) be the affine coset of \(\mathfrak u^\perp\) specifying the simple-edge coefficients under the trace pairing. After translating matrices by the identity, the unnormalized additive transform of the extended character is \(u_0{\bf1}_{\mathcal F}\); summing a nontrivial character on \(\mathfrak u\) gives zero. For a marked vector \(a\ne0\) define
+\[
+ n_a(Y,w)=|G|^{-1}\sum_g{\bf1}_{\mathcal F}(gYg^{-1})
+                          {\bf1}_{g^{-1}a=w},\qquad n(Y)=\sum_w n_a(Y,w).
+\]
+The endomorphism variable \(Y\) has uniform probability measure. Each of the \(I=q^r-1\) bins corresponds to a coset of the stabilizer \(H\). Its average is \(1/I\) times a translate of the stabilizer average. Additive Parseval and conjugation invariance give
+\(u_0^2\mathbb E_Y\sum_w n_a(Y,w)^2=S_H/I\);
+likewise \(\mathbb E_Y(u_0 n-1)^2=S_G-1\), since \(\mathcal F\) has density \(1/u_0\).
+On \(\mathcal F\) a marked vector whose last spine coefficient is in layer \(d\) equals \(P(Z)a_1\) with a fixed nonzero leading coefficient and degree \(d\): the iterates through the distinguished middle vector have successively nonzero leading coordinates, the products of the intervening edge coefficients. There are at most \(q^d\) such polynomials. Partition the nonnegative aligned bins by this polynomial. Under conjugation the new bin is obtained by sending \(w\) to \(P(Y)w\). Each nonempty fibre is a coset of \(\ker P(Y)\), a subset after translation of the short cyclic vectors \(D_d(Y)\). When \(|D_d(Y)|\le q^\alpha\), Cauchy--Schwarz therefore costs at most \(q^{d+\alpha}\) on the squared-bin sum. Splitting a nonnegative bin cannot increase its sum of squares. On the complementary event the entire squared sum is bounded by \((u_0 n)^2\le 2+2(u_0 n-1)^2\). Integrating, Lemma~\ref{lem:krylov} gives precisely the three terms in Section~\ref{sec:krylov-pairs}, including \(2(S_G-1)\le8q^{-k-1}\). This identifies the finite Fourier measure and the exceptional-set measure in the same calculation.
+
+\subsection*{The selected-pair price}
+\begin{proposition}[Relative fixer price]\label{prop:fixer}
+For either \(i\in\{0,1\}\), at each selected \(w\) above \(q=p_i\) and for every allowed oriented frame vector, the finite estimate gives
+\[
+             4b^{6k}\mathcal E_H(f_w)\le(q^r-1)\mathcal E_G(f_w).
+\]
+\end{proposition}
+\begin{proof}
+Apply \eqref{eq:cyclic-physical-price} to the specified oriented
+vector. Multiplying by \(I\mathcal E_G(f_w)\) gives the asserted
+inequality with the additional factor \(80b^{-11k/3}<1\) on the
+right; the shear and involution above give the same conclusion for
+the opposite frame. The twentieth-moment bound also gives the stated
+inequality by \(112b^{-3k}\le1\). For the pair at the first prime, the volume relation \(I\mu(Z)=\mu(K)\) and the compact mass identities give
+\[
+ \begin{aligned}
+  4b^{6k}I\,\mathcal I(Z)
+   &=I\mu(Z)^2\mu(C)\,4b^{6k}\mathcal E_H(f_w)\\
+   &\le I^2\mu(Z)^2\mu(C)\mathcal E_G(f_w)=\mathcal I(K).
+ \end{aligned}
+\]
+\end{proof}
+This is the price of one local conjugate pair in the relative estimate. In the many-place sieve it is the power \(b^{-6k|S_g|}\) which survives after assembly.

@@ -1,0 +1,42 @@
+\subsection*{Signed increments when the auxiliary prime varies}
+A comparison on the same fourth-power grid is available for moving
+quadratic primes. Write \(R_q^0\) for the remainder defined in
+Section~\ref{sec:zeros} with weight \({\bf1}_{n\equiv1(q)}\Lambda(n)\)
+and its own centering constant, the value at one of the corresponding
+regularized Dirichlet series. Set \(\Delta R(y)=R(y)-R(16y)\) and
+\[
+ \mathcal D_y=\{d\text{ prime}:y/4<d\le y/2,\ d\equiv q/2-1\bmod q\}.
+\]
+For fixed \(18480\mid q\), \(q>0\), and every \(\epsilon>0\),
+\begin{equation}\label{eq:moving-twist}
+ \frac1{|\mathcal D_y|}\sum_{d\in\mathcal D_y}
+ |\Delta R_{d,q}(y)-\Delta R_q^0(y)|^2\ll_{q,\epsilon} y^{-1+\epsilon}
+ \qquad(y\to\infty).
+\end{equation}
+To prove this, put \(K_y(n)=(1/n-1/(16y))_+-(1/n-1/y)_+\).
+Both constants disappear in the increments and the logarithmic main
+terms cancel in their difference. What remains is
+\(\sum_{n\equiv1(q)}\Lambda(n)K_y(n)(n/d)\).
+This kernel is supported on \(n\le16y\) and lies between zero and
+\(1/y\). Prime powers of exponent at least two cost \(O(y^{-1/2})\)
+uniformly, by the Chebyshev estimate above. On first powers use
+\(a_p={\bf1}_{p\equiv1(q)}K_y(p)\log p\), extended by zero.
+Their squared sum is \(O(y^{-1}\log y)\). All supported indices are
+odd squarefree. The real-character large sieve \cite[Theorem~1]{heathbrown}
+bounds the sum of squared Jacobi sums over odd squarefree \(m\le M\),
+with coefficients on odd squarefree \(n\le N\), by
+\(O_\nu((MN)^\nu(M+N)\sum|a_n|^2)\) for each \(\nu>0\).
+Use \(M=\lceil y\rceil,\ N=\lceil16y\rceil\) and enlarge the outer
+sum by nonnegativity. Since \(4\mid q\), \(q/2-1\) is a unit modulo
+\(q\); the fixed-modulus prime number theorem gives
+\(|\mathcal D_y|\sim y/(4\varphi(q)\log y)\).
+Division and \(0<2\nu<\epsilon\) prove \eqref{eq:moving-twist}.
+On any nonempty subfamily of relative size \(\theta\), the two
+mean increments therefore differ by
+\(O_{q,\epsilon}(\theta^{-1/2}y^{-1/2+\epsilon})\) by Cauchy--Schwarz.
+For \(y=k^4\) the second node is \((2k)^4\).
+This comparison concerns increments. The determinant estimate above
+uses a fixed \(d\) before the cutoff tends to infinity; indeed its
+scale conditions \(10^{12}C_P\le\log\log b,\ 
+100\log\log b\le\log x,\ C_P\ge2d+6\) exclude \(d\asymp x\)
+on that trajectory.

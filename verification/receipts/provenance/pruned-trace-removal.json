@@ -1,0 +1,14 @@
+{
+  "case": "trace",
+  "producer": "New.A30.ConvolutionTrace",
+  "consumer": "New.A30.LocalTracePrice",
+  "deleted": "traceCut_error_sq_le",
+  "producer_source_sha256": "06372a2b124611b5131bcd9622ba6bf4335d11f5cf522688fa136c768143d431",
+  "consumer_source_sha256": "0ee66d3ff571e4b06d09f7c7156d0cd86af4807eee6b2c03a7e4923c56163991",
+  "edited_source_sha256": "26bd2ea211b4394913fb771964ff135cb385d060fea26ec70ed005ab741c83db",
+  "producer_exit": 0,
+  "consumer_exit": 1,
+  "diagnostic": [
+    "New/A30/LocalTracePrice.lean:72:12: error(lean.unknownIdentifier): Unknown identifier `traceCut_error_sq_le`"
+  ]
+}

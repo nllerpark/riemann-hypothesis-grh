@@ -1,0 +1,36 @@
+Orbital Masses, Integral Determinants and Nonvanishing of Dirichlet L-Functions
+Copyright (c) 2026 Park Junhu
+
+This repository contains:
+
+1. Mathematical manuscript and original Lean 4 contributions by
+   Park Junhu (Seoul National University):
+   - Park Junhu’s original software contributions (in `OrbitalMasses/`,
+     `src/Portfolio/`, `src/UnifiedHodgeheg/`, `verification/`) are licensed
+     under the Apache License, Version 2.0 (see LICENSE).
+   - The manuscript (`manuscript/`) is Copyright (c) 2026 Park Junhu,
+     All Rights Reserved.
+
+2. The retained library includes unchanged and modified sources from the
+   readable edition. See FILE_PROVENANCE_MANIFEST.tsv and RIGHTS.md.
+     GRH: a Lean 4 proof of the Generalized Riemann Hypothesis for Dirichlet
+     L-functions (readable edition)
+     Copyright 2026 Anthropic, PBC
+     Licensed under the Apache License, Version 2.0 (see LICENSE).
+   That upstream product is a rewriting of Levent Alpöge's Lean proof;
+   `src/Statements.lean` and the terminal proposition types are preserved from
+   that infrastructure unchanged. Some declarations adapt definitions,
+   statements, and proofs from Mathlib (copyright the Mathlib authors,
+   Apache License, Version 2.0); see ATTRIBUTION.md.
+
+3. External Lean dependencies fetched at the revisions pinned in
+   `lake-manifest.json` (not vendored in this repository):
+   - Lean 4 (https://github.com/leanprover/lean4) — Apache License, Version 2.0
+   - Mathlib4 (https://github.com/leanprover-community/mathlib4) — Apache License, Version 2.0
+   - batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient,
+     plausible — Apache License, Version 2.0
+   - Cli (leanprover/lean4-cli) — MIT License (Copyright (c) 2021 mhuisi)
+
+Standalone edition source-pruning changes: Copyright (c) 2026 Park Junhu.
+The file manifest identifies modified sources. For shared earlier material,
+the unresolved redistribution review is documented in RIGHTS.md.

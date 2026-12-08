@@ -1,0 +1,193 @@
+\section{Nonvanishing from a family of Hermitian determinants}
+\label{sec:intro}
+
+Let \(L(s,\chi)\) be the meromorphic continuation of the Dirichlet series of a Dirichlet character, with its Euler factors at the primes of its modulus. The analytic quantity we estimate is a \emph{one-sided} remainder in a progression. A weighted prime sum detects a zero only if twisting introduces no canceling zero at the same point. We therefore choose a single quadratic prime for the full family of base characters before varying the cutoff of the sum. The arithmetic question is then to bound this remainder at arbitrarily large cutoffs with the selected prime held fixed.
+
+This problem also provides a test of how tools developed for one mathematical purpose can change the proof of another result. The author's broader work, including research toward the Yang--Mills mass gap problem, led to questions about which responses a projection preserves and how to price the missing directions. Here the responses are specific orbital moments, and the price is a signed determinant estimate. The global strategy comes from an AI-assisted investigation; the task of identifying a reusable intermediate result is illustrated by the same-datum rank estimate below and by the local clearing argument of Proposition~\ref{prop:output-rows}.
+
+Two rather different uses of positivity make this comparison possible. The finite-place calculation takes squared norms \emph{after} summing the rational amplitudes with a common link. It bounds these norms by orbital masses on a finite set that clears their denominators. The global calculation takes the Gram determinant of translates of one Poincaré map. It needs both a lower energy bound on every source subspace and an upper second moment in the target. An orbital mass at the wrong level or a trace estimate on a different source would give no such determinant. The construction below keeps the level, the vectors and the normalizations fixed through this change of observable.
+
+\subsection*{The arithmetic comparison}
+Fix a CM Hermitian filling and a finite set \(T\) of its finite places stable under conjugation. Write \(G_T\) for its semilocal isometry group, \(C_T\subset K_T\) for the congruence and integral subgroups, and \(\chi_T\) for the extended local Bessel test. For a compact intermediate subgroup \(Z\), define
+\begin{equation}\label{eq:mass-definition}
+ A_Z(x)=\int_Z\chi_T(yxy^{-1})\,d\mu_T(y),\qquad
+ \mathcal I_T(Z)=\int_{G_T}|A_Z(x)|^2\,d\mu_T(x).
+\end{equation}
+Here all integrals use the Haar measure of the filling. In particular the inner integral at \(x=1\), when \(\chi_T(1)=1\), is \(\mu_T(Z)\). Replacing it by a probability average would change the square by \(\mu_T(Z)^2\).
+
+\begin{definition}[The price of a denominator cover]\label{def:intro-price}
+A finite star-stable set \(T\), with a compatible filling, is priced if it clears the entries and their inverses, the lattice basis and its inverse, the inverse level idele, and \(1/N\), and satisfies
+\begin{equation}\label{eq:goal-cover}
+       \mathcal I_T(K_T)\le\mu_T(K_T)\mu_T(C_T)(1+b^{-6}).
+\end{equation}
+The full denominator conditions and the meaning of \(N,b\) are given in Sections~\ref{sec:seesaw-parameters} and~\ref{sec:priced-cover}.
+\end{definition}
+
+The second comparison is relative. Fixing a nonzero residue frame above a selected prime restricts \(K_T\) to a subgroup. For one conjugate pair its index is \(I=p^r-1\). The estimate to be proved there is
+\[
+        (4b^{6k})I\,\mathcal I_T(Z)\le\mathcal I_T(K_T).
+\]
+This gains a factor for each prescribed fixer. In contrast, a place needed only to clear a denominator must contribute nearly its compact integral to~\eqref{eq:goal-cover}. Its denominator can be large, so an estimate proportional to the number of such places would be inadequate. Weighting the excess by the reciprocal square of the underlying rational prime permits summation uniformly in \(T\).
+
+
+Here a \emph{star-orbit} of a finite place \(w\) is the set
+\(\{w,\bar w\}\); it has one or two elements. A frame fixer is the subgroup
+fixing a specified nonzero residue vector. For a map \(A\) of finite
+Hermitian spaces, \(\|A\|_{\rm HS}^2=\operatorname{tr}(A^*A)\).
+
+\begin{theorem}[Orbital price and rank on one datum]\label{thm:intro-architecture}
+For each of the admissible Hermitian data of Section~\ref{sec:seesaw-parameters} there exists a denominator-clearing cover satisfying \eqref{eq:goal-cover}. For the same datum let \(\Pi\) be its scaled Poincaré map, \(u\) its full source dimension, \(D\) its good target dimension, \(E_0\) its good-target projector, and \(\Gamma\) its finite group of translates, acting by \(\rho_\Gamma\). Then for \(e=2.000001\,b^{-6}\),
+\[
+ \dim U-\|E_0\Pi P_U\|_{\rm HS}^{2}\le eu
+ \quad(U\text{ any source subspace}),\qquad
+ \frac{D}{|\Gamma|}\sum_{g\in\Gamma}
+ \|\Pi^*\rho_\Gamma(g)\Pi\|_{\rm HS}^{2}\le(1+e)u^2 .
+\]
+On the determinant trajectories this price is at most \(x^{-63}/4\). Translates can be chosen with uncovered fraction at most \(x^{-63}\) within the normalized translate budget \(66\log x\).
+\end{theorem}
+
+The proof has three inputs. On a selected orbit, group the conjugates
+by the residue vector they fix. Short cyclic subspaces control the
+collision of two such groups (Proposition~\ref{prop:fixer}). On each
+unselected orbit the valuations of the denominator ideal determine a
+dyadic shell. Its integrated excess is at most a reciprocal-prime-square
+multiple of the compact mass (Theorem~\ref{thm:measured-orbit}).
+Multiplication gives the single cover of Theorem~\ref{thm:priced}.
+Finally one counts rational pairs with a common link
+(Proposition~\ref{prop:link}). Applying that count first to columns and
+then to the bad central idempotents gives both inequalities for the
+same \(\Pi\) (Proposition~\ref{prop:common-map}). The projection and
+choice of translates take place after this common arithmetic test.
+
+\begin{proof}
+Theorem~\ref{thm:priced} constructs the cover. Proposition~\ref{prop:link} applies its relative and absolute estimates simultaneously. Proposition~\ref{prop:common-map} converts the resulting link bound and the single-prime projected loss into the displayed pair of inequalities. Section~\ref{sec:translates} first obtains the full-target deficiency \(15x^{-63}/16\), then charges at most \(x^{-63}/16\) for restriction of the selected translates to the ramified source.
+\end{proof}
+
+\paragraph{Which numerical comparisons drive the proof.}
+Three estimates in the argument have different uniformity. First,
+for every number field of degree \(g\) and all nonnegative integers
+\(u,v,n\) with \(ng\le 2^v\), Proposition~\ref{prop:euler}
+gives the ideal-zeta excess \((\zeta(4)-1)2^{-u}\) wherever the
+majorization \(2^{-u}\) is sufficient. This is a numerical
+replacement at identical degree and exponent. Second, at a selected
+split place of the filling the same oriented vector \(v_0\) that
+specifies the fixer occurs in both counting energies. The price
+needed is \(\mathcal E_H/(I\mathcal E_G)\le b^{-6k}/4\).
+The bound \(28q^{-9k/10}\) in Proposition~\ref{prop:fixer} implies it
+for every such vector and covector, since \(q\ge b^{10}\) and
+\(112b^{-3k}\le1\). Successive cyclic quotients give the still smaller
+\(20q^{-29k/30}\) in \eqref{eq:cyclic-physical-price}; after the
+required normalization it costs at most \(80b^{-11k/3}\).
+There is no averaging over \(v_0\) in this
+implication. Third, on an unselected conjugation orbit it suffices
+to price one or two places. Theorem~\ref{thm:single-orbit-shell}
+counts the active ideals there by \((t+1)^2\); the ensuing estimate
+for every orbit may then be multiplied for the single filling
+chosen for this datum. Uniformity over the resulting finite
+denominator set comes from Corollary~\ref{cor:orbit-product}.
+
+The full-source count also prices simultaneous integral clearing once per used translate. Equation~\eqref{eq:unrounded-selected} gives its unrounded price and a sieve bound on the two expensive residue classes.
+
+The improvement at the determinant has a different source.
+The short integral columns constructed at depth \(\lceil x\rceil^{38}\)
+in Proposition~\ref{prop:short} span one space and satisfy the
+integrality tests for every twist simultaneously. Charging their
+height only on the unoccupied fraction, and keeping the actual
+occupied fraction in the positive term of the determinant
+inequality, gives \eqref{eq:occupied-sharp-price}. The resulting
+eventual prime coefficient is below \(2.004267\varphi(q)\).
+Here the prime and the exponents are fixed before the real
+cutoff tends to infinity. Neither the Euler constant nor the
+local fixer saving is multiplied into this coefficient.
+
+For the analytic argument the determinant can be sampled more sparsely.
+At integers \(x=k^4\), the signed node statistic \(W_k=T/(ma|\Phi_b|)\)
+has summable positive part with weight \(k^{3-4u}\) for every
+\(u>1/2\) (Theorem~\ref{thm:sampled-mass}). Upper interpolation in
+\(1/y\) costs \(O_q(y^{-1/2})\). A nonzero order difference forces
+a positive lower bound in precisely this normalization
+(Proposition~\ref{prop:sampled-residue}).
+
+\subsection*{The analytic conclusions}
+\begin{theorem}[Right-half-plane nonvanishing]\label{thm:nonvanishing}
+For every integer $N \ge 1$, every Dirichlet character $\chi \bmod N$, and every complex number $s \in \C$ satisfying $\RePart(s) > \tfrac{1}{2}$ and $(\chi \neq 1 \text{ or } s \neq 1)$, one has
+\[
+  L(s,\chi) \neq 0.
+\]
+\end{theorem}
+
+For a primitive character the functional equation pairs \(s\) for \(\chi\) with \(1-s\) for the inverse character. Passing to a nonprimitive modulus introduces only Euler factors at primes dividing the larger modulus and not the primitive conductor. In the open critical strip these factors and the archimedean gamma factor are nonzero. Thus right-half nonvanishing supplies both inequalities that locate a strip zero.
+
+\begin{theorem}[Dirichlet Generalized Riemann Hypothesis]\label{thm:grh}
+For every integer $N \ge 1$, every Dirichlet character $\chi \bmod N$, and every $s \in \C$ with $0 < \RePart(s) < 1$ and $L(s,\chi) = 0$, one has
+\[
+  \RePart(s) = \frac{1}{2}.
+\]
+\end{theorem}
+
+\begin{corollary}[Riemann Hypothesis]\label{cor:rh}
+For every $s \in \C$ satisfying $\zeta(s) = 0$, $s \neq -2(n+1)$ for all $n \in \mathbb{Z}_{\ge 0}$, and $s \neq 1$, one has
+\[
+  \RePart(s) = \frac{1}{2}.
+\]
+\end{corollary}
+\subsection*{From a residue calculation to the signed prime estimate}
+The prime selected in Proposition~\ref{prop:channels} stays fixed throughout the proof of Theorem~\ref{thm:nonvanishing}. In contrast, the Hermitian space and its two residue groups vary with the cutoff \(x\). A third choice, the twist at a coefficient embedding, belongs to the determinant comparison; all its powers and all columns must pass the local tests together.
+
+At the two selected primes, a positive Fourier collision on a compact quotient converts a moment of short Krylov spaces into the relative fixer estimate of Proposition~\ref{prop:fixer}. At an unselected orbit a denominator ideal is determined by one or two local valuations. Counting these tuples inside a dyadic shell and integrating the two-frame majorant gives the factor \(1+b^{-101}p(w)^{-2}\) of Theorem~\ref{thm:measured-orbit}. The reciprocal squares have a degree-uniform total. A single Haar disintegration consequently compares the full and compact integrals on the entire cover, including the compulsory places over the auxiliary prime. The finite-place sieve uses this measured inequality.
+
+The rational calculation then separates terms by their common subspace and its corank. At each corank the weighted lattice sum and the two gauges are used before summing over pairs. Centering the finite group average in Hilbert--Schmidt space separates the scalar and traceless responses. This is the SPADES step \cite{parkspades} in selecting translates; the quantitative application is given in Section~\ref{sec:translates}. At the coefficient primes a common cyclotomic cutoff implements the FINER selection \cite{parkfiner} in Lemma~\ref{lem:common-powers}. For a family of integral eigenline tests, selective congruence clearing attains the minimum valuation in every column simultaneously. The valuation-ring splitting index and its dual then determine how much of that price enters the determinant (Lemma~\ref{lem:simul-clear}), applying \cite[Theorems~6.1(1) and~7.3(1)]{parkhodge}.
+
+There are two distinct arithmetic identifications at this last stage. The coefficient-prime tests must arise from the twisted forms with their prescribed valuation bounds. For each twist, Proposition~\ref{prop:seesaw} identifies the ramified lower-chain trace with the upper-chain pairing on every ramified source form, using one admissible combination of translates for that twist and one nonzero scalar common to all twists. Sections~\ref{app:simultaneous-data} and~\ref{app:two-arrow} state the two identifications at their applications and give the simultaneous specialization, clearing and transpose arguments. Section~\ref{app:grid} prices a completion column at the polynomial grid level. Section~\ref{app:calcs} charges \(x^{99}+x^{75}b+b\) for each missing dimension and converts the completed determinant to the signed remainder in \eqref{eq:prime-bound}. Finally the real abscissa argument in Sections~\ref{sec:zeros} and~\ref{app:orders} compares orders of vanishing. Reflection by the functional equation then gives Theorem~\ref{thm:grh} and Corollary~\ref{cor:rh}.
+
+
+\paragraph{Relation to earlier work.}
+Weil's theta integral and Kudla's see-saw identity supply classical
+constructions \cite{weil,kudla}. Rallis studies lifts along a Witt tower
+of increasing rank \cite{rallis}; Hongyu He composes real theta
+correspondences under size and representation hypotheses
+\cite{hequantum}. A tower of possible target spaces and a composition
+of lifts are distinct constructions. Stepanov's multiplicity method for
+curves over finite fields amplifies a vanishing condition by imposing
+higher-order vanishing on an auxiliary function \cite{stepanov,bombieri}.
+Alpöge's announcement describes a specific arithmetic use of iteration:
+the length of the theta chain is of order \(\sqrt{x}\) for a von Mangoldt
+cutoff \(x\) \cite[p.~1]{alpoge}. We retain this scale and the assembly
+of ramified lifting, integral spanning, two-frame estimates and the
+one-sided determinant-to-prime comparison. Earlier drafts
+used Yutian Li's exposition \cite{yutianli} for the specialization and
+chain comparisons. The companion library retains substantial proofs
+from the readable Lean edition distributed by Sernau and collaborators at Anthropic \cite{readable}. In this article the
+finite Jacobi second moment supplies the common prime, the oriented
+cyclic-subspace calculation supplies the selected-frame price, and the
+valuation tuple on a single conjugation orbit supplies the complement
+of the denominator cover. Sections~\ref{app:simultaneous-data}
+and~\ref{app:calcs} give the columnwise valuation and occupied-dimension
+accounting. The common classical ingredients include Weil integration,
+Kudla's see-saw identity, Fourier inversion and the product formula
+\cite{weil,kudla}. The proof uses the local and global propositions
+stated here. The correspondence with inherited and revised formal
+proofs is given in Section~\ref{sec:formal}.
+
+The effect of the revised construction can be seen before taking any
+asymptotic limit. At the short-span interface the logarithm of the squared
+Weyl-norm bound in the readable edition is \(x^{202}b^2\)
+\cite{readable}; Proposition~\ref{prop:short} uses \(x^{75}b\) for this
+term. The \(x^{99}\) contribution in the transported Gram bound and the
+\(b\) charge of the integral scalar are accounted for separately.
+The square-root choice of \(m\) is common to both computations.
+
+At the level of the final remainder there is a stronger comparison.
+For the same fixed \(18480\mid q\), prime \(d\equiv q/2-1\bmod q\)
+and the same centered remainder, Yutian Li obtains
+\(R_{d,q}(y)\le y^{-1/2}\exp(C_{q,d}\sqrt{\log y\,\log\log y})\)
+for every sufficiently large real \(y\)
+\cite[Propositions~5.2 and 7.5]{yutianli}. For each fixed positive
+exponent margin this is asymptotically stronger than
+\eqref{eq:prime-bound}. Both onsets may depend on the fixed arithmetic
+parameters. Li chooses a largest prime-only response among fourth powers
+in each block and selects auxiliary data at that node. Our explicit
+coefficient in \eqref{eq:occupied-sharp-price} prices one admissible
+datum; the integral row and orbit estimates specify which parts of that
+price change. Section~\ref{sec:sampling} gives a weighted statement for
+the actual determinant response on the entire fourth-power grid.

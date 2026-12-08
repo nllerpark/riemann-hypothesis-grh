@@ -1,0 +1,323 @@
+\section{The integral determinant and the prime remainder}\label{app:calcs}
+\subsection*{The determinant inequality}
+The direction amount can be written explicitly. Set
+\[
+ J(y)=\log(y!)+y\log(M/\Omega),\qquad
+ P_\tau(y)=\sum_{1\le\nu\le a}\lambda_{K,1}(\nu)
+           \bigl(y/\nu-\kappa_{[-\nu]\tau}\bigr)_+ .
+\]
+Here \(\lambda_{K,1}(\nu)=\Lambda(\nu)(1-(\nu/d))\), \([-\nu]\tau\) its translated archimedean index, and \(\Omega\) the period normalization \(2\pi\exp(\gamma-\operatorname{Re}L'/L(1,\chi_K))/{\rm rd}(E)\), with \(\chi_K=(\cdot/d)\). The direction amount is
+\(\sum_{\tau\in\Phi}\{J(\kappa_\tau)-P_\tau(\kappa_\tau)\}\).
+The factorial is the archimedean derivative cost. We will use the sign of
+the total direction amount before rounding the occupied fraction. For
+\(0\le y\le a\) one has \(\kappa_\sigma\ge a/x_1\) for every translated
+index. All terms with \(\nu>x_1\) therefore vanish, while the remaining
+positive parts are at most \(y/\nu\). For \(N_0=\lfloor x_1\rfloor\ge1\),
+\[
+  \sum_{\nu\le N_0}\frac{\Lambda(\nu)}{\nu}
+  \le\frac{2}{N_0}\sum_{\nu\le N_0}\Lambda(\nu)
+                        \lfloor N_0/\nu\rfloor
+  =\frac{2\log(N_0!)}{N_0}\le 2\log x_1 .
+\]
+The first inequality uses \(t\le2\lfloor t\rfloor\) for \(t\ge1\);
+the identity follows by summing \(\sum_{\nu\mid n}\Lambda(\nu)=\log n\).
+Since \(0\le\lambda_{K,1}\le2\Lambda\), this gives
+\(0\le P_\tau(y)\le4y\log x_1\le y\log b\).
+The level and period scales give \(b^{20}\le M\le b^{22}\) and
+\(0<\Omega\le1\), with \(\Omega^{-1}\le x^{13}\le b\).
+Indeed the numerator of \(\Omega\) is a fixed positive constant
+for fixed \(d\), while \(x^{10}\le{\rm rd}(E)\le x^{12}\) on
+the eventual trajectory. Thus \(20\log b\le\log(M/\Omega)\le23\log b\).
+For \(y=\kappa_\tau\le a\le b^2\), \(1\le y!\le(b^2)^y\).
+In particular \(J(y)-P_\tau(y)\ge19y\log b\ge0\).
+This supplies the sign for the \emph{same} direction amount that
+appears in the occupied-column comparison below.
+
+\begin{proposition}[The long-form determinant bound]\label{prop:long}
+Let \(D_{\rm tar}\) be the dimension of the target space and let \(y_1,\ldots,y_j\) be linearly independent target forms. Let \(\delta\) bound their lattice index in logarithmic units and \(c\) bound their logarithmic Gram covolume. More precisely, the index witnesses are nonnegative \(e(\ell)\) with \(\sum_{\ell\in U}e(\ell)\log\ell\le\delta\) for every finite set \(U\) of primes, together with an integral change matrix carrying the family into the specified integral vectors at every \(\ell\)-adic realization with this exponent. For the covolume test, form the matrix \(Y\) of coordinates of the untwisted lifts \(\Theta_1 y_i\) and let \(H_0\) be their ambient rational Hermitian matrix. The test is \(\big|\det((\sigma Y)^*H_0(\sigma Y))\big|\le e^c\) for every field automorphism \(\sigma\) of \(\C\). Complex conjugation here is applied after \(\sigma\) to the left coordinate vector.  If \(\mathcal A=mk\) times the direction amount of the datum, then
+\[
+ D_{\rm tar}\{\mathcal A-fa(\log b)^4-b\}
+ \le c+2\delta+(D_{\rm tar}-j)(x^{99}+x^{75}b+b).
+\]
+\end{proposition}
+Only the unoccupied dimensions incur the completion cost. The determinant comparison uses the product formula. Its numerical deduction is given below. For the bound on block Gram minors and the quotient and dual lengths in the denominator calculation we use the Schur--Gram and valuation-ring arguments (Section~\ref{app:simultaneous-data}, Lemma~\ref{lem:simul-clear}). The diagonal block comparison is Fischer's; for the off-diagonal determinant estimate on a positive Gram matrix see also Merris's Theorem~1, with the semidefinite case obtained by continuity \cite{fischer}. The dependence runs in two directions into this comparison. The orbital calculation supplies the dimension and cost of the occupied family. On that same target, Proposition~\ref{prop:short} supplies the missing columns at polynomial depth and the single-lift calculation in Section~\ref{app:two-arrow} supplies the finite-place gain for the completed determinant. The simultaneous choice in Section~\ref{app:simultaneous-data} permits a different twist at each coefficient embedding but keeps it fixed for every column of that determinant.
+
+\begin{proof}[Proof of the numerical long-form inequality]
+Write \(D=D_{\rm tar}\), \(n'=D-j\), and complete the \(j\) given vectors to a basis by \(n'\) of the projected auxiliary forms of Proposition~\ref{prop:short}. Their squared norms at every embedding are bounded by \(\exp(H_s)\), \(H_s=x^{99}+bx^{75}\). Let \(\gamma_\vartheta\) be their common nonzero integral scaling; the squared inverse modulus has logarithmic height at most \(b\) along the regular family, since the \(m^2\) turn ratios each cost at most \(t x_1\) before squaring and \(2m^2t x_1\le b\). Here a height bound controls the sum of logarithmic finite-place denominators over any finite prime set and the indicated \(\ell\)-adic realizations.
+
+Let \(G_\vartheta\) be the Gram determinant after lifting this basis, and \(V_\vartheta\) the determinant of the Gram operator of the lift in orthonormal coordinates. The lifts on the target are injective; hence \(G_\vartheta,V_\vartheta\ne0\). Change of basis gives \(G_\vartheta=V_\vartheta G_{\rm basis}\). For each local choice of the regular twist,
+\[
+ G_1=(|\gamma_\vartheta|^{2n'}G_\vartheta)\,
+             (|\gamma_\vartheta|^2)^{-n'}\,V_1/V_\vartheta.
+\]
+In the first factor the last \(n'\) columns and their conjugate-row realizations are integral. The change of the first \(j\) columns costs the index on both sides of the Gram matrix, hence logarithmic height at most \(2\delta\). The second factor costs \(n'b\). The lift-determinant comparison for the regular family gives the third factor logarithmic height at most \(D(b+fa(\log b)^4-\mathcal A)\). More precisely, at \(\iota\) and
+\(\bar\iota:z\mapsto\iota(\bar z)\) one uses the \emph{same}
+twist chosen for \(\iota\). It is allowed at both places because
+its conductor is prime to the underlying rational prime. The
+two integral changes of basis may differ. Their determinants
+multiply the Gram determinant on the left and on the right,
+giving the charge \(2\delta\).
+
+At infinity an arbitrary automorphism \(\sigma\) of \(\mathbb C\)
+need not commute with complex conjugation. Let
+\(\sigma'(z)=\overline{\sigma(\bar z)}\). In the rational pairing
+coordinates of the untwisted lift, let \(v_\tau\) be the exterior
+product of the completed columns with \(\tau\) applied to each
+coordinate. Then
+\[
+ \sigma G_1=\langle v_{\sigma'},v_\sigma\rangle,\qquad
+ |\sigma G_1|\le\|v_{\sigma'}\|\|v_\sigma\|.
+\]
+For either automorphism, successive orthogonal projections in
+the exterior product give
+\(\|v_\tau\|^2\le \exp(c)\exp(n'H_s)\). Consequently
+\(\log|\sigma G_1|\le c+n'H_s\).
+
+For clarity about the product formula, a family \(Y_\iota\) of
+height at most \(h\) has a \emph{single} multiplier \(H_*\ne0\)
+and numbers \(a_\infty,h_p\), \(h_p\ge0\), such that
+\[
+ |\sigma H_*|\le e^{a_\infty},\qquad
+ |\iota(H_*Y_\iota)|_p\le p^{h_p},\qquad
+ a_\infty+\sum_{p\in S}h_p\log p\le h
+\]
+for every \(\sigma,\iota\) and finite prime set \(S\).
+Multiplication of the three families in the formula for \(G_1\)
+multiplies their witnesses and adds their bounds. As \(G_1\)
+is constant in \(\iota\), the bounds on \(\sigma G_1\) give
+the constant family \(1\) a witness \(H_*G_1\) of height at
+most \(c+n'H_s+2\delta+n'b+D(b+fa(\log b)^4-\mathcal A)\).
+Such a height is nonnegative. Indeed the uniform bound on the
+\(p\)-adic absolute values under all embeddings at even one
+prime forces \(H_*G_1\) to be algebraic: a transcendental
+element can be sent to transcendental elements of arbitrarily
+large \(p\)-adic norm by extension of transcendence bases. Take
+the rational norm from \(\mathbb Q(H_*G_1)\). The logarithmic
+bounds at each place for the norm gain the common factor
+\([\mathbb Q(H_*G_1):\mathbb Q]\). Apply the rational product
+formula with \(S\) the prime divisors of its numerator and
+denominator, then divide by this positive degree. Adding its finite-place and archimedean bounds yields \(0\le c+n'H_s+2\delta+n'b+D(b+fa(\log b)^4-\mathcal A)\). Substituting \(n'=D-j\) proves the assertion.
+\end{proof}
+\begin{corollary}[Normalization per target dimension]\label{cor:occupied}
+For \(D_{\rm tar}>0\), write \(\delta_{\rm miss}=1-j/D_{\rm tar}\). Then the lift comparison yields
+\[
+ \mathcal A\le fa(\log b)^4+b+
+             \frac{c+2\delta}{D_{\rm tar}}+
+             \delta_{\rm miss}(x^{99}+x^{75}b+b).
+\]
+\end{corollary}
+\begin{proof}
+Divide Proposition~\ref{prop:long} by the positive target dimension and move the two error terms to the right. Linear independence gives \(0\le j\le D_{\rm tar}\), so the last term is nonnegative. For a full family it vanishes. The square implicit in the Gram determinant is consistent with the factor \(2\) on the logarithmic index: under a change of columns \(U\), the determinant of a Hermitian Gram matrix is multiplied by \(\overline{\det U}\det U\).
+\end{proof}
+
+\begin{remark}[Why the basis is completed]
+On the occupied columns alone, write \(G_\xi\) for the lifted Gram
+determinant. An integer \(A_{\rm int}\ge1\) would give
+\(\log A_{\rm int}\le c+2\delta\) if, at each prime dividing it and
+for each embedding \(\iota\), one admissible twist satisfied
+\(\lvert\iota G_1\rvert_\ell\le
+  \lvert A_{\rm int}\rvert_\ell\lvert\iota G_\xi\rvert_\ell\).
+Indeed, use the trivial twist at the other primes and apply the
+product formula to \(G_1/A_{\rm int}\), clearing both sides of the
+pairing. This observation gives no positive lower bound for
+\(\log A_{\rm int}\). Proposition~\ref{prop:long} uses the
+lift-volume comparison on a full basis, where the common basis Gram
+determinant cancels in the ratio.
+\end{remark}
+
+\input{sections/signed_gram}
+\input{sections/theta_local_derivation}
+
+\subsection*{From the occupied dimensions to the prime coefficient}
+Write \(v=x^{-63}\), \(L=\log b\), \(H=x^{99}+x^{75}b+b\), \(U=faL^3\) and \(S=faL^4\). Section~\ref{sec:translates} gives, for the same ramified columns, an occupied fraction \(r_0\ge1-v\) at normalized cost \(K_0\le66\log x\). The rank and cost can thus be inserted together in the following inequality.
+
+Put \(j=r_0D_{\rm tar}\). Lemma~\ref{lem:selected-signed-gram}
+permits \(c=j(\mathcal A-T+S)\) and
+\(\delta=2D_{\rm tar}K_0U\), because
+\(|\mathcal T|\dim X_{\rm ram}\le D_{\rm tar}K_0\).
+Proposition~\ref{prop:long} on these columns gives
+\[
+ D_{\rm tar}(\mathcal A-S-b)
+ \le j(\mathcal A-T+S)+4D_{\rm tar}K_0U+(D_{\rm tar}-j)H .
+\]
+Division by the positive dimension and collection of terms gives
+\[
+    r_0T\le (1+r_0)S+4K_0U+b+(1-r_0)(H-\mathcal A).
+\]
+\input{sections/selected_price}
+
+The factor \(1-r_0\) is essential: \(H\) is the cost of one missing dimension. To see how much the determinant comparison permits, put \(\ell=1-r_0\). Since \(r_0\ge1-v>0\), its displayed right side is at most \(r_0 C_* S\) precisely when
+\[
+ \ell\{H-\mathcal A+(C_*-1)S\}+4K_0U+b\le(C_*-2)S .
+\]
+Here the denominator is positive since the occupied share is at least \(1-v\). To obtain a sufficient estimate without knowing the size of \(\mathcal A\), use \(\mathcal A\ge0\) and \(\ell\le v=x^{-63}\). At the auxiliary depth \(\lceil x\rceil^{38}\), the normalized column charge is bounded by
+\[
+ vH=x^{36}+bx^{12}+bx^{-63}.
+\]
+More generally, in this same comparison suppose \(r_0\ge r_*>0\),
+\(K_0\le C_1L\), \((1-r_0)H\le C_2S\), \(b\le C_3S\).
+As \(\mathcal A\ge0\) and \(U=S/L\), division by \(r_0 S\)
+gives \(T/S\le1+(1+4C_1+C_2+C_3)/r_*\).
+These are sufficient budgets for this numerical deduction whenever
+the preceding integral tests hold on the same target.
+For the actual family one can use the occupied fraction itself before rounding. Put
+\(J=10^{12}\) and \(C_*=2+3/(J-1)\). The inequalities of
+Section~\ref{sec:seesaw-parameters} give \(v\le J^{-1}\),
+\(b\ge x^{24}\), \(f\ge x^{11}\), \(a=xb\), and \(L^4\ge4J\).
+Consequently
+\[
+       b+vH\le4bx^{12}\le4fa=4S/L^4\le S/J .
+\]
+For the other charge write \(L_1=\log x_1\). Then
+\(L_1\ge100,\ 10^6\log x\le L_1,\ L_1^6\le L\).
+In particular \(264J\log x\le264\cdot10^6 L_1\le L_1^6\le L\).
+Since \(K_0\le66\log x\) and \(U=S/L\), this gives
+\(4K_0U\le S/J\). These are separate charges, one on missing
+columns and one on the common index. Keeping \(r_0\ge1-1/J\)
+in the positive term gives the same-datum bound
+\begin{equation}\label{eq:occupied-sharp-price}
+ \frac{T}{S}\le 1+\frac{1+2/J}{r_0}
+          \le 2+\frac{3}{J-1}=C_*<2.000001 .
+\end{equation}
+This strengthens the determinant coefficient with the same
+\(66\log x\) translate budget. The local Poincaré error remains
+\(2.000001\,b^{-6}\); the two coefficients price different quantities.
+
+To recover the signed quantity, abbreviate \(R_{d,q}\) by \(R_q\) and let \(\Phi_a\) be the places used in the direction sum. Then
+\[
+ \frac{T}{ma}=
+ |\Phi_b|\{R_q(x)-R_q(x_1)\}+|\Phi_a|R_1(x_1),
+ \qquad f=\varphi(q)|\Phi_a|.
+\]
+Indeed, for each \(n\) expand the positive part in the finite-place term using the two possible weights \(a/x_1,a/x\). The default weight contributes the unrestricted sum at \(x_1\); changing it on \(\Phi_b\) gives the difference of cutoffs in the class \(1\bmod q\). The logarithmic main terms cancel against the average of \(\log\kappa_\tau\); its sum is \(f\log(a/x_1)-|\Phi_b|\log(x/x_1)\). Along the selected scale \(|\Phi_b|>0\) and \(|\Phi_a|/|\Phi_b|\le x^\delta\). Solving for \(R_q(x)\) bounds it by
+\[
+ C_*\,\varphi(q)x^\delta L^4/m+
+              |R_q(x_1)|+x^\delta|R_1(x_1)|.
+\]
+For fixed \(d,q\), the prime number theorem in progressions and partial summation give \(|R_q(y)|,|R_1(y)|\le(\log y)^{-B}\) eventually, for every fixed \(B>0\) \cite{davenport}. Use \(\log x_1\ge x^{\alpha/12}\) and \(B\ge24/\alpha\); each absolute remainder is at most \(x^{-2}\). For \(0<\delta\le\alpha<1/100\), use the scale \(L\le x^\alpha+1\); put \(t=-1/2+4\alpha+\delta\). Once \(x^\alpha\ge10^5\), \(L^4\le x^{4\alpha}(100001/100000)^4\).
+\phantomsection\label{local:analytic-coefficient}
+The two cutoff terms cost at most \(2x^t\) eventually. Put
+\(C_{\rm grid}=C_*(100001/100000)^4\). Thus the coefficient at an
+integer is \(C_{\rm grid}\varphi(q)+2\). For \(n=\lfloor y\rfloor\)
+large, \(n^t/y^t\le100000/99999\), since \(t<0\) and
+\(n/y\to1\). Also \(13/n=o(y^t)\), since \(t>-1\).
+Equation~\eqref{eq:rounding-calc} therefore gives
+\[
+ R_q(y)\le\bigl[C_{\rm grid}(100000/99999)\varphi(q)+16\bigr]y^t
+            <2.004267\,\varphi(q)y^t .
+\]
+The last inequality follows on putting \(\varphi(q)\ge
+\varphi(18480)=3840\) into the exact coefficient
+\(C_*(100001/100000)^4(100000/99999)+16/\varphi(q)\).
+All eventual thresholds may depend on the fixed parameters.
+ Taking \(\delta=\alpha\) gives~\eqref{eq:prime-bound}.
+There is also a useful quantifier improvement. For any fixed \(K>0\)
+and the same \(0<\delta\le\alpha<1/100\), one eventually has
+\begin{equation}\label{eq:any-prefactor}
+ R_{d,q}(y)\le K y^{-1/2+4\alpha+\delta}.
+\end{equation}
+Apply the estimate just proved at \(\alpha/2,\delta/2\); its fixed
+coefficient is eventually at most \(K y^{2\alpha+\delta/2}\).
+This changes the starting cutoff. It preserves the explicit
+same-datum coefficient in \eqref{eq:occupied-sharp-price}.
+
+
+Finally \(R_{d,q}(z)-R_{d,q}(y)\) is the integral from \(y\) to \(z\) of \(\big(\sum_{n\le t}\lambda_{d,q}(n)-t/\varphi(q)\big)/t^2\). Indeed each term \(1/n-1/t\) starts at zero when \(t=n\). The binomial coefficient \(\binom{2j}{j}\) is divisible by a factor \(p\) for each prime power of \(p\) in \((j,2j]\); there is at most one such power per prime. Hence \(\psi(2j)-\psi(j)\le2j\log2\), and summing at powers of two and using monotonicity gives \(\psi(t)\le4t\log2\le6t\) for \(t\ge1\). As \(0\le\lambda_{d,q}\le2\Lambda\), the absolute derivative is bounded almost everywhere by \(13/t\). Integration, using \(1/t\le1/\lfloor y\rfloor\) on this interval, gives for \(y\ge1\)
+\begin{equation}\label{eq:rounding-calc}
+ |R_{d,q}(y)-R_{d,q}(\lfloor y\rfloor)|
+     \le 13\,\frac{y-\lfloor y\rfloor}{\lfloor y\rfloor}.
+\end{equation}
+This is the interpolation used in Section~\ref{app:calcs}.
+
+\section{Nonvanishing and reflection of zeros}\label{sec:zeros}
+\subsection*{The signed arithmetic quantity}
+For \(q\) a multiple of \(18480\) and \(d\equiv q/2-1\bmod q\) prime put
+\[
+ \lambda_{d,q}(n)={\bf1}_{n\equiv1\bmod q}\Lambda(n)
+                         \bigl(1-(n/d)\bigr).
+\]
+Let \(G_{d,q}(s)\) be the continuation of
+\(\sum_{n\ge1}\lambda_{d,q}(n)n^{-s}-s/[\varphi(q)(s-1)]\), initially defined for \(\operatorname{Re}s>1\). Define
+\[
+ R_{d,q}(y)=\sum_{n\le y}\lambda_{d,q}(n)(1/n-1/y)
+                -\frac{\log y}{\varphi(q)}-\operatorname{Re}G_{d,q}(1).
+\]
+The weights in the sum are nonnegative, whereas the centered remainder is signed. For the determinant-to-prime comparison the Hermitian construction yields, for fixed \(q,d\) and \(0<\alpha<1/100\), eventually in \(y\),
+\begin{equation}\label{eq:prime-bound}
+              R_{d,q}(y)\le (401/200)\varphi(q)y^{-1/2+5\alpha}.
+\end{equation}
+Here the arithmetic inputs are the two estimates on each datum at tolerance \(x^{-63}/4\). The translate selection supplies the occupied target directions; Proposition~\ref{prop:short} supplies integral columns, Proposition~\ref{prop:seesaw} identifies their lifts, and Proposition~\ref{prop:long} charges the remaining dimension. The signed finite prime sum occurs in the direction amount in Section~\ref{sec:seesaw-parameters}. The resulting full-basis bound, with the occupied fraction kept in its coefficient, is compared with the prime sum in Section~\ref{app:calcs}. The improved column cost from Proposition~\ref{prop:short} is inserted into the determinant inequality in Section~\ref{app:calcs}.
+
+\begin{remark}
+The choices here are nested. Fix the prime \(d\) once for the finite family of base characters. For each cutoff \(x\), form the Hermitian datum and choose translates from its single Poincaré map. Only after the coefficient embedding is specified is the regular twist chosen, simultaneously for all lift indices. Changing this last twist separately for individual columns would destroy the Gram determinant comparison.
+\end{remark}
+
+\begin{lemma}[One-sided exponential estimate]\label{lem:exp}
+For every fixed \(\beta>1/2\), \(R_{d,q}(e^v)\le e^{(\beta-1)v}\) for all sufficiently large \(v\). The starting point may depend on \(d,q,\beta\).
+\end{lemma}
+\begin{proof}
+Choose \(\alpha=\min((\beta-1/2)/6,1/200)\). Eventually \(y^\alpha\ge(401/200)\varphi(q)\), so~\eqref{eq:prime-bound} is at most \(y^{-1/2+6\alpha}\le y^{\beta-1}\). Substitute \(y=e^v\).
+\end{proof}
+
+\subsection*{Poles and their orders}
+For a character \(\xi\) put \(L_0(s,\xi)=(s-1)L(s,\xi)\) for a principal character, with its continued value at \(1\), and \(L_0=L\) otherwise. Let \(B_q(s)\) be the sum of the orders at \(s\) of \(L_0(\cdot,\xi)\) over all characters modulo \(q\), and let \(B_{q,d}(s)\) be the corresponding sum with \(\xi\) twisted by \((\cdot/d)\). Both are nonnegative integers.
+
+\begin{lemma}[Order comparison]\label{lem:order}
+Fix \(1/2<\beta<1\), and one admissible \(d\) for which
+\(B_{q,d}(x)\le B_q(x)\) for every real \(\beta<x<1\). Then \(B_q(z)=B_{q,d}(z)\) throughout \(\operatorname{Re}z>\beta\).
+\end{lemma}
+\begin{proof}
+Use the transform \(\int_0^\infty R_{d,q}(e^v)e^{(1-z)v}\,dv\), initially for \(\operatorname{Re}z>1\). For \(\operatorname{Re}z>1\) the single-term integral is
+\[
+ \int_{\log n}^{\infty}(n^{-1}-e^{-v})e^{(1-z)v}\,dv
+ = n^{-z}\left(\frac1{z-1}-\frac1z\right)
+ =\frac{n^{-z}}{z(z-1)}.
+\]
+The exchange with the prime-power sum is absolutely convergent:
+at \(s=\operatorname{Re}z>1\) the majorant is a constant depending
+on \(s\) times \(\sum_{n\ge2}(\log n)n^{-s}\). After subtraction of the transforms of the two centering terms one obtains
+\[
+                  \frac{G_{d,q}(z)}{z(z-1)}
+                    -\frac{\operatorname{Re}G_{d,q}(1)}{z-1}.
+\]
+The character sum is stable under conjugation, so \(G_{d,q}(1)\) is real and the singularity at one is removable. For \(\operatorname{Re}z>1\), expand \(-L'/L\) into its absolutely convergent prime-power series. Orthogonality on \(1\bmod q\) gives the difference of the twisted and base logarithmic derivatives, in that order. The prime \(d\) is coprime to \(q\), so every twist is nonprincipal and exactly one base character is principal. Replacing its \(L\) by \(L_0=(z-1)L\) subtracts \(1/(z-1)\) from the sum of differences. Together with the prescribed centering this gives exactly
+\[
+ G_{d,q}(z)=\frac1{\varphi(q)}
+ \left(\sum_{\xi\bmod q}
+ \left[\frac{L_0'}{L_0}(z,\xi(\cdot/d))
+       -\frac{L_0'}{L_0}(z,\xi)\right]-1\right).
+\]
+The equality extends meromorphically. Its transform therefore has at most simple poles, with residues
+\[
+                 \frac{B_q(z)-B_{q,d}(z)}{\varphi(q) z(1-z)}
+                       \qquad(z\ne1,\ \operatorname{Re}z>0).
+\]
+At every real \(x\in(\beta,1)\) the displayed residue is nonnegative. To the right of and at one the entire order sums vanish by classical nonvanishing on the one-line.
+
+By Lemma~\ref{lem:exp}, \(e^{(\beta-1)v}-R_{d,q}(e^v)\) is eventually nonnegative. Its transform is \(1/(z-\beta)\) minus the preceding transform. A nonnegative Laplace integral has a singularity at its real abscissa of convergence if that abscissa is finite. In the present half-plane every possible singularity there is a simple pole. Approaching that pole from the right, the transform of the nonnegative tail can diverge only to \(+\infty\), whereas its residue at a real point \(x>\beta\) is the negative of the nonnegative residue just computed. The integral over the initial bounded interval is entire. Thus its abscissa cannot lie to the right of \(\beta\), and the transform is holomorphic on \(\operatorname{Re}z>\beta\). The residues vanish there, giving the assertion. Section~\ref{app:orders} gives the positivity argument at the abscissa and explains which ordinates the common-prime selector must cover.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nonvanishing}]
+Fix any \(N\ge1\), any character \(\chi\bmod N\), and any \(\rho\) with \(\operatorname{Re}\rho>1/2\) and \((\chi\ne1\ \text{or}\ \rho\ne1)\). Absolute convergence of the Euler product gives nonvanishing for \(\operatorname{Re}\rho>1\). On \(\operatorname{Re}\rho=1\) use classical one-line nonvanishing; when \(\rho=1\) the disjunction restricts this application to nonprincipal characters. It remains to consider \(1/2<\operatorname{Re}\rho<1\). Choose \(1/2<\beta<\operatorname{Re}\rho\) and \(q=\operatorname{lcm}(18480,N)\). Apply the common-prime construction of Section~\ref{sec:jacobi-selector} on this modulus with \(1/2<\sigma<\beta,\ H=|\operatorname{Im}\rho|\). For the surviving prime, \(B_{q,d}(\rho)=0\) and \(B_{q,d}(x)=0\le B_q(x)\) on the required real interval. Lemma~\ref{lem:order} implies \(B_q(\rho)=0\). If \(L(\rho,\chi)=0\), its lift to modulus \(q\) still vanishes: enlarging the modulus multiplies by finitely many Euler factors. Since \(\rho\ne1\), this gives a base character of positive entire order at \(\rho\), contradicting \(B_q(\rho)=0\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:grh}]
+Fix \(N\ge1\) and any character \(\chi\bmod N\). Let \(0<\operatorname{Re}s<1\) and \(L(s,\chi)=0\). Write \(\psi\) for its primitive inducing character. Each additional Euler factor has the form \(1-\psi(p)p^{-s}\), with \(|\psi(p)p^{-s}|\le p^{-\operatorname{Re}s}<1\), so \(L(s,\psi)=0\). We use the primitive functional equation in the usual normalization \cite[ch.~9]{davenport}. The conductor power and the gamma factor of the completed function are finite and nonzero in this strip. Its functional equation therefore gives \(L(1-s,\bar\psi)=0\): complex conjugation is on the character when the variable is \(1-s\). Theorem~\ref{thm:nonvanishing} at these two points gives \(\operatorname{Re}s\le1/2\) and \(1-\operatorname{Re}s\le1/2\); neither application concerns the pole pair. This proves equality.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rh}]
+Suppose \(\zeta(s)=0\), \(s\ne1\), and \(s\) is none of the negative even integers. Since \(\zeta(0)=-1/2\), also \(s\ne0\). Apply Theorem~\ref{thm:nonvanishing} at modulus one to obtain \(\operatorname{Re}s\le1/2\). The factor \(\pi^{-s/2}\Gamma(s/2)\) has no pole at \(s\) by the exclusions. The completed zeta function consequently vanishes at \(s\), and by symmetry at \(1-s\). The latter point has real part at least \(1/2\) and differs from one because \(s\ne0\); its gamma factor is finite and nonzero. Hence \(\zeta(1-s)=0\). A second application at modulus one yields \(1-\operatorname{Re}s\le1/2\).
+\end{proof}
+
+\section{The real abscissa and the ordinates tested by the selector}\label{app:orders}
+The determinant calculation in Section~\ref{app:calcs} bounds a signed remainder on the real axis. Lemma~\ref{lem:exp} absorbs its fixed prefactor for each fixed modulus, auxiliary prime and \(\beta>1/2\). This makes the difference between the exponential majorant and the remainder eventually nonnegative. The following argument explains why such a one-sided estimate constrains complex zeros.
+Let \(H(v)\ge0\) for \(v\ge v_0\ge0\), and suppose
+\(F(s)=\int_{v_0}^\infty H(v)e^{(1-s)v}\,dv\) has finite abscissa of convergence \(a\). If \(F\) extended analytically through the real point \(a\), it would be analytic on a disk of radius \(r>0\) centered at \(a\). Take \(b=a+r/4\). The disk of radius \(r/2\) centered at \(b\) lies in this domain. Differentiating the convergent integral at \(b\) is justified for each order by exponential domination at any real point strictly between \(a\) and \(b\). For \(r/4<t<r/2\), its Taylor expansion at \(b\) then gives
+\[
+   F(b-t)=\sum_{j\ge0}\int_{v_0}^\infty
+             H(v)e^{(1-b)v}\frac{(tv)^j}{j!}\,dv
+         =\int_{v_0}^\infty H(v)e^{(1-b+t)v}\,dv .
+\]
+The interchange uses monotone convergence; all terms are nonnegative. This would give convergence at \(b-t<a\), a contradiction. Thus \(a\) is singular. If the continuation has only simple poles in a right half-plane containing \(a\), the singularity at \(a\) must be a pole with positive residue. This is precisely the one-sided form of Landau's principle used in Lemma~\ref{lem:order}.
+
+For the application, fix a prospective zero \(\rho\) with \(1/2<\operatorname{Re}\rho<1\). The choices \(1/2<\sigma<\beta<\operatorname{Re}\rho\) and \(H=|\operatorname{Im}\rho|\) put both \(\rho\) and the whole real interval \((\beta,1)\) in the rectangle tested in Section~\ref{sec:jacobi-selector}. This includes a real zero, for which \(H=0\). A single surviving prime makes the twisted order sum zero on both sets. Its vanishing on the real interval supplies the sign required in Lemma~\ref{lem:order}; its vanishing at \(\rho\) then forces the base order sum there to be zero. All summands of that base sum are nonnegative. A zero of even one base character contradicts this conclusion. The two functional-equation arguments in Section~\ref{sec:zeros} use this result only where the relevant Euler and gamma factors are nonzero.

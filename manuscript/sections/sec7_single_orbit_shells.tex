@@ -1,0 +1,97 @@
+\section{From one orbit to a common denominator cover}
+\label{sec:priced-cover}
+
+\subsection*{A finite cover for the filling}
+Return to the arithmetic meaning of \(N\) from Section~\ref{sec:seesaw-parameters}. For each admissible filling one requires a finite, conjugation-stable set \(T\) of finite places of \(E\). Both each entry element and its inverse must be integral off \(T\). The inverse level idele at \(M\), the lattice basis together with its inverse, and \(1/N\) must likewise be integral off \(T\) in their respective spaces. On the local product over \(T\) one chooses an integral-place structure and compatible filling data, of index size \(k-(6\varrho+13)\) and floor parameter \(3\varrho+6\). Write \(K_T\) for the integral group, \(C_T\) for the congruence subgroup, \(\mu_T\) for the specified group measure and \(\mathcal I_T\) for its mass integral. The required price of this one cover is
+\[
+         \mathcal I_T(K_T)\le
+               \mu_T(K_T)\mu_T(C_T)(1+b^{-6}).
+\]
+The cover depends on the datum. Every \(w\mid N\) belongs to \(T\); it has \(q_w=N\), differs from its conjugate, and lies outside the selected places and their conjugates. In particular the compulsory place over \(N\) is present even though the prime-selection argument has already finished.
+
+
+\subsection*{Disintegration of the full and compact masses}
+
+Fix a finite conjugation-stable set \(T\) on which the inverse level idele is integral off \(T\), and compatible filling data \(F\). Partition \(T\) into its distinct orbits \(\mathcal U=\{\{w,\bar w\}:w\in T\}\). A fixed place occurs once. On each orbit choose compatible place data \(F_U\). Write \(\mu,\mu_U\) for their respective Haar measures. We use the measured-rectangle disintegration of Lemma~\ref{lem:haarbox}. Under the isomorphism \(G_T\cong\prod_U G_U\), integral groups correspond and the local phases multiply. The second assertion uses the restrictions of both the additive character and the level unit of the same filling.
+
+\begin{lemma}[Factorization on measurable boxes]\label{lem:haarbox}
+Write \(a_U(x)=\int_{K_U}\chi_U(yxy^{-1})\,d\mu_U(y)\) and use the analogous definition for \(a_T\). There is a constant \(t>0\), independent of all sets \(B_U\), such that for measurable \(B_U\subseteq G_U\),
+\[
+ \int_{\prod_U B_U}|a_T(x)|^2\,d\mu(x)
+     =t^3\prod_U\int_{B_U}|a_U(x_U)|^2\,d\mu_U(x_U).
+\]
+\end{lemma}
+\begin{proof}
+The pushforward of \(\mu\) is right invariant on the product group, as follows by lifting right translation to \(G_T\). The product of the \(\mu_U\) is a Haar measure there. Haar uniqueness gives \(t\); testing on a nonempty compact open subgroup shows it is finite and positive. On \(\prod K_U\) the character is bounded and the domain has finite measure. The ordinary product integral of the phase is therefore \(a_T(x)=t\prod_U a_U(x_U)\). Each \(a_U\) is measurable by integration of a continuous kernel over a compact subgroup. Taking the squared modulus contributes \(t^2\); transporting the outer measure contributes the last factor \(t\). Tonelli applies to the nonnegative product, including the box in which all \(B_U=G_U\).
+\end{proof}
+
+\begin{corollary}[Comparison with the compact box]\label{cor:box}
+If the full integral on each \(G_U\) is at most \(c_U\) times its integral on \(K_U\), then the full integral on \(G_T\) is at most \(\prod_U c_U\) times its integral on \(K_T\).
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:haarbox} once with \(B_U=G_U\) and once with \(B_U=K_U\). Multiply the local inequalities, whose terms are nonnegative, and use the same \(t^3\) in both identities. No division by a local integral is required.
+\end{proof}
+
+\begin{proposition}[A simultaneous system of local prices]\label{prop:prices}
+On each arithmetic datum there are prices \(c_U\ge1\) satisfying Corollary~\ref{cor:box} with
+\[
+                  \log\prod_Uc_U\le(1000b^{100})^{-1}.
+\]
+\end{proposition}
+\begin{proof}
+Choose one \(w_U\) from each orbit. If \(U\) contains a selected place at either level, the selected-pair support theorem identifies the full \(K_U\)-mass with its compact contribution. Set \(c_U=1\). This assertion concerns the integral group; the relative estimate of Proposition~\ref{prop:fixer} will be used when an actual frame is fixed. At every other orbit take \(c_U=1+b^{-101}p(w_U)^{-2}\). The rank reserve on the datum is \(b^{10}\le2^\varrho\), so Theorem~\ref{thm:measured-orbit} applies, including at the compulsory unselected primes above \(N\). Corollary~\ref{cor:orbit-product} gives the logarithmic bound now that every orbit has been counted precisely once.
+\end{proof}
+
+\begin{theorem}[A single priced cover for each datum]\label{thm:priced}
+For every arithmetic datum of Section~\ref{sec:seesaw-parameters} there exists a finite star-stable \(T\) carrying an integral model for the filling and satisfying Definition~\ref{def:intro-price}. The choice is valid for all subsequent frame and rank tests.
+\end{theorem}
+\begin{proof}
+First choose a common denominator set for the finite entry set and its inverses, the lattice basis and its inverse, the inverse level idele, and \(1/N\). For every nonzero field coefficient only finitely many finite valuations are negative. Union the corresponding supports, add their conjugates, and take the compatible integral-place and filling data on the resulting \(T\). The local identification at selected orbits uses the same foundation lattice and its level; adjoining places does not authorize a change of frame.
+
+Put \(V=\mu(K_T)\mu(C_T)\), \(C=\int_{K_T}|a_T|^2\,d\mu\), and \(J=\int_{G_T\setminus K_T}|a_T|^2\,d\mu\).
+The compact comparison for the arithmetic filling gives
+\[
+ C\le V(1+c_0 b^{-6}),\qquad c_0=500001/1000000.
+\]
+To verify the coefficient, let \(\bar\chi\) denote the
+full conjugacy mean of the reduced test on the finite residue
+group, with probability measure on the conjugators. Each residue
+fibre for the outer integral has mass \(\mu(C_T)\), and the
+inner integral on that fibre is \(\mu(K_T)\bar\chi(s)\). Thus
+\[
+ C=V\,\mu(K_T)\sum_s|\bar\chi(s)|^2.
+\]
+For each level prime the squared counting norm is at most
+\((1+4p_i^{-k-1})^f\le1+b^{-36}\). Indeed the local full-group
+mean is the orthogonal projection of the mirabolic mean of
+Section~\ref{sec:krylov-pairs}, and its squared norm is at most
+\(\prod_{j=k+1}^{r-1}(1-p_i^{-j})^{-1}\). The two primes
+have product reduction group and product character, so their
+squared norms multiply. In the integral position box the
+Haar upper bound for \(K_T\) is \(1+2^{-(\varrho+1)}\).
+The rank reserve \(2^\varrho\ge b^{10}\) bounds this by
+\(1+b^{-6}/2\). Writing \(t=b^{-6}\) and \(s=b^{-36}\)
+gives \(s\le10^{-9}t,\ t\le1\); hence
+\[
+ (1+t/2)(1+s)^2
+ \le (1+t/2)(1+3s)
+ \le 1+t/2+(9/2)10^{-9}t
+ \le 1+c_0t .
+\]
+This accounts separately for the extra integral-group volume
+and both finite counting norms. Since \(K_T,C_T\) are compact, \(C\) is finite. With \(g=\prod_U c_U\), Corollary~\ref{cor:box} yields \(C+J\le Cg\), hence \(J\le C(g-1)\).
+By Section~\ref{sec:euler-supply},
+\[
+ J\le V(1+c_0b^{-6})(g-1)
+     \le V\frac{100020001}{10^{11}}\,b^{-100}.
+\]
+To see precisely what the sieve uses, combine the estimates before substituting the local prices. With the compact upper bound above, the product comparison gives \eqref{eq:goal-cover} as soon as
+\begin{equation}\label{eq:cover-room}
+ (1+c_0b^{-6})(g-1)\le (1-c_0)b^{-6}.
+\end{equation}
+The right side is the remaining allowance in units of \(V\). Our upper bound on the left, in units of \(b^{-6}\), is
+\(\bigl(100020001/10^{11}\bigr)b^{-94}<0.499999=1-c_0\), since \(b\ge1000\).
+Thus \(C+J\le V(1+b^{-6})\) for this very filling. Neither \(g\) nor the compact estimate needs to attain its upper bound.
+
+The single-orbit factor \(1+b^{-101}p(w)^{-2}\) and the summed logarithmic allowance \((1000b^{100})^{-1}\) are sufficient choices for \eqref{eq:cover-room}. The proof of Theorem~\ref{thm:priced} uses the displayed logarithmic allowance throughout. The relative estimate for a marked frame is subsequently applied to the same cover and carries its own subgroup index.
+\end{proof}
