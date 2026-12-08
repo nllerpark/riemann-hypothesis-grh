@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GRH External CI Verification Certification Report",
+  "type": "object",
+  "required": [
+    "schema",
+    "certified",
+    "certified_utc",
+    "workflow_run_id",
+    "workflow_run_url",
+    "ci_infrastructure_commit",
+    "math_source_freeze",
+    "toolchain_and_dependencies",
+    "external_runner_environment",
+    "verified_theorems",
+    "dependency_closure",
+    "kernel_checkers",
+    "durations_seconds",
+    "artifact_digests",
+    "disclaimer"
+  ],
+  "properties": {
+    "schema": { "const": "grh-external-certification-report/v1" },
+    "certified": { "const": true },
+    "certified_utc": { "type": "string", "format": "date-time" },
+    "workflow_run_id": { "type": "string" },
+    "workflow_run_url": { "type": "string", "format": "uri" },
+    "ci_infrastructure_commit": { "type": "string", "minLength": 7 },
+    "math_source_freeze": {
+      "type": "object",
+      "required": ["status", "checked_input_count", "math_lean_file_count", "math_source_tree_sha256", "frozen_inputs_tree_sha256", "input_list_sha256"],
+      "properties": {
+        "status": { "const": "pass" },
+        "checked_input_count": { "const": 1261 },
+        "math_lean_file_count": { "const": 1250 },
+        "math_source_tree_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "frozen_inputs_tree_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "input_list_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "toolchain_and_dependencies": {
+      "type": "object",
+      "required": ["lean_toolchain", "lean_version", "mathlib_rev", "lockfile_sha256", "upstream_mathlib_cache_used"]
+    },
+    "external_runner_environment": {
+      "type": "object",
+      "required": ["runner_os", "runner_arch", "runner_environment", "stage1_origin_run_id", "stage1_origin_job_id"]
+    },
+    "verified_theorems": {
+      "type": "object",
+      "required": ["verified_roots", "axioms_by_root"]
+    },
+    "dependency_closure": {
+      "type": "object",
+      "required": ["proof_source_files", "proof_source_lines", "local_module_declarations", "local_reachable", "transitive_declarations", "axioms", "graph_sha256"],
+      "properties": {
+        "axioms": {
+          "type": "array",
+          "items": { "enum": ["Classical.choice", "Quot.sound", "propext"] }
+        }
+      }
+    },
+    "kernel_checkers": {
+      "type": "object",
+      "required": ["leanchecker", "con_ron"]
+    },
+    "durations_seconds": {
+      "type": "object",
+      "required": ["stage_1_lib_build", "stage_2_grh_build", "stage_2_leanchecker"]
+    },
+    "artifact_digests": {
+      "type": "object",
+      "required": ["stage_1_lib_archive_sha256", "stage_1_lib_archive_bytes"]
+    },
+    "disclaimer": { "type": "string" }
+  }
+}
