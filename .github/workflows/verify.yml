@@ -1,8 +1,5 @@
 name: Lean Build, Statement & Axiom Audit
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
     inputs:
       resume_stage1_run_id:
@@ -15,6 +12,10 @@ on:
         required: false
         default: ""
         type: string
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
