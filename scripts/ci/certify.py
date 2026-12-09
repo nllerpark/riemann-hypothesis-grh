@@ -136,10 +136,10 @@ def parse_con_ron(
         accepted == EXPECTED_CON_RON_DECLARATIONS,
         f"Unexpected con-ron accepted_declarations: {accepted} (expected exact {EXPECTED_CON_RON_DECLARATIONS})",
     )
-    expected_marker = f"accepted {EXPECTED_CON_RON_DECLARATIONS:,} declarations (--verified)"
+    accepted_m = re.search(r"accepted ([0-9,]+) declarations \(\-\-verified\)", con_ron_log)
     require(
-        expected_marker in con_ron_log,
-        f"con-ron.log missing exact acceptance marker: {expected_marker}",
+        accepted_m is not None and int(accepted_m.group(1).replace(",", "")) == EXPECTED_CON_RON_DECLARATIONS,
+        f"con-ron.log missing exact acceptance marker for {EXPECTED_CON_RON_DECLARATIONS} declarations (--verified)",
     )
     export_sha256 = replay.get("export_sha256")
     export_bytes = replay.get("export_bytes", 0)
@@ -180,6 +180,7 @@ def main() -> None:
     parser.add_argument("--require-con-ron", action="store_true")
     parser.add_argument("--resume-stage1-run-id", default="")
     parser.add_argument("--resume-stage2-run-id", default="")
+    parser.add_argument("--resume-receipts-run-id", default="")
     parser.add_argument("--out-json", type=Path, required=True)
     parser.add_argument("--out-md", type=Path, required=True)
     args = parser.parse_args()
@@ -194,10 +195,16 @@ def main() -> None:
         require(args.stage2_result in ("success", "skipped"), f"Stage 2 invalid state: {args.stage2_result}")
     else:
         require(args.stage2_result == "success", f"Stage 2 did not succeed: {args.stage2_result}")
-    require(args.stage3_result == "success", f"Stage 3 audits did not succeed: {args.stage3_result}")
-    require(args.stage4_result == "success", f"Stage 4 leanchecker did not succeed: {args.stage4_result}")
-    if args.require_con_ron:
-        require(args.con_ron_result == "success", f"Independent con-ron replay did not succeed: {args.con_ron_result}")
+    if args.resume_receipts_run_id:
+        require(args.stage3_result in ("success", "skipped"), f"Stage 3 invalid state: {args.stage3_result}")
+        require(args.stage4_result in ("success", "skipped"), f"Stage 4 invalid state: {args.stage4_result}")
+        if args.require_con_ron:
+            require(args.con_ron_result in ("success", "skipped"), f"con-ron invalid state: {args.con_ron_result}")
+    else:
+        require(args.stage3_result == "success", f"Stage 3 audits did not succeed: {args.stage3_result}")
+        require(args.stage4_result == "success", f"Stage 4 leanchecker did not succeed: {args.stage4_result}")
+        if args.require_con_ron:
+            require(args.con_ron_result == "success", f"Independent con-ron replay did not succeed: {args.con_ron_result}")
 
     ad = args.artifacts_dir
     source_integrity = load_json(ad / "preflight-receipts/source-integrity.json")
@@ -287,6 +294,7 @@ def main() -> None:
             "stage2_origin_job_id": stage2_prov["job_id"],
             "resumed_stage1_run_id": args.resume_stage1_run_id or None,
             "resumed_stage2_run_id": args.resume_stage2_run_id or None,
+            "resumed_receipts_run_id": args.resume_receipts_run_id or None,
         },
         "verified_theorems": theorems_info,
         "dependency_closure": {

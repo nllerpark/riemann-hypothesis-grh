@@ -10,6 +10,11 @@ on:
         description: "Required: verified GitHub Actions run ID providing Stage 2 (GRH delta) artifact"
         required: true
         type: string
+      resume_receipts_run_id:
+        description: "Optional: verified kernel-replay run ID providing stage-3, stage-4, and con-ron receipts for receipt-only certification"
+        required: false
+        default: ""
+        type: string
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -49,6 +54,7 @@ jobs:
   stage-3-audits:
     name: Stage 1 — Statements, Axioms, Transitive Closure & Provenance
     needs: [preflight]
+    if: ${{ inputs.resume_receipts_run_id == '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -165,6 +171,7 @@ jobs:
   stage-4-leanchecker:
     name: Stage 2 — Independent leanchecker Kernel Replay (3 endpoint modules)
     needs: [preflight]
+    if: ${{ inputs.resume_receipts_run_id == '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -270,6 +277,7 @@ jobs:
   con-ron-replay:
     name: Stage 3 — Independent con-ron (--verified) Rust Kernel Replay
     needs: [preflight]
+    if: ${{ inputs.resume_receipts_run_id == '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     steps:
@@ -431,11 +439,41 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.12"
-      - name: Download all verification receipt artifacts
+      - name: Download preflight receipts (current run)
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: preflight-receipts
+          path: .verification/downloaded/preflight-receipts
+      - name: Download all verification receipt artifacts (current run)
+        if: ${{ inputs.resume_receipts_run_id == '' }}
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           path: .verification/downloaded
           pattern: "*-receipts"
+      - name: Download verified Stage 3 audit receipts (cross-run)
+        if: ${{ inputs.resume_receipts_run_id != '' }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage-3-receipts
+          path: .verification/downloaded/stage-3-receipts
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.resume_receipts_run_id }}
+      - name: Download verified Stage 4 leanchecker receipts (cross-run)
+        if: ${{ inputs.resume_receipts_run_id != '' }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage-4-receipts
+          path: .verification/downloaded/stage-4-receipts
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.resume_receipts_run_id }}
+      - name: Download verified con-ron receipts (cross-run)
+        if: ${{ inputs.resume_receipts_run_id != '' }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: con-ron-receipts
+          path: .verification/downloaded/con-ron-receipts
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.resume_receipts_run_id }}
       - name: Run fail-closed certification (requiring both leanchecker and con-ron --verified)
         shell: bash
         run: |
@@ -451,6 +489,7 @@ jobs:
             --require-con-ron \
             --resume-stage1-run-id "${{ inputs.resume_stage1_run_id }}" \
             --resume-stage2-run-id "${{ inputs.resume_stage2_run_id }}" \
+            --resume-receipts-run-id "${{ inputs.resume_receipts_run_id }}" \
             --out-json .verification/certification/certification-report.json \
             --out-md .verification/certification/CERTIFICATION_REPORT.md
           cat .verification/certification/CERTIFICATION_REPORT.md >> "$GITHUB_STEP_SUMMARY"
