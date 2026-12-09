@@ -1,0 +1,173 @@
+name: Diagnostic con-ron (--verified) Replay
+on:
+  workflow_dispatch:
+    inputs:
+      resume_stage1_run_id:
+        description: "Verified GitHub Actions run ID providing Stage 1 (Lib) artifact"
+        required: true
+        default: "48072144842"
+        type: string
+      resume_stage2_run_id:
+        description: "Verified GitHub Actions run ID providing Stage 2 (GRH delta) artifact"
+        required: true
+        default: "48145220534"
+        type: string
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  con-ron-diagnostic:
+    name: Stage 3 Diagnostic — con-ron (--verified --jobs=2 --progress=1000)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Reclaim unused runner SDKs for export + swap headroom
+        if: runner.environment == 'github-hosted'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo rm -rf -- \
+            /usr/local/lib/android/sdk \
+            /usr/share/dotnet \
+            /opt/ghc \
+            /usr/local/.ghcup \
+            /opt/hostedtoolcache/CodeQL \
+            /usr/local/share/boost
+          command -v zstd >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq zstd)
+          df -h
+      - name: Verify frozen mathematical sources and distribution integrity
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .verification/diag
+          python3 scripts/ci/check_source_freeze.py --out .verification/diag/source-integrity.json
+          python3 verification/audit.py integrity
+          python3 verification/check_release_evidence.py
+      - name: Download verified Stage 1 artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage-1-lib-artifact
+          path: .verification/stage-1-artifact
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.resume_stage1_run_id }}
+      - name: Download verified Stage 2 artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage-2-grh-artifact
+          path: .verification/stage-2-artifact
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.resume_stage2_run_id }}
+      - name: Install elan and pinned Lean 4.35.0 toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.2.4/elan-x86_64-unknown-linux-gnu.tar.gz -o "$tmp/elan.tgz"
+          echo "42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63  $tmp/elan.tgz" | sha256sum -c -
+          tar -xzf "$tmp/elan.tgz" -C "$tmp"
+          "$tmp/elan-init" -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Cache official upstream Mathlib dependencies
+        uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809
+        with:
+          path: .lake/packages
+          key: mathlib-deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+      - name: Restore artifacts, configure swap, and run diagnostic con-ron (--verified --jobs=2 --progress=1000)
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset LEAN_PATH LEAN_SRC_PATH LEAN_SYSROOT
+          mkdir -p .verification/diag
+          if [[ ! -e .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then
+            lake exe cache get
+          fi
+          prefix=$(lean --print-prefix)
+          for program in lean leanchecker leanexport con-ron leanc; do
+            test -x "$prefix/bin/$program"
+          done
+          python3 verification/audit.py environment
+          cp .verification/environment.json .verification/diag/environment.json
+
+          test ! -e .lake/build
+          python3 scripts/ci/provenance.py verify-and-unpack \
+            --source-integrity .verification/diag/source-integrity.json \
+            --archive .verification/stage-1-artifact/stage-1-lib-build.tar.zst \
+            --provenance .verification/stage-1-artifact/stage-1-provenance.json \
+            --expected-run-id "${{ inputs.resume_stage1_run_id }}"
+          python3 scripts/ci/provenance.py verify-and-unpack \
+            --source-integrity .verification/diag/source-integrity.json \
+            --archive .verification/stage-2-artifact/stage-2-grh-build.tar.zst \
+            --provenance .verification/stage-2-artifact/stage-2-provenance.json \
+            --expected-run-id "${{ inputs.resume_stage2_run_id }}" \
+            --parent-provenance .verification/stage-1-artifact/stage-1-provenance.json
+          cp .verification/stage-1-artifact/stage-1-provenance.json .verification/diag/consumed-stage-1-provenance.json
+          cp .verification/stage-2-artifact/stage-2-provenance.json .verification/diag/consumed-stage-2-provenance.json
+
+          rm -f .verification/stage-1-artifact/stage-1-lib-build.tar.zst \
+                .verification/stage-2-artifact/stage-2-grh-build.tar.zst
+
+          echo "=== Disk & Memory After Dependency + Artifact Restore ==="
+          df -h
+          findmnt -o TARGET,SOURCE,FSTYPE,AVAIL / /mnt 2>/dev/null || true
+          free -h
+
+          avail_kb=$(df -Pk . | awk 'NR==2 {print $4}')
+          swap_mb=$(free -m | awk '/^Swap:/ {print $2}')
+          if [ "$swap_mb" -lt 12288 ]; then
+            swap_path="/mnt/ci-swapfile"
+            [ -d /mnt ] || swap_path="/tmp/ci-swapfile"
+            if [ "$avail_kb" -ge 27262976 ]; then
+              swap_gb=16
+            elif [ "$avail_kb" -ge 20971520 ]; then
+              swap_gb=12
+            else
+              echo "ERROR: Insufficient free disk (${avail_kb} KiB) for swapfile + 4.26 GiB export." >&2
+              exit 1
+            fi
+            sudo fallocate -l "${swap_gb}G" "$swap_path"
+            sudo chmod 600 "$swap_path"
+            sudo mkswap "$swap_path"
+            sudo swapon "$swap_path"
+          fi
+
+          echo "=== Disk & Memory After Swap Allocation ==="
+          df -h
+          free -h
+          post_swap_kb=$(df -Pk . | awk 'NR==2 {print $4}')
+          if [ "$post_swap_kb" -lt 8388608 ]; then
+            echo "ERROR: Less than 8 GiB free disk (${post_swap_kb} KiB) remaining for 4.26 GiB export." >&2
+            exit 1
+          fi
+
+          lake env python3 scripts/ci/con_ron_diagnostic.py \
+            --jobs 2 \
+            --progress 1000 \
+            --interval 30 \
+            --out-dir .verification/diag
+
+          echo "=== Disk & Memory After Diagnostic Replay ==="
+          df -h
+          free -h
+
+          python3 verification/audit.py integrity
+          python3 scripts/ci/check_source_freeze.py --out .verification/diag/post-replay-source-integrity.json
+      - name: Upload diagnostic logs and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: con-ron-diagnostic-receipts
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 90
+          path: .verification/diag/
