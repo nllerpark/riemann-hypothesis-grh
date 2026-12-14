@@ -6,7 +6,8 @@ This repository contains:
 1. Mathematical manuscript and original Lean 4 contributions by
    Park Junhu (Seoul National University):
    - Park Junhu’s original software contributions (in `OrbitalMasses/`,
-     `src/Portfolio/`, `src/UnifiedHodgeheg/`, `verification/`) are licensed
+     `src/Portfolio/`, `src/UnifiedHodgeheg/`,
+     `src/New/Congruences/FontaineLaffaille/`, `verification/`) are licensed
      under the Apache License, Version 2.0 (see LICENSE).
    - The manuscript (`manuscript/`) is Copyright (c) 2026 Park Junhu,
      All Rights Reserved.

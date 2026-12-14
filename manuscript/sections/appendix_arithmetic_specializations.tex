@@ -67,7 +67,9 @@ Suppose \(u_h\ge0\), \(\sum_{h\ge0}u_h\le B_0\), and fix \(\delta,\rho>0\). Choo
 
 
 \subsection*{One character for all the tests}
-The representation tests have two parts: for every joint Hecke eigensystem in the good space on \(W_m\) take the main summand of each of its \(m\) untwisted descents, and adjoin the rank-one main summands at the critical pairs. Finiteness follows by simultaneous diagonalization on the finite-dimensional space. Alongside the representation tests put a separate special-value test for each ramified critical pair \((\nu,z)\) and sign \(\delta=\pm1\). Here \(\nu\) has weight \(-c\), \(1\le z\le t\), \(z\le c\le 4b\), and its tame part is nontrivial precisely at the chosen places. In the ratio \(R_{\nu,z,\delta}(\xi)\) of the two absolute critical values one omits the chosen primes and their conjugates in both values, and the new ramification and its conjugates in the twisted numerator. On the representation side the twisting character is the avatar of \(\xi^{-1}\). The Selmer module has coefficients in the twisted lattice tensored with \(\operatorname{Frac}(O)/O\). Its cocycles are unramified outside the primes over \(\ell p_0p_1\) and the new ramification and its conjugates, satisfy the crystalline cocycle relations over \(\ell\), and vanish on the scalar normalizing element. The latter element acts by a scalar \(\zeta\) with \(\zeta-1\) a unit. The length bound is required over every sufficiently large coefficient ring.
+\phantomsection\label{app:one-character}The representation tests have two parts: for every joint Hecke eigensystem in the good space on \(W_m\) take the main summand of each of its \(m\) untwisted descents, and adjoin the rank-one main summands at the main critical pairs and their index \(j\). Finiteness follows by simultaneous diagonalization of the commuting semisimple operators on the finite-dimensional space. Alongside the representation tests put a separate special-value test for each ramified critical pair \((\nu,z)\) and sign \(\delta=\pm1\). Here \(\nu\) has weight \(-c\), \(1\le z\le t\), \(z\le c\le 4b\), and its tame part is nontrivial precisely at the chosen places. In the ratio \(R_{\nu,z,\delta}(\xi)\) of the two absolute critical values one omits the chosen primes and their conjugates in both values, and the new ramification and its conjugates in the twisted numerator. On the representation side the twisting character is the avatar of \(\xi^{-1}\). The Selmer module has coefficients in the twisted lattice tensored with \(\operatorname{Frac}(O)/O\). Its cocycles are unramified outside the primes over \(\ell p_0p_1\) and the new ramification and its conjugates, satisfy the crystalline cocycle relations over \(\ell\), and vanish on the scalar normalizing element \(\gamma_*\) of the row, described next. It acts by a scalar \(\zeta\). The length bound is required over every sufficiently large coefficient ring.
+
+Here is the scalar normalizing element. A chosen place \(w\) over \(p_i\) has residue field \(\mathbb F_{p_i}\), since \(p_i\) splits completely in \(E\) (page~\pageref{app:residue-fields}), and \(q_2^2\mid p_i-1\) (Section~\ref{sec:seesaw-parameters}). Write \(\omega_w\) for the \(q_2\)-th power of a fixed character of \(\mathbb F_{p_i}^\times\) of order \(q_2^2\); thus \(\omega_w\) has order exactly \(q_2\). At \(w\) the untwisted character of index \(j\), \(1\le j\le m\), and a main critical pair of index \(j\) have tame part \(\omega_w^j\). The twist is unramified at \(w\), since its auxiliary primes avoid \(S_0\). Fix \(p_i\ne\ell\), put \(q=p_i\), and take a chosen place \(w\) over \(p_i\) whose label is primitive, or is \(X-1\) for a rank-one row; a good tuple has a primitive entry (Section~\ref{app:pairs}). Identify the roots of unity of order prime to \(q\) with \(\overline{\mathbb F}_q^\times\). A tame inertia generator \(g_w\) at \(w\) is annihilated on the row by the type polynomial whose roots are the label roots times \(\omega_w^{-j}(g_w)\) (Section~\ref{par:actual-local-cup}). For a primitive label the rank is \(r\), and these roots are \(\eta^{q^a}\), \(0\le a<r\), where \(\eta\) generates \(\mathbb F_{q^r}^\times\): a generator times an element of the subgroup of order \(q_2\) is again a generator, since every prime divisor of \(q^r-1\) divides \((q^r-1)/q_2\). With \(e_q=(q^r-1)/(q-1)\), each root has \(e_q\)-th power the norm \(y=\eta^{e_q}\), of order \(q-1\). So \(X^{e_q}-y\), a multiple of the type polynomial, annihilates \(g_w\), and \(y^{t'}=1\) forces \(q_2^2\mid q-1\mid t'\). For the label \(X-1\) the rank is one, \(e_q=1\), and \(g_w\) acts by \(y=\omega_w^{-j}(g_w)\); then \(y^{t'}=1\) forces \(q_2\mid jt'\). Put \(\gamma_*=g_w^{e_q}\) and \(\zeta=y\). This is an inertia element at a chosen prime away from \(\ell\), trivial under the twist and the cyclotomic character, so it acts by \(\zeta\) on the twisted lattice too. In both cases \(\zeta^{\ell^at}\ne1\) for \(a\ge0\) and \(1\le t\le4r+2\), for otherwise \(q_2\mid j\ell^at\). Indeed one of \(p=2,5\) differs from \(\ell\), and \(p^s\mid q_2\) as \(18480\mid q_0\). But \(0<jt\le m(4r+2)\le14m^{11}<m^{22}=2^s\le p^s\), since \(r\le3x^5\le3m^{10}\) and \(2^s=m^{22}\) (Section~\ref{sec:seesaw-parameters}). So \(\zeta^{\ell^at}\) has order \(\ell^un'\) with \(n'>1\) prime to \(\ell\). The product of \(1-\theta\) over the \(n'\)-th roots of unity \(\theta\ne1\) is \(n'\), a unit. Hence \(1-\zeta^{\ell^{a+u}t}\) is a unit, and it is a multiple of \(1-\zeta^{\ell^at}\). Thus \(\zeta^{\ell^at}-1\) is a unit for all \(a\ge0\) and \(1\le t\le4r+2\); in particular \(\zeta-1\) and \(\zeta^2-1\) are units.
 
 Put \(c_0=(4f+3)r v_\ell(G_*)\), \(\varepsilon=2^{-\ell}\), and take torsion level \(M_0=c_0+2\) in this paragraph only. For each main summand of rank \(r_i\le r\), the integral Selmer datum \(T_i\) has normalized loss \(\beta_i\le(4f+3)r_i v_\ell(G_*)\). Here is the calculation of the initial loss. Use the stable
 lattice of the realized main summand and let \(u\) denote its action.
@@ -80,12 +82,12 @@ labelled place of residue cardinality \(q=p_j\ne\ell\) with
 the good inertia orbit for this row. Let \(S\) be its tame
 inertia matrix and \(F\) an arithmetic Frobenius, so
 \(FSF^{-1}=S^q\). The defining root test for the good label
-is that the \(r_i\) roots \(\zeta^{q^j}\), \(0\le j<r_i\),
+is that the \(r_i\) roots \(\eta^{q^j}\), \(0\le j<r_i\),
 remain distinct after removing their \(\ell\)-primary parts.
 Thus their differences are units at \(\ell\); the tame
 annihilator gives \(S^{q^{r_i}}=S\). Take \(O\) large enough
-to contain \(\zeta\). On the residue space a nonzero
-\(\bar\zeta\)-eigenvector and its first \(r_i-1\) inverse
+to contain \(\eta\). On the residue space a nonzero
+\(\bar\eta\)-eigenvector and its first \(r_i-1\) inverse
 Frobenius translates give eigenvectors with these distinct
 eigenvalues. They form a basis. The spectral projectors in
 this basis are polynomials in \(\bar S\), by interpolation
@@ -153,7 +155,14 @@ For system indices, \(\beta_i\) denotes the system's base valuation with its old
 
 First consider a Selmer row, put \(D=O/\ell^{M_0}O\), and let
 \(\lambda_u\) be the auxiliary characters with values in
-\(\mathbf Z/\ell^{N_0}\mathbf Z\). For a Galois element \(g\) put
+\(\mathbf Z/\ell^{N_0}\mathbf Z\), constructed with the primes in the
+descent below. Each \(\lambda_u\) comes from the norm-one torus through
+\(y/\bar y\), so it is anticyclotomic: \(\lambda_u(g^{-c})=\lambda_u(g)\)
+for the conjugate inverse \(g^{-c}\) of \(g\). It is ramified only at
+\(u\) and \(\bar u\), and \(\lambda_u(\gamma_u)=1\) for a chosen tame
+generator \(\gamma_u\) at \(u\). Hence \(\lambda_{u'}(\gamma_u)\) is
+\(1\) for \(u'=u\) and \(0\) for \(u'\ne u\), since then
+\(u\notin\{u',\bar u'\}\) as \(J\cap\bar J=\varnothing\). For a Galois element \(g\) put
 \[
  U_X(g)=\prod_{u\in J}(1+X_u)^{[\lambda_u(g)]},
 \]
@@ -191,7 +200,8 @@ where it was chosen.
 To see the effect of releasing the auxiliary ties, first include the
 relations between inertia and Frobenius at \(J\setminus\{P_0\}\) and
 their conjugates. On the line \(X_u=a_uY\), with \(a_{P_0}=1\) and
-the remaining \(a_u\) the slopes for this row, let \(P^0(Y)\) be the
+the remaining \(a_u\) the tie slopes for this row (the first prime
+carries no tie and counts as slope zero in the descent below), let \(P^0(Y)\) be the
 restriction of a tied minor sharp at zero. Its constant coefficient
 has normalized valuation at most \(\beta_i\) by the descent below.
 The additional factors on releasing the ties are
@@ -201,7 +211,12 @@ The additional factors on releasing the ties are
                     \det((1+Y)\rho(g)-1).
 \]
 The inner product counts both entries, including coincidences;
-\(\phi_u^{-c}\) is the conjugate inverse Frobenius. The error of a
+\(\phi_u^{-c}\) is the conjugate inverse Frobenius. For \(g\) in
+\((\phi_u,\phi_u^{-c})\) and \(u'\in J\), the descent below gives
+\([\lambda_{u'}(g)]=1\) for \(u'=P_0\) and \([\lambda_{u'}(g)]=0\)
+otherwise, including \(u'=u\); so \(U_X(g)=1+X_{P_0}\), which is
+\(1+Y\) on the line. It also gives \(\rho(g)\equiv1\bmod\ell^{M_0}\)
+where \(a_u\ne0\). The error of a
 tie maps the untied solution to its failed local relation. Its kernel
 is the tied solution space; the tame Frobenius relation bounds its
 image by the kernels of these local matrices modulo \(\ell^{M_0}\).
@@ -432,9 +447,9 @@ decrease at the detected row and level survives the sum defining the
 integer potential.
 
 Here is why stopping this descent bounds the terminal length.
-Write \(c\) for complex conjugation on the Galois group and
-\(\gamma_*\) for the inertia element acting by the scalar \(\zeta\)
-of the row, with \(\zeta^2-1\) a unit. Let \(H_*\) be the subgroup
+Write \(c\) for complex conjugation on the Galois group, and recall
+the scalar normalizing element \(\gamma_*\) of the row, acting by
+\(\zeta\) (\(\zeta-1\) and \(\zeta^2-1\) are units). Let \(H_*\) be the subgroup
 generated by all commutators with \(\gamma_*\) and with its
 conjugate. Work first at a level \(W=(O/\varpi^h)^{r_i}\) where a
 tied cocycle \(z\) has a unit entry. The cocycle rule at a
@@ -457,7 +472,33 @@ pairing. The new prime may avoid any prescribed finite set: in
 the finite quotients controlling the evaluations, one selects
 Frobenius near \(\gamma_0 h_1\), for \(h_1\in H_*\), where
 \(\gamma_0\) is the tame generator at the first, zero-slope
-prime. The evaluations of \(z,y\) at \(\gamma_0\) and its
+prime. Here is the choice of the new prime \(u\) and of \(\lambda_u\).
+Let \(T\) be a finite set of places containing those above \(\ell\) and
+the earlier primes of \(J\setminus\{P_0\}\) with their conjugates, and no
+other place of \(S_0\cup J\cup\bar J\), such that every idele class has a
+representative that is a unit off \(T\). The element \(\gamma_0h_1\) is a
+product of inertia elements at places outside \(T\) and prime to \(\ell\),
+namely at \(P_0\) and above the prime \(p_i\ne\ell\) of \(\gamma_*\). So it
+fixes the \(\ell^{N_0}\)-th roots of unity and of the \(T\)-units.
+Chebotarev's theorem gives a prime \(u\notin T\) of prime norm,
+\(u\ne\bar u\), outside the prescribed set, with a Frobenius \(\phi_u\) in
+a prescribed neighbourhood of
+\(\gamma_0h_1\) that fixes these roots. Hence \(q_u\equiv1\bmod\ell^{N_0}\)
+and the \(T\)-units are \(\ell^{N_0}\)-th powers modulo \(u\). The discrete
+logarithm at \(u\) therefore extends to a character of the idele classes
+with values in \(\mathbf Z/\ell^{N_0}\mathbf Z\), ramified only at \(u\) and
+trivial at the places of \(T\). Composed with \(y/\bar y\) and normalized by
+\(\lambda_u(\gamma_u)=1\), it is \(\lambda_u\). The finite quotients are
+unramified at \(u\), so \(\phi_u\gamma_u^{-\lambda_u(\phi_u)}\) is a
+Frobenius with the same image there; take it as \(\phi_u\), so that
+\(\lambda_u(\phi_u)=0\). The earlier characters vanish on \(H_*\), and
+\(\lambda_{u'}(\gamma_0)\) is \(1\) for \(u'=P_0\) and \(0\) otherwise; so
+\(\lambda_{u'}(\phi_u)\) takes these values, and by anticyclotomy so does
+\(\lambda_{u'}(\phi_u^{-c})\). As \(\lambda_u\) is trivial at the earlier
+primes of \(J\setminus\{P_0\}\), their normalizations persist. Finally
+\(\rho\) is trivial at \(\gamma_0\) and its conjugate, as
+\(P_0,\bar P_0\notin S_0\), and on \(H_*\) (see below), so
+\(\rho(\phi_u)\equiv\rho(\phi_u^{-c})\equiv1\bmod\ell^{M_0}\). The evaluations of \(z,y\) at \(\gamma_0\) and its
 conjugate vanish. Substituting the tame values supplied by
 nondetection gives the diagonal vanishing of
 \[
@@ -550,7 +591,11 @@ variable. Here \(H_j(1)=1\), and on each character the Frobenius
 factor \(H_j(\xi_e(\varphi_j))\) is one modulo the torsion cutoff.
 The trace ideal contains traces of the tied rows against the
 group algebra. At the distinguished block a scalar group element
-acts by \(y\) with \(y-1\) a unit and acts trivially on the characters.
+acts by \(y\) with \(y-1\) a unit and acts trivially on the characters:
+the scalar normalizing element of the block acts by \(y=\zeta\), and, as
+an inertia element at a prime away from \(\ell\), trivially on the powers
+\(\xi_e\) of the inverse cyclotomic character. Each retained block has
+such an element.
 For all retained blocks together the product, over those blocks,
 of the factors \((y-\gamma)/(y-1)\) in any fixed order is zero
 on each corresponding main block and one on every character.
@@ -868,11 +913,14 @@ with \(\delta\) in the cyclotomic kernel. This multiplies the
 testing values on even classes by two, and gives twice the new
 Kummer value while preserving zero for all earlier maps. To see
 that the weak-lift test can be imposed in this neighborhood as
-well, take a scalar inertia element at a chosen prime away from
+well, take the scalar normalizing element \(\gamma_*\) of the main
+summand, an inertia element at a chosen prime away from
 \(\ell\), trivial under both the auxiliary twist and the cyclotomic
-character. Write \(y_0\) for its value on the main summand. The
+character. Write \(y_0=\zeta\) for its value on the main summand. The
 residual powers of \(y_0^{\ell^\nu}\) are distinct through exponent
-\(4r'+2\) by the local type. The normalized matrix on multiplying
+\(4r'+2\): for \(0\le b<a\le4r'+2\) the difference
+\(y_0^{\ell^\nu a}-y_0^{\ell^\nu b}\) is \(y_0^{\ell^\nu b}\) times the
+unit \(\zeta^{\ell^\nu(a-b)}-1\), as \(r'\le r\). The normalized matrix on multiplying
 a test element by the appropriate power of this inertia element is
 the original matrix times that scalar power. Its residual
 characteristic polynomial has degree \(r'\); among these scalars
@@ -1223,11 +1271,12 @@ is the field \(L=E[y]\), with involution \(y\mapsto\nu_0/y\) for
 the rational similitude \(\nu_0\). The conjugate roots pair because
 their complex absolute squares are \(\nu_0\). Changing the real
 Hermitian signs at the eigenlines to distinguish the marked line
-requires \(a-1\) sign changes and leaves their product positive.
+requires \(a-1\) sign changes and, since \(a=2n+1\) is odd, leaves
+their product positive.
 To see why the finite classes are unchanged, give the idèle of the
 fixed field \(L^+\) these real signs and trivial finite components.
 Its Artin symbol for \(L/L^+\) is the product of the real signs,
-hence is trivial. Global Artin reciprocity \cite[Reciprocity Law, Theorem~5.3(b), pp.~178--179]{milne-cft} for this quadratic
+hence is trivial. Global Artin reciprocity \cite[Chapter~V, Theorem~5.3(b) (Reciprocity Law), pp.~178--179]{milne-cft} for this quadratic
 extension identifies the kernel with
 \(L^{+\times}N_{L/L^+}(\mathbb A_L^\times)\).
 There is consequently \(\delta\in L^{+\times}\) with the required
@@ -1277,7 +1326,12 @@ of the diagonal has Jacobian \(\det(1-(dc)^{-1}du)\); the trace
 on \(h\)-forms supplies the exterior numerator. In the Künneth
 expansion of the same diagonal pairing, a linear combination of
 first-leg pullbacks that vanishes in weight \(h\) has zero
-contraction with every second-leg factor. Its local coefficients
+contraction with every second-leg factor. Here the diagonal class
+and the Künneth factors are Hodge classes, defined before
+Lemma~\ref{lem:ext-realization}, and vanishing in weight \(h\) means
+that the combination kills the weight-\(h\) images \(\lambda_h\) of
+all Hodge classes of degree at most \(\dim Z\). This calculation does
+not involve \(V_i\). Its local coefficients
 therefore sum to zero, including for a linear combination of
 different Hecke correspondences on a common cover.
 
@@ -1343,7 +1397,17 @@ Each such unit diagonal normalizes the averaging group, hence
 \(\phi\rho(d_u)z=\rho(d_u)\phi z=0\).
 The rank-one identity now gives \(q\phi\rho(s)\phi z=\phi\rho(s)z\):
 to compute the left side, sum over the \(q\) residue lifts in the
-upper root subgroup and average. The zero residue contributes
+upper root subgroup and average. Indeed, write \(I\) for the
+averaging group and \(I_s\) for its elements whose \((i,j)\) entry is
+divisible by \(\pi\); since \(j=i+1\), \(I_s=I\cap s^{-1}Is\). For
+\(h\in I\) one has \(h(1+uE_{ij})^{-1}\in I_s\) exactly when
+\(u\equiv h_{ij}/h_{ii}\) modulo \(\pi\), so the \(q\) elements
+\(1+uE_{ij}\) represent the cosets \(I_s\backslash I\). For
+\(h\in I_s\), \(\phi\rho(s)\rho(h)=\phi\rho(shs^{-1})\rho(s)=\phi\rho(s)\)
+because \(shs^{-1}\in I\). Hence
+\(q\phi\rho(s)\phi=\sum_u\phi\rho(s)\rho(1+uE_{ij})\) on every vector;
+no invariance of \(z\) beyond the two properties just proved is used.
+The zero residue contributes
 \(\phi\rho(s)z\); for a unit \(u\) use
 \(s(1+uE_{ij})=(1+u^{-1}E_{ij})d_u(1+u^{-1}E_{ji})\).
 The left factor disappears in the mean and the right fixes \(z\),
@@ -2019,7 +2083,7 @@ intersections on a smooth variety. When \(g=1\) the intersection is
 \([N]^*c_1(H)=N^2c_1(H)\) modulo numerical equivalence
 \cite[Corollary~2.4(3) and \S4.9]{moonen-cycles}; taking the intersection
 degree proves the bound. The separable isogeny has \(N^{2g}\)
-geometric kernel points \cite[Proposition~39.9.11(5)--(7)]{stacks-abelian}.
+geometric kernel points \cite[Proposition~39.9.11(5)--(7), Tag~03RP]{stacks-abelian}.
 For \(M=L^e\) and \(H=L^3\), the cube of an ample bundle is very
 ample by \cite[Corollary~1.2, \(p=0\)]{caucci-normal}. The strict
 inequality in the assertion makes the zero count smaller than the
@@ -2071,7 +2135,7 @@ and is a translate of \(J\), since the polarization homomorphism
 of an ample bundle is surjective. This gives the same vanishing
 for \(J\) and for all its positive powers.
 By proper flat base change for perfect complexes
-\cite[Lemma~36.30.7, with \(E=\mathcal O\)]{stacks-abelian},
+\cite[Lemma~36.30.7, Tag~0A1J, with \(E=\mathcal O\)]{stacks-abelian},
 the cohomology of each such power is represented over \(R'\)
 by a bounded finite free complex computing cohomology also after
 base change. Split off two-term identity summands wherever a
@@ -2081,9 +2145,9 @@ on the geometric special fibre thus leaves one free module in
 degree zero. In particular the degree-zero sections commute with
 base change. For an ample class \(l\) over that geometric fibre
 its basepoint-freeness threshold satisfies \(\epsilon_1(l)\le1\).
-Caucci's Corollary~1.2 gives property \(N_0\) for \(rl\), since
+Caucci's Corollary~1.2 \cite{caucci-normal} gives property \(N_0\) for \(rl\), since
 \(1<r/2\), in arbitrary characteristic. This is the projective
-normality conclusion of Koizumi's theorem in characteristic zero;
+normality conclusion of Koizumi's theorem \cite{koizumi} in characteristic zero;
 only generation in degree one is used here. Thus multiplication is
 surjective on the geometric special fibre and by field descent
 also on the special fibre. Its cokernel over \(R'\) is finite,
@@ -2153,6 +2217,12 @@ argument.
 
 Put \(V_i=H^i_\ell(Z_{\bar E})\) for the geometric rational
 cohomology, \(0\le i\le 2\dim Z\), and \(k=\overline{\Q}_\ell\).
+Throughout, \(H^i_\ell\) is the realization on test rings defined
+below together with the test rings; all weight, crystalline
+and Frobenius statements below are made for this realization.
+Its finiteness, continuity, weight, crystalline and Frobenius
+properties are stated and proved in Lemma~\ref{lem:ext-realization}
+at the end of this section.
 On each \(V_i\) the Hecke action is characterized by
 \[
   u_1^* T_{w,j}=\sum_{\dim A=j}u_A^*.
@@ -2194,12 +2264,18 @@ It kills the weight-\(u\) vectors as well: pair against a homogeneous
 basis of dual functionals. For any other weight the pairing
 belongs to \(\C_\ell(t)^{G_{K'}}=0\), \(t\ne0\), over a finite
 local field extension \(K'\) of definition
-\cite[\S3, Proposition~8(b) and the descent in \S3.3]{tate-pdiv};
+\cite[\S3.3, Theorem~2, deduced there from \S3.1, Proposition~8(b)]{tate-pdiv};
 see also \cite[Theorem~1.1.8]{bhatt-comparison}.
 In equal weight use the annihilation of the functionals themselves.
 Functoriality of weight pullback then makes every Hecke multiple
 of this polynomial null in the marked coefficient \(u\), by the
-diagonal calculation above. Returning coefficients through
+diagonal calculation above. Explicitly, let \(c\) be this polynomial,
+\(b\) a Hecke element, \(z\) a Hodge class, and \(v,\Theta\) as in
+Lemma~\ref{lem:ext-realization}(c). On a level at which the words of
+\(c\) act through the operators \(T\), the weight-\(u\) images of the
+pullbacks of \(z\) along the legs of \(bc\), summed with their
+coefficients, equal \(\Theta\) of the corresponding sum for \(b\) of
+the pullbacks of \(c(T)v\). This is zero, as \(v\) has weight \(u\). Returning coefficients through
 \(\gamma\) contradicts occurrence in weight \(u\). Thus all the
 prescribed jumps occur in this one quotient at the distinguished
 embedding.
@@ -2260,9 +2336,12 @@ eigenquotient gives the annihilating polynomial
 \[
  H_w(Y)=\sum_{j=0}^a(-1)^jq^{j(j-1)/2}\theta_{w,j}Y^{a-j}.
 \]
-Away from \(\ell\) this acts on geometric Frobenius of the
-unramified representation. At residue characteristic \(\ell\)
-the comparison is on crystalline periods: the Frobenius on
+Away from \(\ell\) the relation on points becomes one on
+cohomology by Lemma~\ref{lem:ext-realization}(d), and \(H_w\) acts on
+geometric Frobenius of the representation, which is unramified
+there. At residue characteristic \(\ell\)
+the comparison is on crystalline periods
+(Lemma~\ref{lem:ext-realization}(e)): the Frobenius on
 coefficients acts together with the inverse-residue Weil lift
 and one reads the relation on the resulting linearized operator.
 A pointwise congruence in characteristic \(\ell\) is not an
@@ -2367,15 +2446,13 @@ alone supplies neither identification with these coefficients.
 For clarity, the two properties of the period map used here are the
 following. On a proper scheme with torus-étale charts it identifies
 \(B_{\max}\otimes_{\Q_\ell}V_i\) with the period cohomology of the
-charts on completed \(\ell\)-adic tests. For a Hodge class \(z\)
-of degree \(j\) and the index \(u\), its weight-\(u\) image after
-any leg pullback is obtained by applying a single semilinear
-functional to the pullback of a weight-\(u\) vector of
-\(\C_\ell\otimes V_{j+u}\). The order of choices matters: the
-vector and the functional work for every leg in the same
-correspondence. The latter property is exactly what permits the
-Hecke polynomial killing vectors to be applied inside the diagonal
-calculation.
+charts on completed \(\ell\)-adic tests. The second is
+Lemma~\ref{lem:ext-realization}(c): for a Hodge class of degree \(j\)
+and the index \(u\), one weight-\(u\) vector of
+\(\C_\ell\otimes V_{j+u}\) and one semilinear map serve every leg
+pullback in the same correspondence. This order of choices is exactly
+what permits the Hecke polynomial killing vectors to be applied inside
+the diagonal calculation.
 
 For the Frobenius property, restrict the period isomorphism to
 a torus-étale cover and let \(Cz\) be the preimage of a special
@@ -2576,13 +2653,17 @@ In particular this step costs one determinant valuation per dimension of \(Z\); 
 
 
 \subsection*{Summation over coefficient primes}
-Fix a rational prime \(\ell\) and an isomorphism \(\iota:\mathbb C\simeq\overline{\mathbb Q}_\ell\). The objects to which one applies the simultaneous twisting theorem are as follows. Take the finite set of joint Hecke eigensystems having nonzero good eigenspace on the last definite space \(W_m\). It is finite since the commuting semisimple operators act on one finite-dimensional space. For each such system and each \(j=1,\ldots,m\) take its main Galois summand for the untwisted descent pair. Adjoin to this family the rank-one main summands for every main critical pair and its index \(j\). The splitting of these two sorts of main summands is used before selecting the twist. The second family is necessary for the integral pairing on the line of the lift of the constant form.
+Fix a rational prime \(\ell\) and an isomorphism \(\iota:\mathbb C\simeq\overline{\mathbb Q}_\ell\). The objects to which one applies the simultaneous twisting theorem are the representation tests of page~\pageref{app:one-character}: the main Galois summands for the untwisted descent pairs, for each joint Hecke eigensystem having nonzero good eigenspace on the last definite space \(W_m\) and each \(j=1,\ldots,m\), and the rank-one main summands for every main critical pair and its index \(j\). The splitting of these two sorts of main summands is used before selecting the twist. The second family is necessary for the integral pairing on the line of the lift of the constant form.
 
 Write \(G_*\) for the product of the orders of \({\rm GL}_{rt}\) over the chosen residue fields, \(t=5r\), and put
 \[
  \epsilon_\ell=(4f+3)r\,v_\ell(G_*)+2^{-\ell}.
 \]
-The descent and the simultaneous specialization of Lemma~\ref{lem:common-powers} bound both the divisible Selmer lengths of the twisted main summands and the valuations of the critical ratios. It supplies one \(m\)-fold twist at which every power indexed by \(j\) is auxiliary, with allowed loss \(\epsilon_\ell\) for each of the two families. The inverse avatar is used on the Galois side. The tame character of each power is nontrivial at its auxiliary primes, which avoid \(\ell\). Thus its auxiliary norm is prime to \(\ell\). For each ramified pair and each sign the resulting inverse ratio has \(\iota\)-norm at most \(\exp(\epsilon_\ell\log\ell)\). Summing over any finite prime set costs at most \((4f+3)r\log G_*+2\le x^{999}\le x_1\): use \(\sum v_\ell(G_*)\log\ell\le\log G_*\) and \(\sum_{\ell}2^{-\ell}\log\ell\le\sum_{n\ge1}n2^{-n}=2\). These estimates allow a new twist for each \(\iota\) but none for an additional lift index or a new sign.
+The descent and the simultaneous specialization of Lemma~\ref{lem:common-powers} bound both the divisible Selmer lengths of the twisted main summands and the valuations of the critical ratios. It supplies one \(m\)-fold twist at which every power indexed by \(j\) is auxiliary, with allowed loss \(\epsilon_\ell\) for each of the two families. The inverse avatar is used on the Galois side. The tame character of each power is nontrivial at its auxiliary primes, which avoid \(\ell\). Thus its auxiliary norm is prime to \(\ell\). For each ramified pair and each sign the resulting inverse ratio has \(\iota\)-norm at most \(\exp(\epsilon_\ell\log\ell)\). Summing over any finite prime set costs at most \((4f+3)r\log G_*+2\le x^{999}\le x_1\): use \(\sum v_\ell(G_*)\log\ell\le\log G_*\) and \(\sum_{\ell}2^{-\ell}\log\ell\le\sum_{n\ge1}n2^{-n}=2\). The size of \(G_*\) is checked as follows. The scale constraints give \(C_P\le10^{-12}\log\log b\le10^{-14}\log x\), hence \(q_0,d\le10^{-14}\log x\) and \(\log x\ge6\cdot10^{14}\), and \(\log b\le x^{1/100}\), so \(\log M\le22\log b\le22x^{1/100}\). From \(2^s=m^{22}\le2^{22}x^{11}\), \(s\le32\log x\) and \(l_0\le81s\) one gets \(q_1d=3q_0dl_02^s\le(\log x)^3x^{11}\le x^{11.01}\); since \(E\subset\Q(\boldsymbol\mu_{q_1d})\), both \(f\) and the conductor \(c_E\) are at most \(x^{11.01}\). \phantomsection\label{app:residue-fields}Each \(p_i\) splits in \(K\) and is \(1\bmod q_1\), since \(q_1\mid q_2\); it therefore splits completely in \(E\), and the chosen residue fields are \(f\) copies of \(\mathbf F_{p_0}\) and \(f\) copies of \(\mathbf F_{p_1}\). As \(|{\rm GL}_n(\mathbf F_p)|\le p^{n^2}\) and \(rt=5r^2\le45x^{10}\),
+\[
+ \log G_*\le f(rt)^2\log M\le x^{11.01}\cdot2025x^{20}\cdot22x^{1/100}\le x^{32}.
+\]
+Thus \((4f+3)r\log G_*+2\le(4x^{11.01}+3)\,3x^5x^{32}+2\le x^{49}\), and \(x^{999}\le x_1\) because \(10^6\log x\le\log x_1\). These estimates allow a new twist for each \(\iota\) but none for an additional lift index or a new sign.
 
 \paragraph{The uniform integer in the odd-cocycle term.}
 Here \(E\subset\Q(\mu_N)\), with \(N=c_E\), and \(O\) contains
@@ -2879,6 +2960,266 @@ Since \(H^6=r^{48}\le 3^{48}x^{240}\) and
  \le 5b\log b .
 \]
 Together with \(\log M\le22\log b\) this bounds the bracket
-after summation by \(27b\log b\), within the stated \(e^{180}b\log b\). The other four sums are bounded by \((1+2t)x^{999}\), \(x^{4000}\), \(\log G_*\), and \(x^{30}\), respectively. For the second, use \(t\log A+(8ft+2+(4t+1)H^{22}+H)\log G_*\); for the last, use \(\log h_1\). The resulting sum is within \(fxb(\log b)^3/(mk)\) on the admissible scales: the quotient of the first term by this budget is at most \(16\cdot10^6 e^{180}/(\log b)^2\), and the polynomial terms are absorbed by \(b\) on each fixed trajectory. This is the denominator accounting used here.
+after summation by \(27b\log b\), within the stated \(e^{180}b\log b\). The other four sums are bounded by \((1+2t)x^{999}\), \(x^{4000}\), \(\log G_*\), and \(x^{30}\), respectively. For the second, use \(t\log A+(8ft+2+(4t+1)H^{22}+H)\log G_*\); for the last, use \(\log h_1\). For the second sum in detail: each ideal class of \(E\) contains an integral ideal of norm at most \(|d_E|^{1/2}\) by Minkowski's bound, and the number of integral ideals of norm at most \(H_0\) is at most \(H_0^2\zeta_E(2)\le H_0^2\zeta(2)^{2f}\le H_0^22^{2f}\); with \({\rm rd}(E)\le q_1d\) this gives \(\log h_E\le2f(\log(q_1d)+\log2)\le x^{12}\), using the bounds for \(f\) and \(q_1d\) recorded with \(G_*\). As \(y=c_E+t+3\le2x^{11.01}\), \(\log A\le4y^{27}\log2+\log h_E\le x^{299}\). With \(t\le15x^5\), \(H\le3^8x^{40}\) and \(\log G_*\le x^{32}\) the displayed combination is at most \(x^{919}\le x^{4000}\), the constant \(62\cdot3^{176}\) being absorbed since \(\log x\ge6\cdot10^{14}\). The resulting sum is within \(fxb(\log b)^3/(mk)\) on the admissible scales: the quotient of the first term by this budget is at most \(16\cdot10^6 e^{180}/(\log b)^2\), and the polynomial terms are absorbed by \(b\) on each fixed trajectory. This is the denominator accounting used here.
 
 \input{sections/selective_clearing}
+
+\paragraph{The properties of the realization.}
+Here are the statements about \(V_i\) used above, with their proofs
+in this realization. Let \(R\subset E\) be the localization over
+which \(Z\) is built. Then \(Z\) is proper over \(R\), and it is
+smooth by the covering by smooth neighbourhoods constructed above.
+Near a point, étale coordinates \(t_i\) may be replaced by
+\(t_i-c_i\) with \(c_i\in\{0,-1\}\), which are units there; so
+\(Z\) is covered by finitely many affine opens étale over tori
+over \(R\), its torus-étale charts. A common refinement \(W\) of
+finitely many legs is a closure in a product of marked fibre
+powers, hence proper over \(R\). Its generic fibre is smooth: it
+is a reduced cover of the smooth \(Z_E\) on whose fibres in
+characteristic zero the deck group acts simply transitively.
+For a functor \(X\) on rings write
+\(H^n(X,F)=\operatorname{Ext}^n(\mathbf Z[X],F)\) in functors on
+test rings, and write \(\mathbf F_\ell\) also for the coefficient
+\(A\mapsto\operatorname{LC}(\operatorname{Spec}A,\mathbf F_\ell)\). For \(Y\) over \(R\) put
+\(V_n(Y)=\Q_\ell\otimes_{\Z_\ell}H^n(Y_{\bar E},\mathcal W_\ell)\), so that
+\(V_n=V_n(Z)\).
+
+A Hodge class of degree \(j\) of a smooth \(E\)-scheme \(Y\) is a
+class in \(\operatorname{Ext}^j\) from
+\((A,M)\mapsto\mathbf Z[Y(A\oplus M)]\) to
+\((A,M)\mapsto\bigwedge_AM\), in functors on pairs of an
+\(E\)-algebra \(A\) and a free \(A\)-module \(M\) of finite rank.
+A morphism of pairs is an algebra map with a semilinear map of the
+modules, and \(A\oplus M\) is the square-zero extension. For a
+completed test \(S\) put \(T=S[1/\ell]\), and let \(B_S\) be
+\(W(S^\flat)[1/\ell]\) modulo the square of the Fontaine kernel, a
+square-zero extension of \(T\) by \(T(1)\). The weight-\(u\) image
+\(\lambda_u(z)\) of a Hodge class \(z\) is formed on the pairs
+\((S,T^n)\): pull \(z\) back along
+\(B_S\times_T(T\oplus T^n)\to T\oplus T^n\), compose with the
+\(u\)-th Yoneda power of the class of contraction on
+\(\bigwedge T^n\), and project to degree zero. It lies in the
+cohomology of \((S,T^n)\mapsto\mathbf Z[Y(B_S\times_T(T\oplus T^n))]\)
+with coefficients \(T\) and is natural in \(Y\). Twisting the tests
+by \(g\) in the decomposition group multiplies it by
+\(\chi_{\rm cyc}(g)^{-u}\), since it is homogeneous of degree \(u\)
+in the Fontaine kernel modulo its square. A vector has weight \(u\)
+if the decomposition group acts on it semilinearly through
+\(\chi_{\rm cyc}^{-u}\).
+
+\begin{lemma}[The realization on test rings]\label{lem:ext-realization}
+(a) Each \(H^i(Z_{\bar E},\mathbf F_\ell)\) is finite,
+\(H^i(Z_{\bar E},\mathcal W_\ell)\) is a finitely generated
+\(\Z_\ell\)-module, and \(V_i\) is finite-dimensional.
+(b) The action of \(\operatorname{Gal}(\bar E/E)\) on \(V_i\), by
+pullback along its action on \(\bar E\), is continuous and commutes
+with pullback along legs.
+(c) Fix a place of \(\bar E\) above \(\ell\) at which \(R\) is
+integral, with its embedding in \(\C_\ell\). For a Hodge class \(z\)
+of degree \(j\) of \(Z_E\) and \(u\ge0\) there are a vector \(v\) of
+weight \(u\) in \(\C_\ell\otimes_{\Q_\ell}V_{j+u}\) and, for each
+\(W\), a semilinear map \(\Theta_W\) on
+\(\C_\ell\otimes_{\Q_\ell}V_{j+u}(W)\) such that
+\(\lambda_u(\mu^*z)=\Theta_W(\mu^*v)\) for every map
+\(\mu:W\to Z\) over \(R\).
+(d) Let \(A\subset\bar E\) be a valuation ring above a place \(w\)
+of \(R\) of residue characteristic \(p\ne\ell\), let \(q=p^f\) with
+\(f\ge0\), and let \(g\) stabilize \(A\) and induce \(x\mapsto x^q\)
+on its residue field. Let \(u_i:W\to Z\), \(m_i\in\Z\) and
+\(e_i\ge0\) be finitely many data with
+\(\sum_im_i[\operatorname{Fr}_{q^{e_i}}u_i(y)]=0\) in
+\(\mathbf Z[Z(\kappa)]\) for every point \(y\in W(\kappa)\) over
+\(\kappa(w)\), \(\kappa\) algebraically closed; here
+\(\operatorname{Fr}_{q^e}\) composes a point with \(x\mapsto x^{q^e}\)
+of \(\kappa\). Then \(\sum_im_i\,u_i^*\circ g^{-e_i}=0\) from
+\(V_n(Z)\) to \(V_n(W)\). In particular, taking \(q=1\), the inertia
+group of \(A\) acts trivially on \(V_n\).
+(e) At a place as in (c) at which \(R\) has residue characteristic
+\(\ell\), the decomposition group acts crystallinely on \(V_n\).
+Suppose \(\sum_im_i[\operatorname{Fr}_{\ell^{a_i}}u_i(y)]=0\) for the
+geometric points \(y\) of the special fibre of \(W\) there, and that
+\(\gamma_i\) in the decomposition group induce
+\(x\mapsto x^{\ell^{-a_i}}\) on the residue field. Then
+\(\sum_im_i\,u_i^*\circ\beta_i=0\) on \(B_{\max}\otimes V_n\), where
+\(\beta_i\) is the linearized crystalline Frobenius of
+\((\gamma_i,a_i)\).
+\end{lemma}
+\begin{proof}
+Three kinds of facts are used. First, for a test ring \(A\) the
+functor \(\mathbf Z[\operatorname{Hom}(A,\cdot)]\) is projective by
+the Yoneda lemma, so its cohomology is \(F(A)\) in degree zero and
+vanishes above. An algebraically closed field is a test ring (for \(a,b\)
+take \(e=1\) if \(a\ne0\) and \(e=0\) otherwise). A point of
+\(Z_{\bar E}\) in a test ring \(B\) makes \(B\) a test over
+\(\bar E\), so the cohomology of \(Z_{\bar E}\) may be computed on
+tests over \(\bar E\), where the point \(\operatorname{Spec}\bar E\)
+has cohomology \(\mathbf F_\ell\) in degree zero.
+
+Second, the coefficients. For a test ring \(A\) the ring
+\(C=\operatorname{LC}(\operatorname{Spec}A,\mathbf F_\ell)\) is
+perfect, as \(c^\ell=c\). On \(W(C)\) multiplication by \(\ell\) is
+\(VF\) with \(F\) bijective. Hence \(W(C)\) is \(\ell\)-torsion-free
+and \(\ell\)-adically complete, and
+\(W(C)/\ell^k=W_k(C)=\operatorname{LC}(\operatorname{Spec}A,
+W_k(\mathbf F_\ell))\). Thus
+\(0\to\mathcal W_\ell\xrightarrow{\ell^k}\mathcal W_\ell\to
+\operatorname{LC}(\cdot,W_k(\mathbf F_\ell))\to0\) is exact. Products
+are exact in a functor category, so
+\(R\operatorname{Hom}(N,\mathcal W_\ell)\) is the derived limit of
+\(R\operatorname{Hom}(N,\mathcal W_\ell/\ell^k)\), and every
+\(\operatorname{Ext}^n(N,\mathcal W_\ell)\) is derived
+\(\ell\)-complete. By the sequence for \(k=1\) and derived
+Nakayama, finiteness of \(\operatorname{Ext}^n(N,\mathbf F_\ell)\)
+makes \(\operatorname{Ext}^n(N,\mathcal W_\ell)\) finitely generated,
+and a map bijective on \(\mathbf F_\ell\)-cohomology is bijective on
+\(\mathcal W_\ell\)-cohomology.
+
+Third, structural theorems for this realization, over a base \(A\)
+which is an absolutely integrally closed valuation ring with
+\(\ell\in A^\times\), embedded in \(\C_\ell\). Local isomorphisms of
+relative free abelian groups for Zariski covers of the tests are
+bijective on cohomology (on a test ring a cover by two basic opens
+is split by an idempotent); hence finite open covers give
+Mayer--Vietoris sequences. Further:
+(i) \(H^*(X\times\mathbf P^1,\mathbf F_\ell)=H^*(X,\mathbf F_\ell)
+\oplus[\mathcal O(1)]\,H^*(X,\mathbf F_\ell)\) for functors \(X\) on tests over
+\(A\), with \([\mathcal O(1)]\) the class of the line bundle \(\mathcal O(1)\);
+(ii) for \(Y\) proper over \(A\), restriction to the closed fibre is
+bijective on \(\mathbf F_\ell\)-cohomology;
+(iii) for maps \(F_1,\ldots,F_r\) from \(Y\) to a proper functor, a
+subfunctor of \(Y\) containing every test point that keeps the
+coincidences \(F_i=F_j\) of some geometric point is dense: on every
+test point its inclusion is bijective on \(\mathbf F_\ell\)-cohomology;
+(iv) for \(Y\) proper over \(R\) and finite \(\Lambda\),
+\(H^n(Y_{\bar E},\operatorname{LC}(\cdot,\Lambda))\) is the colimit of
+\(H^n(Y_{R'},\operatorname{LC}(\cdot,\Lambda))\) over the subalgebras
+\(R'\subset\bar E\) generated over \(R\) by finitely many elements.
+They are proved from the definition: (ii) by reduction to spaces of
+valuation rings of one field and Kummer theory, (iii) by testing on
+points in valuation rings of algebraically closed fields, (i) through
+the Kummer class of \(\mathcal O(1)\), whose action on the point is
+detected by the tilted coefficients above, and (iv) because the
+cohomology of test rings commutes with filtered colimits and a proper
+scheme has a universal valuative point with dense image. For étale
+cohomology these are the projective line formula, proper base change
+and the limit theorem; no identification being used, they are not
+deduced from those.
+
+(a) Let \(\mathcal P\) be the class of functors \(N\) on tests over
+\(\bar E\) with finite total cohomology
+\(\bigoplus_nH^n(N,\mathbf F_\ell)\). If \(0\to N'\to N\to N''\to0\)
+is exact and \(N'\in\mathcal P\), then \(N\in\mathcal P\) if and only
+if \(N''\in\mathcal P\), by the long exact sequence. The point lies
+in \(\mathcal P\) by the first fact, and with \(X\) so does
+\(X\times\mathbf P^1\) by (i). Over the field \(\bar E\) the part off
+the closed fibre has no points, so the relative groups of
+Lemma~\ref{lem:root-excision} are absolute. That lemma, with the
+exact sequences of principal opens in products of projective lines
+used in its proof, carries membership by induction on the number of
+variables to the standard étale algebras over polynomial algebras.
+Each torus-étale chart has a finite cover by such pieces, closed
+under intersection, and Mayer--Vietoris over the finite chart cover
+gives \(\mathbf Z[Z_{\bar E}]\in\mathcal P\). This is the finiteness
+part of the passage from a point to \(Z\) above. The second fact
+gives the rest.
+
+(b) Let \(x\in H^i(Z_{\bar E},\mathcal W_\ell)\) and \(k\ge1\). By
+(iv) with \(\Lambda=W_k(\mathbf F_\ell)\), the reduction of \(x\)
+modulo \(\ell^k\) is pulled back from \(Z_{R'}\) for some
+\(R'=R[s_1,\ldots,s_t]\subset\bar E\). If \(g\) fixes
+\(s_1,\ldots,s_t\), the automorphism of the points of
+\(Z_{\bar E}\) induced by \(g\) lies over the identity of \(R'\), so
+\(gx-x\) reduces to zero and lies in
+\(\ell^kH^i(Z_{\bar E},\mathcal W_\ell)\) by exactness. These \(g\)
+form an open subgroup. The image of the finitely generated
+\(H^i(Z_{\bar E},\mathcal W_\ell)\) is a Galois stable lattice in
+\(V_i\), so \(g\mapsto gx\) is continuous on it, hence on \(V_i\).
+A leg is defined over \(R\), so its pullback commutes with \(g\).
+
+(c) Take the period map of the first property above for the period
+ring \(\C_\ell\), whose coefficients are \(S\mapsto S[1/\ell]\)
+through Fontaine's map. It is natural and Galois equivariant, and it
+is bijective for \(Z\), by the outline above together with flat base
+change and the finiteness (a). Since \(Z_E\) is covered by étale
+charts and \(B_S\times_T(T\oplus M)\to T\) is a square-zero
+extension, the lifts of a \(T\)-point of a chart of dimension \(n\)
+are represented by the single pair \((S,T^n)\). So restriction along
+this map is bijective on cohomology, and \(\lambda_u(z)\) is the
+restriction of a unique class \(\xi\) of degree \(j+u\) of
+\(S\mapsto\mathbf Z[Z(S[1/\ell])]\) with coefficients \(S[1/\ell]\).
+By properness \(Z(S)=Z(S[1/\ell])\). Let \(v\) be the preimage of
+\(\xi\) under the period map. The period map turns the action of
+\(g\) into twisting the tests by \(g\), which multiplies \(\xi\) by
+\(\chi_{\rm cyc}(g)^{-u}\); hence \(v\) has weight \(u\). Let
+\(\Theta_W\) be the period map of \(W\), followed by the inverse of
+\(W(S)=W(S[1/\ell])\) and restriction to pairs; it is semilinear for
+the coefficient embedding. These maps are natural for
+\(\mu:W\to Z\), which gives \(\lambda_u(\mu^*z)=\Theta_W(\mu^*v)\),
+and neither \(v\) nor \(\Theta_W\) depends on \(\mu\). For étale
+cohomology of a smooth proper variety the analogue is the functorial
+Hodge--Tate decomposition \cite[Theorem~1.1.7]{bhatt-comparison}; it
+is not used here.
+
+(d) First, pullback \(H^n(Z_A,F)\to H^n(Z_{\bar E},F)\) is bijective
+for \(F=\mathbf F_\ell,\mathcal W_\ell\); by the second fact take
+\(F=\mathbf F_\ell\). The valuation ring \(A\) has rank one and
+fraction field \(\bar E\), so the part of a functor off the closed
+fibre has over \(A\) the cohomology of the functor over \(\bar E\).
+The class of functors for which restriction from tests over \(A\) to
+tests over \(\bar E\) is bijective on cohomology is closed in the
+sense of (a). It contains the point, as \(A\) and \(\bar E\) are
+domains and both cohomologies are \(\mathbf F_\ell\) in degree zero.
+The induction of (a), relative to the part off the closed fibre and
+with (i) over \(A\), puts \(Z_A\) in this class. Write \(x\in V_n(Z)\)
+as the restriction of \(y\in\Q_\ell\otimes H^n(Z_A,\mathcal W_\ell)\).
+Let \(\sigma_i\) be the restriction of \(g^{-e_i}\) to \(A\), and
+\(\tilde u_i:W_A\to Z_A\) the map \((y',\omega)\mapsto(u_iy',\omega\circ
+\sigma_i)\) on a point \(y'\) with structure map \(\omega\) of \(A\).
+Then \(u_i^*(g^{-e_i}x)\) is the restriction of \(\tilde u_i^*y\), and it
+suffices that \(\sum_im_i\tilde u_i^*y=0\). By (ii) restriction to the
+special fibre \(U_0\subset W_A\), the points killing the maximal
+ideal of \(A\), is injective. On \(U_0\) the prime \(p\) vanishes,
+and the Frobenius \(\phi_j\) moving points along \(b\mapsto b^{p^j}\)
+acts trivially on cohomology: resolve \(\mathbf Z[U_0]\) by sums of
+\(\mathbf Z[\operatorname{Hom}(B,\cdot)]\) with \(p=0\) in \(B\);
+on \(\operatorname{Hom}(\mathbf Z[\operatorname{Hom}(B,\cdot)],F)
+=F(B)\) it acts through \(F(b\mapsto b^{p^j})\), the identity, since
+this map induces the identity of \(\operatorname{Spec}B\). So
+\(\sum_im_i\tilde u_i^*y\) restricts to \(\sum_im_iF_i^*y\) with
+\(F_i=\tilde u_i\circ\phi_{fe_i}\). At a geometric point \((y',\omega)\)
+of \(U_0\) one has \(\omega(a)=\omega(\sigma_ia)^{q^{e_i}}\), since
+\(g\) induces the \(q\)-th power map on the residue field. Hence
+\(F_i(y',\omega)=(\operatorname{Fr}_{q^{e_i}}u_i(y'),\omega)\), and the
+hypothesis gives \(\sum_im_i[F_i(y',\omega)]=0\). A test point that
+keeps the coincidences of such a geometric point satisfies the same
+relation: its coincidence classes are unions of those of the
+geometric point. By (iii) the locus where \(\sum_im_i[F_ix']=0\) is
+dense in \(U_0\), and on it the class \(\sum_im_iF_i^*y\) vanishes.
+For \(g\) in the inertia group take \(q=1\),
+\(m=(-1,1)\), \(e=(0,1)\) and both maps the identity.
+
+(e) This is the Frobenius property above, whose inputs are as
+follows. The residue field \(\kappa\) is finite. Choose \(\varpi\) in the
+integers of \(\C_\ell\) with \(\ell\mid\varpi^N\) and a power of \(\varpi\)
+dividing the image of the prime of \(R\) below the place. Then
+\(A_{\max}\) has a Frobenius and Galois equivariant structure over
+\(A_{\inf}\) whose map from the integers of \(\C_\ell\) to
+\(A_{\max}\) modulo divided powers kills \(\varpi\). It therefore factors
+through \(\kappa\), with a unique Witt lift \(W(\kappa)\to A_{\max}\).
+The special fibre classes are the cohomology of
+\(D\mapsto V(D/\mathfrak d(D))\) with coefficients \(D\), for
+\(\ell\)-torsion-free \(\ell\)-complete \(W(\kappa)\)-algebras \(D\),
+where \(V\) is the union of the torus-étale charts and
+\(\mathfrak d(D)\) is the ideal of \(t\) with \(n!\mid t^n\) for all
+\(n\). On a chart étale over a torus their pullbacks span the period
+cohomology over \(B_{\max}\), by adjoining all roots of the toric
+coordinates. The charts are dense for the period coefficients by
+Zariski descent, so the \(Cz\) span \(B_{\max}\otimes V_n\). Since
+\(R\) is noetherian, the prime below the place contains a product of
+primes; hence the relation, known at points killing that prime,
+holds modulo \(\varpi\) near each maximal ideal of a test. In the period
+ring modulo divided powers, where \(\ell\) and \(\varpi\) vanish, it is
+the grouping by equal reduced neighbours used above. With exponent zero
+the pairs fix every \(Cz\); these periods span, so \(V_n\) is
+crystalline.
+\end{proof}

@@ -642,7 +642,11 @@ continuation of the line zeta integral and its factored expression.
 At any nonpositive integer \(j>-d\), the Hecke functional
 equation carries \(j\) to \(1-j\ge1\); the infinity-type gamma
 factors are finite and nonzero since \(j+\mu_\tau>0\).
-At positive integers the needed nonvanishing is on \([1,\infty)\).
+Only real arguments and absolute values enter here; this is the
+case \(e<0\) of the unfolding identity above, read through the
+dual cone.
+At positive integers the needed nonvanishing is on the real
+half-line \([1,\infty)\).
 Thus at \(e+1\) the bump, the idele modulus and the Hecke
 factor are all nonzero. If the upper theta integral vanishes
 identically on standard tests, so does every lower one.
@@ -1180,54 +1184,27 @@ its smaller index is \(j\) and the difference is \(e\). Each
 coefficient involves only finitely many indices.
 
 The scale in this congruence comes from the CM endomorphism,
-rather than a freely chosen uniformizer. If \(T(z)=z+\cdots\)
-is the integral formal parameter expressed in the additive
-variable, its multiplication-by-\(\pi_p\) series has linear
-coefficient \(\pi_p\) and unit coefficient \(b_1\) in degree
-\(q_p\). Choose \(\varpi^{q_p-1}=-\pi_p/b_1\).
-Then \(Y(z)=T(\varpi z)/\varpi\) satisfies
-\[
- Y(\pi_p z)/\pi_p=Y(z)-Y(z)^{q_p}+\pi_p E(Y(z)),
- \qquad E\in z^2\mathcal O_{\mathbb C_p}[[z]] .
-\]
-Induction on degree gives \(Y\) integral: the coefficient of
-degree \(n>1\) is determined from earlier ones on division by
-\(1-\pi_p^{n-1}\), a unit. In the residue ring
-\(Y-Y^{q_p}=z\), with linear term \(z\); coefficient comparison
-gives \(Y=\sum_{j\ge0}z^{q_p^j}\) there. The actual formal CM
-parameter satisfies this stronger congruence modulo \(\pi_p\).
-
-For the theta factor write \(g=-\log\theta\) and project to its
-degrees \(p+1\bmod(q_p-1)\), obtaining \(g^\flat\). This
-projection is the average of \(\zeta^{-(p+1)}g(\zeta z)\) over
-the \((q_p-1)\)-st roots of unity. The complementary exponential
-\(\exp(g^\flat-g)\) is integral in the formal parameter: its
-\((q_p-1)\)-st power is the product of the integral theta
-quotients for these units, and the exponent \(q_p-1\) is prime
-to \(p\). The remaining exponent after scaling is therefore
-\(\Xi_1=-g^\flat(\varpi z)/\lambda\).
-The CM isogeny of norm \(q_p\) gives
-\(\theta(\pi_p z)=\theta(z)^{q_p}R(x(z))\) for an even section,
-where \(x=\wp(z+t_2)-\wp(t_2)\) and \(2\deg R<q_p\).
-Indeed the quotient has no pole off the translated two-torsion
-point, is even, and is thus a polynomial in its degree-two
-coordinate; its pole order is at most \(q_p\), which is odd.
-The normalization at zero gives \(R(0)=1\).
-Up to degree \(q_p-1\) the coefficients of
-\(q_pg-g(\pi_p z)\) have norm at most \(|\pi_p|_p\).
-For \(n\ge2\) the coefficient is
-\((q_p-\pi_p^n)[z^n]g\); the first factor has norm at most
-\(|\pi_p|_p^2\) and integration of the translated \(x\)-series
-gives \(|\pi_p[z^n]g|_p\le1\) in this range. The constant and
-linear coefficients vanish. Exponentiating in these degrees and
-using \(x=z^2+\cdots\) successively on its even leading terms
-gives \(R(x)=1+\pi_p H\) with \(H\) integral in the formal
-parameter. Taking the logarithm yields the integral Frobenius
-difference for \(g\). Projecting that difference and rescaling
-gives, at the inert prime, \(\Xi_1\equiv cY^{p+1}\pmod{\pi_p}\).
-In coefficient form the factor on degree \(n\) is
-\(1-\pi_p^n/q_p\); this is a unit congruent to one for
-\(n\ge p+1\). The lower coefficients of the projection vanish.
+rather than a freely chosen uniformizer. The inert case of the
+one-curve calculation (p.~\pageref{local:one-curve}ff.) applies
+with the same normalizations: \(\pi=\pi_p=p\), \(q_p=p^2\),
+\(g=-\log\theta\) and \(\kappa_\pi=\lambda\); it uses good
+reduction of the normalized CM model at \(p\). In the integral
+formal parameter \(t\) constructed there, multiplication by
+\(\pi_p\) has linear coefficient \(\pi_p\) and unit coefficient
+\(b_1\) in degree \(q_p\). Choose \(\varpi^{q_p-1}=-\pi_p/b_1\).
+Then \(Y(z)=t(\varpi z)/\varpi\) is integral and
+\(Y\equiv\sum_{j\ge0}z^{q_p^j}\pmod{\pi_p}\).
+For the theta factor project \(g\) to its degrees
+\(p+1\bmod(q_p-1)\), obtaining \(g^\flat\). The complementary
+exponential \(\exp(g^\flat-g)\) is integral in the formal parameter,
+so the remaining exponent after scaling is
+\(\Xi_1=-g^\flat(\varpi z)/\lambda\), the series \(\xi\) there.
+Projecting the integral Frobenius difference (\ref{local:D4})
+and rescaling gives, at the inert prime,
+\(\Xi_1\equiv cY^{p+1}\pmod{\pi_p}\) with \(c\) integral (the
+scalar called \(\lambda\) there). In coefficient form the factor
+on degree \(n\) is \(1-\pi_p^n/q_p\); this is a unit congruent to
+one for \(n\ge p+1\). The lower coefficients of the projection vanish.
 It remains essential to know that \(c\) is a unit.
 
 One can check the indispensable unit at degree \(p+1\) directly.
@@ -1340,7 +1317,7 @@ Let \(d_0\) be the target dimension, \(Z_j(\vartheta)\) the Gram determinant of 
        \prod_{1\le i<j\le m} R_{ij}(\vartheta)\right)^{-d_0}
     \prod_{j=1}^m\frac{Z_j(1)}{Z_j(\vartheta)}
 \]
-for a single integer \(e\) independent of the twist. In this formula volume is the squared Hermitian covolume; a basis change by \(A\) multiplies it by \(|\det A|^2\). For each coefficient embedding the selected conductor is a unit at its coefficient prime, so its norm power has no finite-place cost there. The remaining inverse scalar has height at most \(m^2t x_1\le b\), by the all-powers ratio estimate. Each lift ratio has height at most \(d_0(fa\log^4 b/m-kD)\), where \(D\) is the one-direction contribution to the main term. Addition over \(j\) and multiplication by the common scalar therefore cost at most \(d_0(b+fa\log^4 b-mkD)\). This explains both the sign of the main term and the multiplicity of the scalar. The separate missing-column price \(x^{99}+bx^{75}+b\) enters only on completion to full dimension.
+for a single integer \(e\) independent of the twist. In this formula volume is the squared Hermitian covolume; a basis change by \(A\) multiplies it by \(|\det A|^2\). For each coefficient embedding the selected conductor is a unit at its coefficient prime, so its norm power has no finite-place cost there. The remaining inverse scalar has height at most \(m^2t x_1\le b\), by the all-powers ratio estimate. Each lift ratio has height at most \(d_0(fa\log^4 b/m-kD)\), where \(D\) is the one-direction contribution to the main term. This is \(d_0\) times the right side of the single-lift budget above, with \(D=D_1\), because \(k(\log b)B'_0=fa\log^4b/m\). Addition over \(j\) and multiplication by the common scalar therefore cost at most \(d_0(b+fa\log^4 b-mkD)\). This explains both the sign of the main term and the multiplicity of the scalar. The separate missing-column price \(x^{99}+bx^{75}+b\) enters only on completion to full dimension.
 
 
 For the integral seesaw let \(B=M^{fn(m)^2}\). At the \(j\)-th stage let \(\Omega_j\) be the finite cut in the finite group modulo the level of \(Y_j\). At zero it is the image of the chosen level. At \(j>0\) it covers all contributing orbits of the finite adelic Bessel subgroup. Define \(b_j(y)\) to be the number of translates of the cut, by this subgroup modulo its intersection with the standard level, containing \(y\); put \(b_0=1\). Sum over \(\prod_{0\le j<m}\Omega_j\) with weights \(\prod_j b_j(y_j)^{-1}\). Each contributing orbit is counted with total covering multiplicity one. For a function of all the class coordinates, integration of the next cut replaces it by
@@ -1387,7 +1364,7 @@ Set \(h=\lceil x\rceil^{38}\), \(\beta=(\sqrt M)^{\lceil x\rceil}\), \(R=\beta^{
  20\lceil x\rceil r^4(f+1)(3r+2)\le h.
 \]
 Indeed, \(r\le3x^5\) and the degree bound
-\(\log f\le11\log x+\tfrac15\log\log b+C_P\) gives \(f\le x^{11.003}\) by Section~\ref{sec:seesaw-parameters}. With \(x\) an integer, the left side is at most \(20\cdot 3^4\cdot 2\cdot 11\,x^{37.003}\), which is at most \(x^{38}\) at the prescribed scales. Also \(h\le x^{40}\). The remaining conditions on the branching integral involve the rank, the gaps of the weights and the radius \(R\), all fixed before \(h\).
+\(\log f\le11\log x+\tfrac15\log\log b+C_P\) gives \(f\le x^{11.003}\): the constraints \(100\log\log b\le\log x\) and \(10^{12}C_P\le\log\log b\) of Section~\ref{sec:seesaw-parameters} give \(\tfrac15\log\log b+C_P\le0.003\log x\). The degree bound itself follows from the constraints of that section, for all admissible data. Since \(f=\varphi(q_1)=\varphi(q_0)3^{\lfloor\log_3s\rfloor+5}2^s\) and \(6\mid q_0\), one has \(\log f\le\log q_0+\log(243s)+22\log m\). Here \(22\log m\le11\log x+22\log2\), and \(s\le32\log x\) gives \(\log(243s)\le\log7776+\log\log x\). Finally \(\log\log x\le\log\log x_1\le\tfrac16\log\log b\), and \(\log q_0+\log7776+22\log2\le q_0\le C_P\). With \(x\) an integer, the left side is at most \(20\cdot 3^4\cdot 2\cdot 11\,x^{37.003}\), which is at most \(x^{38}\) at the prescribed scales. Also \(h\le x^{40}\). The remaining conditions on the branching integral involve the rank, the gaps of the weights and the radius \(R\), all fixed before \(h\).
 
 Here are the two image assertions needed for surjectivity. First choose one real translate \(g_0\) at which no nonzero principal form \(y\) is orthogonal to all restrictions of the enlarged-space forms of the deep level. In the vanishing argument let \(S\) be an upper bound for \(\|y\|\). At any adelic point, split according to the first minimum of the moved Hermitian lattice. In the large-minimum region, unfolding the deep-level Poincaré period at \(g_0\) and using the radius inequality above bounds \(\|y\|\) there by \(S/2\). In the small-minimum region the cusp-period estimate and the variation estimate near the identity give the same bound. This is the use of the nonzero archimedean branching period; it is needed at every embedding before \(g_0\) can be chosen. More explicitly, let \(R=\beta^{20r^4(f+1)}\) be the radius
 above and \(C_{\rm cusp}\) the cusp constant of this Hermitian
@@ -1436,7 +1413,7 @@ induction gives \(z'=0\) and then \(z=0\). All weights here are
 those of the same untwisted triangle. Finite dimensionality then makes \(T\) onto. Let \(r_h\) be \(T\) followed by restriction at \(g_0\) and Petersson projection into the principal forms. If \(y\perp\operatorname{im}r_h\), its pairing with every deep-level restriction vanishes by the surjectivity just proved. The first assertion forces \(y=0\), proving surjectivity of this one map. The period defining the restriction on a test of the finer twist level agrees by level projection. This construction chooses \(g_0\) and \(r_h\) before the twist.
 
 \subsection*{Denominators and norms at this level}
-Write \(R_*=2n(m)\), \(H_0=br^4\), and \(Q_\vartheta\) for the twist ideal. At \(\ell\nmid {\rm N}Q_\vartheta\) the conductor of the twist is a unit. Counting the finite Fourier characters on an edge and clearing one coefficient in each Schur box, respectively, give the two factors
+Write \(R_*=2n(m)\), \(H_0=br^4\) in this subsection, and \(Q_\vartheta\) for the twist ideal. At \(\ell\nmid {\rm N}Q_\vartheta\) the conductor of the twist is a unit. Counting the finite Fourier characters on an edge and clearing one coefficient in each Schur box, respectively, give the two factors
 \[
  d_h=(M^h)^{2fR_*^2}(M^h d)^{H_0}.
 \]

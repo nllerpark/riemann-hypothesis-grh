@@ -5,12 +5,10 @@ on:
       resume_stage1_run_id:
         description: "Verified GitHub Actions run ID providing Stage 1 (Lib) artifact"
         required: true
-        default: "48072144842"
         type: string
       resume_stage2_run_id:
         description: "Verified GitHub Actions run ID providing Stage 2 (GRH delta) artifact"
         required: true
-        default: "48145220534"
         type: string
 
 concurrency:

@@ -1,6 +1,9 @@
 \section{Correspondence with the formal library}\label{sec:formal}
-The predicates of the public theorems are given in \texttt{Statements.lean}
-in terms of Mathlib's \texttt{DirichletCharacter.LFunction} and
+The predicates of Theorems~\ref{thm:nonvanishing} and~\ref{thm:grh}
+are given in \texttt{Statements.lean} in terms of Mathlib's
+\texttt{DirichletCharacter.LFunction}; the first is an intermediate
+statement of the formal proof. The predicate of
+Corollary~\ref{cor:rh} is Mathlib's, in terms of
 \texttt{riemannZeta}. Theorem~\ref{thm:nonvanishing} includes every
 positive modulus and excludes the principal-character pole.
 Theorem~\ref{thm:grh} concerns the open strip \(0<\Re s<1\);
@@ -11,12 +14,17 @@ Its expanded type assumes
 
 For the arithmetic comparison, the formal parameters satisfy
 \(0<\delta\le\epsilon<1/100\).
-In the full library, \texttt{New.eventually\_primeRemainder\_real\_logarithmic\_totient}
+In the development library, \texttt{New.eventually\_primeRemainder\_real\_logarithmic\_totient}
 has coefficient \((401/200)\varphi(q)\) and exponent
 \(-1/2+4\epsilon+\delta\); putting \(\epsilon=\delta=\alpha\)
-gives \eqref{eq:prime-bound}. The single-orbit version instantiates
+gives \eqref{eq:prime-bound}. In this distribution the corresponding
+declaration is \texttt{New.eventually\_primeRemainder\_real\_logarithmic},
+with the same exponent and coefficient
+\((10001/5000)\varphi(q)+16\le(401/200)\varphi(q)\), as
+\(\varphi(q)\ge\varphi(18480)=3840\). The single-orbit version instantiates
 the quarter-error supply with the actual priced cover.
-The separate sampling library, in \texttt{OrbitalMasses.Sampling}, gives the scalar conclusion of \eqref{eq:occupied-sharp-price} after the geometric price has been supplied, \eqref{eq:any-prefactor}, the
+The separate sampling library of the development library, in
+\texttt{OrbitalMasses.Sampling}, gives the scalar conclusion of \eqref{eq:occupied-sharp-price} after the geometric price has been supplied, \eqref{eq:any-prefactor}, the
 unit-prefactor estimate at every positive exponent margin, and weighted
 summability of \(R(k^4)_+\) in Theorem~\ref{thm:sampled-mass}.
 For the Abel limit the library also proves convergence for any nonnegative
@@ -47,9 +55,10 @@ Normalized chain determinant, Section~\ref{app:two-arrow} &
 \end{tabular}
 \end{center}
 All five have proof terms. The public endpoint uses the rebuilt determinant
-and prime estimates; the named \(401/200\) declaration is a parallel
-formal proof with these five constituents. The endpoint does not call
-\texttt{New.grh}. The code distribution records which inherited
+and prime estimates; the prime estimate named above is a parallel
+formal proof with these five constituents, and is not on the path of
+the two public theorems. The endpoint does not call the inherited
+endpoint \texttt{New.grh}, which is not part of this distribution. The code distribution records which inherited
 declarations and proof bodies are used and which files were modified.
 
 The standalone source distribution imports the two principal theorem
@@ -77,7 +86,32 @@ by the formal ramified map. In Lemma~\ref{lem:defect-price} one formal
 dependency is the integral cup-coboundary bound on each actual summand.
 The separate small-weight argument on page~\pageref{local:fl-zero}
 uses a Fontaine--Laffaille extension; the formal proof of that case
-proceeds through the Kummer chart.
+also does, and the other cases proceed through the Kummer chart.
+The formal case split is \(2b<\ell\), which is that case because
+\(p\nmid J\) exactly when \(p>2b\); the text also proves that case
+through the chart.
+
+\begin{sloppypar}
+Lemma~\ref{lem:ext-realization} corresponds to the following
+declarations, relative to \texttt{New.Variety}:
+(a) \texttt{finite\_and\_primitive\_comparison},
+\texttt{finite\_padic\_cohomology} and \texttt{finite\_H\_ellAdicCoeff};
+(b) \texttt{ellAdicCohom.continuous\_galoisAction};
+(c) \texttt{exists\_period\_map} and \texttt{exists\_hasHodgeTateWeight},
+with \texttt{ellAdicCohom.woods\_hole} for the diagonal calculation;
+(d) \texttt{isTestCohomEquiv\_baseChangeTransition},
+\texttt{ellAdicCohom.congruence\_relation} and
+\texttt{ellAdicCohom.galoisAction\_eq\_one\_of\_inertia};
+(e) \texttt{ellAdicCohom.isCrystalline\_and\_linearFrob\_rel}.
+The structural facts (i)--(iv) of its proof are
+\texttt{hasLineFormula\_locallyConstant},
+\texttt{IsProperOver.proper\_base\_change},
+\texttt{IsProperOver.isCohomDense\_of\_coincidences} and
+\texttt{IsProperOver.isCohomContinuous}; the spanning statement in (e)
+is \texttt{span\_range\_crysComparison\_pull\_eq\_top}. They are proved
+for the realization on test rings and use no identification with
+étale cohomology.
+\end{sloppypar}
 
 \paragraph{Conclusion.}
 The theta chain has length of order \(\sqrt{x}\). Its local and global

@@ -68,7 +68,11 @@ At an unramified place the residue action determines the restriction
 to \(E_v\), so all embeddings over a letter give the same local
 place label. At a conductor prime one uses the constant sign on
 the thick places and absorbs all thin weights into \([-2G,2G]\).
-Conductor primes are at most \(Q\). At \(p>Q\) the two far windows
+Conductor primes are at most \(Q\). Indeed the primes ramified in
+\(E=K(\boldsymbol\mu_{q_1})\) divide \(q_0d\), as \(6\mid q_0\) and
+\(q_1=q_0D_s\); moreover \(\max(q_0,d)\le2(d+1)<C_P\le\log\log b<x\le5r\le Q\)
+by the constraints of Section~\ref{sec:seesaw-parameters}.
+At \(p>Q\) the two far windows
 can be retained separately. At each letter the windows for \(Y\)
 and \(L\) have opposite signs. For a character the test for \(L\)
 uses its actual support \(\{-1-c\}\subseteq[-\eta,0]\).
@@ -83,10 +87,18 @@ the small-loss case described below.
 We first prove exact vanishing at \(p\nmid MJ\)
 using the classical integral comparison in its small-weight range.
 It applies directly to the two tested cocycles and avoids the
-three-side period-frame estimate at these primes.
+three-side period-frame estimate at these primes. The same vanishing
+also follows from that estimate, in the paragraph on integral cup
+products below; either argument suffices for
+Lemma~\ref{lem:defect-price}.
 
 The factor \((2b)!\mid J\) implies \(p>2b\) when \(p\nmid MJ\).
-At these primes the local field \(K_v=E_v\) is absolutely unramified.
+Conversely \(30H^3<b\) by the parameter bounds displayed in that
+paragraph, so every factor of \(J\) is at most \(2b\), and
+\(p\nmid J\) exactly when \(p>2b\).
+At these primes the local field \(K_v=E_v\) is absolutely unramified,
+since \(p>2b>Q\) (the same bounds give \(Q<H^3<b\)) and conductor
+primes are at most \(Q\).
 One may enlarge \(O\) so that it contains the images of all
 embeddings of \(K_v\). The letter of a coefficient embedding is
 determined by its restriction to the roots of unity of order
@@ -117,7 +129,8 @@ all these weights belong to
 Their spread in either case is at most
 \(b+\delta+W+2\eta+1\leq p-2\): indeed
 \(\delta<\eta\), \(99(\eta+W)\le H^3\), and
-\(99H^3\le G\le b/99\), so \(3\eta+W+2\le b-1\).
+\(99H^3\le G\le b/99\), so \(3\eta+W+2\le b-1\); the spread is
+then at most \(2b-3\), and \(2b-3\le p-4\) as \(p>2b\).
 Choose a single crystalline character with integral values whose
 labelled weights translate each interval into \([0,p-2]\), in
 the convention for the Fontaine--Laffaille realization being used.
@@ -527,9 +540,8 @@ together by
 \]
 This is the \(h\) in the proof above. For an exponent bound \(h\)
 on the actual cup kernels, \(p^h Z_f(L)\) is contained in their
-intersection. The rank formula for crystalline cocycles counts
-\(\rho\) plus the negative jumps over the \(d_v\) embeddings;
-it gives a rank at most \(2d_v\rho\). Thus the normalized defect
+intersection. With the rank bound \(2d_v\rho\) for the crystalline
+cocycles from the proof of Lemma~\ref{lem:defect-price}, the normalized defect
 is at most \(2d_v\rho h\), including the possible cocycles which
 are coboundaries. In the crystalline low-jump case the submodule
 of small colength was imposed once on \(Z_f(L)\), before any test

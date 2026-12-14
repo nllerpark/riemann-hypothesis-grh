@@ -40,7 +40,7 @@ for every admissible \(\Psi\) of every such twist, every \(g\), and every
 Weyl index \(I\). Only \(p,\iota\) and the fixed arithmetic datum enter
 the selection of the module. The errors \(e_p\) depend on the datum
 and \(p\) alone. The marked-prime and boundary calculations below follow the upper-chain
-arithmetic; compare Wang \cite[Chapter~3, Theorems~3.20--3.21]{longtengwang}.
+arithmetic; compare Wang \cite[Chapter~3, Theorem~3.20 and Lemma~3.21]{longtengwang}.
 We first compute the kernel to which the estimate applies.
 
 \paragraph{Coefficient of the composite.}
@@ -93,7 +93,7 @@ estimate every factor in its own gauge. The finite sums cost nothing
 in a nonarchimedean norm. At \(p=N\) one must keep the gluing in order
 to use the stronger boundary estimate below.
 
-\paragraph{One-curve calculation.}
+\paragraph{One-curve calculation.}\phantomsection\label{local:one-curve}
 We give the local calculation for \(p\) nonsplit. For inert \(p\)
 put \((\pi,q_p)=(p,p^2)\), and for the ramified prime \(p=d\)
 put \((\pi,q_p)=(\sqrt{-d},p)\). Both cases have \(p\) odd.
@@ -290,7 +290,7 @@ in the latter they are \(p^h+p^j\). Factoring the smaller power of
 of \((z^{p^e+1})^{p^j}\), \(e\in I_p^\circ,\ j\ge0\).
 Each degree sees finitely many pairs.
 
-\paragraph{Passage to the actual vacuum.}
+\paragraph{Passage to the actual vacuum.}\phantomsection\label{local:vacuum-passage}
 In the standard cyclotomic frame use the vectors
 \(w_i=\zeta_{q_1}^i,\ 0\le i<q_1\). Their mixed embedding sums are
 zero for different embeddings and \(q_1\) on the diagonal, by summing
@@ -319,7 +319,8 @@ components. Thus, with the same coefficients on both sides,
 Apply the theta functional to the second identity.
 Since \(\Theta(F)=1\) and \(\Theta(\rho(t_i)v)=v(t_i)\), this gives
 \(\sum_i c_i v(t_i)=M_0\).
-The integral vacuum \(v^\circ\) is a fixed scalar times \(v\).
+The integral vacuum \(v^\circ\) is a fixed scalar times \(v\)
+(Lemma~\ref{lem:vacuum-constant} and the paragraph after it).
 Multiply the first identity by \(v^\circ(t_i)/M_0\) and sum over \(i\):
 the result is \(v^\circ\). Each multiplier is integral at \(p\) by the
 integral-vacuum normalization and \(p\nmid b_0\); composition of the
@@ -494,8 +495,8 @@ Then
  \tag{D7}\label{local:D7}
 \]
 Here is the comparison, including the errors. The \(k\)-columns of
-the diagram contribute \(k\kappa_\tau\) boxes; the remaining low
-columns give \(k\kappa_\tau\le B_\tau\le k\kappa_\tau+x^{60}\)
+the diagram contribute at least \(k\kappa_\tau\) boxes; with the remaining low
+columns they give \(k\kappa_\tau\le B_\tau\le k\kappa_\tau+x^{60}\)
 and \(C_\tau\le\kappa_\tau+x^{60}\) by the size and spacing bounds
 on the diagram. Replacing \(B_\tau,B_{\tau'}\) therefore costs at most
 \(x^{60}\) in the bound for \(k(\kappa_\tau/p^e-\kappa_{\tau'})_+\).

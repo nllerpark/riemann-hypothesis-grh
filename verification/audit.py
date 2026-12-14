@@ -109,7 +109,9 @@ def graph():
     build_root = (root/'.lake/build').resolve()
     require(build_root.is_relative_to(root) and build_root == root/'.lake/build', 'external project build directory')
     compiled = {}
+    # resolved-oleans.tsv lists the project modules of the actual import closure of GRH.
     for m,f in csv.reader((out/'resolved-oleans.tsv').open(),delimiter='\t'):
+        require(m in source, 'compiled project module without a provenance row: '+m)
         expected=root/'.lake/build/lib/lean'/(m.replace('.','/')+'.olean')
         require(Path(f).resolve()==expected and expected.is_file() and not expected.is_symlink(), 'foreign olean: '+m)
         trace = json.loads(expected.with_suffix('.trace').read_text())
@@ -167,6 +169,12 @@ def graph():
         'New.Lift.hasCupExponent_of_isTameType',
         'New.Selmer.CrystallineSizes.hasCupExponent_of_cube_le',
         'New.Selmer.LettersReadThick.hasCupExponent_of_le',
+        'New.Selmer.normLength_dualDefect_le_of_noMultipleNear',
+        'New.Lift.KummerChart.dualDefect_eq_zero_and_dualDefect_le',
+        'New.Congruences.FontaineLaffaille.KummerChart.dualDefect_eq_zero_of_two_mul_lt',
+        'New.Congruences.FontaineLaffaille.dualDefect_eq_zero_of_letterWindows',
+        'New.Congruences.FontaineLaffaille.exists_unramFL_realization_of_isCrystalline',
+        'New.Congruences.FontaineLaffaille.LiftedUnramFLModule.gr_projective',
         'TrackA35.Cumulative.Rebuilt.TrackA34.Repriced.New.Data.span_short_integralRamified_eq_top',
         'TrackA35.Cumulative.Rebuilt.TrackA34.Repriced.New.exists_rank_collision',
     }

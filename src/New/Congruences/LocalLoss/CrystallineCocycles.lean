@@ -6,6 +6,7 @@ Modifications and original contributions: Copyright (c) 2026 Park Junhu.
 SPDX-License-Identifier: Apache-2.0
 Source details and retained third-party credits: FILE_PROVENANCE_MANIFEST.tsv and ATTRIBUTION.md.
 -/
+import New.Congruences.FontaineLaffaille.LocalLossImport
 import New.Congruences.Lifting.CupOrthogonalityBounds
 import New.Congruences.LocalLoss.Basic
 
@@ -514,6 +515,18 @@ lemma New.Selmer.normLength_dualDefect_le_of_noMultipleNear {ℓ : ℕ} [ThePrim
       NoMultipleNear ℓ (6 * (2 * (v + 1) + η + W)) (if T i then b + δ else G + δ : ℕ))
     {y : NNReal} (hy : (10 ^ 5 * (finrank O L * (K * m) + μ * v) : ℕ) ≤ y) :
     O.normLength (dualDefect (InClass ⊤ ⊥ U) L) ≤ Γ.overGp.toGp.range.index * y := by
+  -- If `2 b < ℓ`, the defect vanishes by the Fontaine–Laffaille argument: the lattices of the
+  -- class and their Tate duals are crystalline with weights in a range of length at most
+  -- `ℓ - 2` over the unramified base, and the cup products are zero.
+  by_cases h_small : 2 * b < ℓ
+  · have h_vanish : dualDefect (InClass ⊤ ⊥ U) L = 0 :=
+      New.Congruences.FontaineLaffaille.KummerChart.dualDefect_eq_zero_of_two_mul_lt
+        ⟨h_sizes.bound_pos, h_sizes.sq_le, h_sizes.cube_le, h_sizes.mul_cube_le, h_sizes.log_lt,
+          h_sizes.shift_lt, h_sizes.low_le⟩
+        h_un h_seven h_index ζ h_open hL hU hU'
+        (h_jumps.imp_left fun h_low ↦ ⟨h_low.two_mul_le, h_low.sum_jump_le⟩) h_small
+    simp [h_vanish]
+  clear h_small
   have ⟨hQ_pos, (hQ : 99 * (Q * Q + (W + 1) * Q + Q + W + m) ≤ h), (hG : 99 * h ^ 3 ≤ G),
     (hb : 99 * (G * h ^ 3 + G) ≤ b), h_log, (hδ : δ < η),
     (hη : 99 * ((η + W) * Q + η + h) ≤ h ^ 3)⟩ := h_sizes

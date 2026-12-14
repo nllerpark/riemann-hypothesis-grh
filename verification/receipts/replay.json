@@ -1,30 +1,30 @@
 {
   "module": "GRH",
-  "export_seconds": 171.694,
-  "con_ron_seconds": 109.084,
+  "export_seconds": 684.71,
+  "con_ron_seconds": 454.757,
   "roots": [
     "OrbitalMasses.riemannHypothesis",
     "OrbitalMasses.generalizedRiemannHypothesis"
   ],
   "theorem_records": {
     "OrbitalMasses.riemannHypothesis": {
-      "name_id": 1443174,
-      "type_id": 82021833,
-      "value_id": 82210789
+      "name_id": 1482524,
+      "type_id": 91541879,
+      "value_id": 91730758
     },
     "OrbitalMasses.generalizedRiemannHypothesis": {
-      "name_id": 1443191,
-      "type_id": 82211116,
-      "value_id": 82211631
+      "name_id": 1482541,
+      "type_id": 91731085,
+      "value_id": 91731600
     }
   },
-  "accepted_declarations": 219149,
-  "export_bytes": 4570728561,
-  "export_sha256": "97368e69364790e4453e4ab076245e3cc4ea6a23c2deea6c0e5c5ec3962d5647",
+  "accepted_declarations": 226313,
+  "export_bytes": 5086968352,
+  "export_sha256": "ca3842a5976bf929b6464f03b443b0d878d7e50cf24f9a4362de8c1c657367d1",
   "export_exit": 0,
   "replay_exit": 0,
   "kernel_mode": "verified",
-  "result": "con-ron: accepted 219149 declarations (--verified)",
+  "result": "con-ron: accepted 226313 declarations (--verified)",
   "tools": {
     "lean": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
     "leanchecker": "d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c",

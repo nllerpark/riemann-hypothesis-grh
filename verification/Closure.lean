@@ -33,12 +33,15 @@ def main (args : List String) : IO Unit := do
       for n in owned do names.putStrLn s!"{m}\t{n}"
   names.flush
   inventory.flush
+  -- Every module of the import closure whose compiled file lies in the build directory of this
+  -- tree is a project module. The list is read from the environment, not from the manifest, so
+  -- that the audit can compare the two.
+  let buildRoot := (← IO.FS.realPath (".lake/build/lib/lean" : System.FilePath)).toString ++ "/"
   let paths ← IO.FS.Handle.mk (dest ++ "/resolved-oleans.tsv") .write
-  for line in ("GRH" :: ((sourceMap.splitOn "\n").drop 1)) do
-    if !line.isEmpty then
-      let modName := ((line.splitOn "\t").head!).toName
-      let path ← findOLean modName
-      paths.putStrLn s!"{modName}\t{← IO.FS.realPath path}"
+  for m in modules do
+    let path := (← IO.FS.realPath (← findOLean m)).toString
+    if path.startsWith buildRoot then
+      paths.putStrLn s!"{m}\t{path}"
   paths.flush
   let mut pos := 0
   while pos < todo.size do

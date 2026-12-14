@@ -31,8 +31,8 @@
       "required": ["status", "checked_input_count", "math_lean_file_count", "math_source_tree_sha256", "frozen_inputs_tree_sha256", "input_list_sha256"],
       "properties": {
         "status": { "const": "pass" },
-        "checked_input_count": { "const": 1261 },
-        "math_lean_file_count": { "const": 1250 },
+        "checked_input_count": { "const": 1350 },
+        "math_lean_file_count": { "const": 1339 },
         "math_source_tree_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
         "frozen_inputs_tree_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
         "input_list_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }

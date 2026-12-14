@@ -27,7 +27,16 @@ The level and period scales give \(b^{20}\le M\le b^{22}\) and
 \(0<\Omega\le1\), with \(\Omega^{-1}\le x^{13}\le b\).
 Indeed the numerator of \(\Omega\) is a fixed positive constant
 for fixed \(d\), while \(x^{10}\le{\rm rd}(E)\le x^{12}\) on
-the eventual trajectory. Thus \(20\log b\le\log(M/\Omega)\le23\log b\).
+the eventual trajectory. For the lower bound, the tower formula
+for discriminants gives \({\rm rd}(E)\ge{\rm rd}(\mathbb Q(\boldsymbol\mu_{q_1}))
+=q_1\prod_{p\mid q_1}p^{-1/(p-1)}\). Every prime dividing \(q_1\) divides \(q_0\)
+(Section~\ref{sec:seesaw-parameters}), and \(p^{1/(p-1)}\le p\), so
+\(\prod_{p\mid q_1}p^{1/(p-1)}\le q_0\). Hence \({\rm rd}(E)\ge q_1/q_0=D_s\ge2^s=m^{22}\ge x^{11}\).
+For the upper bound, \({\rm rd}(E)\le q_1d\le(\log x)^3x^{11}\le x^{12}\)
+by the same section and the bound for \(q_1d\) checked with \(G_*\)
+in Section~\ref{app:simultaneous-data}. Both
+bounds hold for all admissible data.
+Thus \(20\log b\le\log(M/\Omega)\le23\log b\).
 For \(y=\kappa_\tau\le a\le b^2\), \(1\le y!\le(b^2)^y\).
 In particular \(J(y)-P_\tau(y)\ge19y\log b\ge0\).
 This supplies the sign for the \emph{same} direction amount that
@@ -50,7 +59,7 @@ Let \(G_\vartheta\) be the Gram determinant after lifting this basis, and \(V_\v
  G_1=(|\gamma_\vartheta|^{2n'}G_\vartheta)\,
              (|\gamma_\vartheta|^2)^{-n'}\,V_1/V_\vartheta.
 \]
-In the first factor the last \(n'\) columns and their conjugate-row realizations are integral. The change of the first \(j\) columns costs the index on both sides of the Gram matrix, hence logarithmic height at most \(2\delta\). The second factor costs \(n'b\). The lift-determinant comparison for the regular family gives the third factor logarithmic height at most \(D(b+fa(\log b)^4-\mathcal A)\). More precisely, at \(\iota\) and
+In the first factor the last \(n'\) columns and their conjugate-row realizations are integral. The change of the first \(j\) columns costs the index on both sides of the Gram matrix, hence logarithmic height at most \(2\delta\). The second factor costs \(n'b\). The lift-determinant comparison for the regular family gives the third factor logarithmic height at most \(D(b+fa(\log b)^4-\mathcal A)\). This is the factorization of \(Z(1)/Z(\vartheta)\) at the end of Section~\ref{app:two-arrow}, with \(V_\vartheta=Z(\vartheta)\) and \(d_0=D\): there each of the \(m\) single-lift ratios has height at most \(D(fa(\log b)^4/m-kD_1)\) by the single-lift budget, where \(D_1\) is the direction amount, so that \(mkD_1=\mathcal A\); the inverse scalar costs \(Db\). More precisely, at \(\iota\) and
 \(\bar\iota:z\mapsto\iota(\bar z)\) one uses the \emph{same}
 twist chosen for \(\iota\). It is allowed at both places because
 its conductor is prime to the underlying rational prime. The
@@ -135,6 +144,13 @@ Put \(j=r_0D_{\rm tar}\). Lemma~\ref{lem:selected-signed-gram}
 permits \(c=j(\mathcal A-T+S)\) and
 \(\delta=2D_{\rm tar}K_0U\), because
 \(|\mathcal T|\dim X_{\rm ram}\le D_{\rm tar}K_0\).
+The same \(\delta\) is permitted without the inequality
+\(u\le2\dim X_{\rm ram}\) used in that lemma: before it is applied,
+the local clearing
+(pp.~\pageref{local:theta-coordinates}--\pageref{local:theta-integrality})
+gives logarithmic index at most \(|\mathcal T|uU\), with \(u\) the
+full source dimension, and Section~\ref{sec:translates} gives
+\(|\mathcal T|u\le D_{\rm tar}K_0\).
 Proposition~\ref{prop:long} on these columns gives
 \[
  D_{\rm tar}(\mathcal A-S-b)
@@ -164,6 +180,10 @@ For the actual family one can use the occupied fraction itself before rounding. 
 \(J=10^{12}\) and \(C_*=2+3/(J-1)\). The inequalities of
 Section~\ref{sec:seesaw-parameters} give \(v\le J^{-1}\),
 \(b\ge x^{24}\), \(f\ge x^{11}\), \(a=xb\), and \(L^4\ge4J\).
+Here \(b\ge x^{24}\) because \(\log b\ge10^{12}\log x\), and, since
+\(6\mid q_0\),
+\(f=[E:\mathbb Q]/2\ge\varphi(q_1)/2
+=\varphi(q_0)3^{\lfloor\log_3s\rfloor+5}2^s/2\ge2^s=m^{22}\ge x^{11}\).
 Consequently
 \[
        b+vH\le4bx^{12}\le4fa=4S/L^4\le S/J .
@@ -246,7 +266,7 @@ The weights in the sum are nonnegative, whereas the centered remainder is signed
 \begin{equation}\label{eq:prime-bound}
               R_{d,q}(y)\le (401/200)\varphi(q)y^{-1/2+5\alpha}.
 \end{equation}
-Here the arithmetic inputs are the two estimates on each datum at tolerance \(x^{-63}/4\). The translate selection supplies the occupied target directions; Proposition~\ref{prop:short} supplies integral columns, Proposition~\ref{prop:seesaw} identifies their lifts, and Proposition~\ref{prop:long} charges the remaining dimension. The signed finite prime sum occurs in the direction amount in Section~\ref{sec:seesaw-parameters}. The resulting full-basis bound, with the occupied fraction kept in its coefficient, is compared with the prime sum in Section~\ref{app:calcs}. The improved column cost from Proposition~\ref{prop:short} is inserted into the determinant inequality in Section~\ref{app:calcs}.
+Here the arithmetic inputs are the two estimates on each datum at tolerance \(x^{-63}/4\). The translate selection supplies the occupied target directions; Proposition~\ref{prop:short} supplies integral columns, Proposition~\ref{prop:seesaw} identifies their lifts, and Proposition~\ref{prop:long} charges the remaining dimension. The signed finite prime sum occurs in the direction amount in Section~\ref{sec:seesaw-parameters}. The resulting full-basis bound, with the occupied fraction kept in its coefficient, is compared with the prime sum in Section~\ref{app:calcs}.
 
 \begin{remark}
 The choices here are nested. Fix the prime \(d\) once for the finite family of base characters. For each cutoff \(x\), form the Hermitian datum and choose translates from its single Poincaré map. Only after the coefficient embedding is specified is the regular twist chosen, simultaneously for all lift indices. Changing this last twist separately for individual columns would destroy the Gram determinant comparison.

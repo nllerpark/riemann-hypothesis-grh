@@ -1,5 +1,7 @@
 # Lean 4 Module Dependency DAG Analysis
 
+> **Scope of this document.** The measurements and run identifiers below were taken on the v1.1.0 source tree (1,250 Lean modules, December 8, 2026). The current source tree adds the 89 modules of `src/New/Congruences/FontaineLaffaille/` to the second compilation stage and changes one further module; the comparison constants in `scripts/ci/` have been set to the values measured locally for the current source tree ([docs/VERIFICATION.md](docs/VERIFICATION.md)). The workflows are started by hand and have not yet been run on the integrated source tree, so no external run identifier for it exists.
+
 All metrics in this document were measured directly from the frozen `1,250`-module Lean 4 source tree (`src/`, `OrbitalMasses/`, `GRH.lean`) and the actual 2-vCPU x86_64 compilation log of GitHub Actions run `48010785859` (`1,238` built modules; `30 s` conservative estimate for the `12` remaining terminal modules).
 
 ## 1. Global DAG Properties

@@ -75,3 +75,57 @@ def DirichletLZerosOnLine : Prop :=
                         ↑New.Period.toGp.range.index *
                           ↑(↑(Module.finrank (↥↑O) (L c).Carrier) *
                               (New.Selmer.defectBound D ℓ / ↑(if c = none then 1 else D.t)))
+@New.Congruences.FontaineLaffaille.KummerChart.dualDefect_eq_zero_of_two_mul_lt : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ]
+  [Γ : New.Period.GroupOverGp ℓ] [inst_1 : TopologicalSpace New.Period.GroupOverGp.G] {O : New.CoeffRing ℓ}
+  {L : New.Lift.GalLattice (↥↑O) New.Period.GroupOverGp.G} {Q m h μ G b δ η W : ℕ}
+  {U U' : (↥↑O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) → Finset ℤ},
+  New.Congruences.FontaineLaffaille.ShadowCrystallineSizes Q m h G b δ η W →
+    ∀ {k : New.Lift.KummerChart Γ},
+      New.Lift.KummerChart.IsUnramified →
+        7 ≤ ℓ →
+          ↑k.f = New.Period.toGp.range.index →
+            ∀ (ζ : New.Lift.KummerChart.LetterRoot ↥↑O),
+              Topology.IsOpenEmbedding ⇑New.Period.toGp →
+                New.Lift.InClass ⊤ ⊥ U' L →
+                  ∀ {T : New.Lift.KummerChart.Letter → Prop} [hT : DecidablePred T]
+                    {s : New.Lift.KummerChart.Letter → ℤˣ},
+                    (∀ (i : New.Lift.KummerChart.Letter),
+                        New.Lift.FitsWindows η (-s i) (if T i then b + δ else G + δ) W (k.letterJumps ζ U i)) →
+                      (∀ (i : New.Lift.KummerChart.Letter),
+                          New.Lift.FitsWindows η (s i) (if T i then b + δ else G + δ) W (k.letterJumps ζ U' i)) →
+                        (New.Congruences.FontaineLaffaille.ShadowHasFewLowJumps L h μ η U U' ∨
+                            ∀ (g : ↥↑O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]), U' g ⊆ Finset.Icc (-↑η) 0) →
+                          2 * b < ℓ → New.Lift.dualDefect (New.Lift.InClass ⊤ ⊥ U) L = 0
+@New.Selmer.normLength_dualDefect_le_of_noMultipleNear : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ]
+  [Γ : New.Period.GroupOverGp ℓ] [inst_1 : TopologicalSpace New.Period.GroupOverGp.G] {O : New.CoeffRing ℓ}
+  {L : New.Lift.GalLattice (↥↑O) New.Period.GroupOverGp.G} {Q m h μ G b δ η W v K : ℕ}
+  {U U' : (↥↑O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) → Finset ℤ},
+  New.Selmer.CrystallineSizes Q m h G b δ η W →
+    ∀ {k : New.Lift.KummerChart Γ},
+      New.Lift.KummerChart.IsUnramified →
+        7 ≤ ℓ →
+          ↑k.f = New.Period.toGp.range.index →
+            ∀ (ζ : New.Lift.KummerChart.LetterRoot ↥↑O),
+              Topology.IsOpenEmbedding ⇑New.Period.toGp →
+                New.Lift.InClass ⊤ ⊥ U' L →
+                  ∀ {T : New.Lift.KummerChart.Letter → Prop} [inst_2 : DecidablePred T]
+                    {s : New.Lift.KummerChart.Letter → ℤˣ},
+                    (∀ (i : New.Lift.KummerChart.Letter),
+                        New.Lift.FitsWindows η (-s i) (if T i then b + δ else G + δ) W (k.letterJumps ζ U i)) →
+                      (∀ (i : New.Lift.KummerChart.Letter),
+                          New.Lift.FitsWindows η (s i) (if T i then b + δ else G + δ) W (k.letterJumps ζ U' i)) →
+                        (New.Selmer.HasFewLowJumps L h μ η U U' ∨
+                            ∀ (g : ↥↑O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]), U' g ⊆ Finset.Icc (-↑η) 0) →
+                          2 * b < ℓ * (v + 1) →
+                            v < h ^ 3 →
+                              2 * v < K * Q + Q →
+                                (∀ (i : New.Lift.KummerChart.Letter),
+                                    New.Lift.NoMultipleNear ℓ (6 * (2 * (v + 1) + η + W))
+                                      ↑(if T i then b + δ else G + δ)) →
+                                  ∀ {y : NNReal},
+                                    ↑(10 ^ 5 * (Module.finrank (↥↑O) L.Carrier * (K * m) + μ * v)) ≤ y →
+                                      New.CoeffRing.normLength (New.Lift.dualDefect (New.Lift.InClass ⊤ ⊥ U) L) ≤
+                                        ↑New.Period.toGp.range.index * ↑y
+'New.Congruences.FontaineLaffaille.KummerChart.dualDefect_eq_zero_of_two_mul_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

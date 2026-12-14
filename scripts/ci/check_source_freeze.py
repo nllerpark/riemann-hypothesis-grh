@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify that the frozen v1.1.0 mathematical source tree is byte-for-byte intact.
+"""Verify that the frozen mathematical source tree is byte-for-byte intact.
 
 Infrastructure-only commits may modify CI workflows, scripts, and CI docs, but
 must never alter any mathematical Lean source, theorem statement, build pin, or
@@ -45,7 +45,7 @@ def git_head() -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Verify frozen v1.1.0 mathematical source tree.")
+    parser = argparse.ArgumentParser(description="Verify frozen mathematical source tree.")
     parser.add_argument("--out", type=Path, default=None, help="Optional JSON report output path.")
     args = parser.parse_args()
 

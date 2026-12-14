@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 # Timestamp of this manuscript revision, for repeatable PDF metadata.
-export SOURCE_DATE_EPOCH=1796688000 FORCE_SOURCE_DATE=1 TZ=UTC
+export SOURCE_DATE_EPOCH=1797206400 FORCE_SOURCE_DATE=1 TZ=UTC
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir="$tmp" main.tex

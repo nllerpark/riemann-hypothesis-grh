@@ -34,3 +34,9 @@ example (s : ℂ) (hs : 1 < s.re) :
 example (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ) (hs : 1 < s.re) :
     DirichletCharacter.LFunction χ s = LSeries (χ ·) s :=
   DirichletCharacter.LFunction_eq_LSeries χ hs
+
+-- The zero-allowance case of the local estimate (primes ℓ with 2b < ℓ) by the Fontaine–Laffaille
+-- argument, and the local lemma whose proof uses it.
+#check @New.Congruences.FontaineLaffaille.KummerChart.dualDefect_eq_zero_of_two_mul_lt
+#check @New.Selmer.normLength_dualDefect_le_of_noMultipleNear
+#print axioms New.Congruences.FontaineLaffaille.KummerChart.dualDefect_eq_zero_of_two_mul_lt

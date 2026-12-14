@@ -2,11 +2,7 @@
 \label{sec:priced-cover}
 
 \subsection*{A finite cover for the filling}
-Return to the arithmetic meaning of \(N\) from Section~\ref{sec:seesaw-parameters}. For each admissible filling one requires a finite, conjugation-stable set \(T\) of finite places of \(E\). Both each entry element and its inverse must be integral off \(T\). The inverse level idele at \(M\), the lattice basis together with its inverse, and \(1/N\) must likewise be integral off \(T\) in their respective spaces. On the local product over \(T\) one chooses an integral-place structure and compatible filling data, of index size \(k-(6\varrho+13)\) and floor parameter \(3\varrho+6\). Write \(K_T\) for the integral group, \(C_T\) for the congruence subgroup, \(\mu_T\) for the specified group measure and \(\mathcal I_T\) for its mass integral. The required price of this one cover is
-\[
-         \mathcal I_T(K_T)\le
-               \mu_T(K_T)\mu_T(C_T)(1+b^{-6}).
-\]
+Return to the arithmetic meaning of \(N\) from Section~\ref{sec:seesaw-parameters}. For each admissible filling one requires a finite, conjugation-stable set \(T\) of finite places of \(E\). Both each entry element and its inverse must be integral off \(T\). The inverse level idele at \(M\), the lattice basis together with its inverse, and \(1/N\) must likewise be integral off \(T\) in their respective spaces. On the local product over \(T\) one chooses an integral-place structure and compatible filling data, of index size \(k-(6\varrho+13)\) and floor parameter \(3\varrho+6\). Write \(K_T\) for the integral group, \(C_T\) for the congruence subgroup, \(\mu_T\) for the specified group measure and \(\mathcal I_T\) for its mass integral. The required price of this one cover is \eqref{eq:goal-cover}.
 The cover depends on the datum. Every \(w\mid N\) belongs to \(T\); it has \(q_w=N\), differs from its conjugate, and lies outside the selected places and their conjugates. In particular the compulsory place over \(N\) is present even though the prime-selection argument has already finished.
 
 
@@ -39,7 +35,7 @@ On each arithmetic datum there are prices \(c_U\ge1\) satisfying Corollary~\ref{
 \]
 \end{proposition}
 \begin{proof}
-Choose one \(w_U\) from each orbit. If \(U\) contains a selected place at either level, the selected-pair support theorem identifies the full \(K_U\)-mass with its compact contribution. Set \(c_U=1\). This assertion concerns the integral group; the relative estimate of Proposition~\ref{prop:fixer} will be used when an actual frame is fixed. At every other orbit take \(c_U=1+b^{-101}p(w_U)^{-2}\). The rank reserve on the datum is \(b^{10}\le2^\varrho\), so Theorem~\ref{thm:measured-orbit} applies, including at the compulsory unselected primes above \(N\). Corollary~\ref{cor:orbit-product} gives the logarithmic bound now that every orbit has been counted precisely once.
+Choose one \(w_U\) from each orbit. If \(U\) contains a selected place at either level, the selected-pair support theorem identifies the full \(K_U\)-mass with its compact contribution. Set \(c_U=1\). This assertion concerns the integral group; the relative estimate of Proposition~\ref{prop:fixer} will be used when an actual frame is fixed. At every other orbit take \(c_U=1+b^{-101}p(w_U)^{-2}\). The rank reserve on the datum is \(b^{10}\le2^\varrho\) (Lemma~\ref{lem:rank-reserve}), so Theorem~\ref{thm:measured-orbit} applies, including at the compulsory unselected primes above \(N\). Corollary~\ref{cor:orbit-product} gives the logarithmic bound now that every orbit has been counted precisely once.
 \end{proof}
 
 \begin{theorem}[A single priced cover for each datum]\label{thm:priced}
@@ -62,7 +58,7 @@ inner integral on that fibre is \(\mu(K_T)\bar\chi(s)\). Thus
  C=V\,\mu(K_T)\sum_s|\bar\chi(s)|^2.
 \]
 For each level prime the squared counting norm is at most
-\((1+4p_i^{-k-1})^f\le1+b^{-36}\). Indeed the local full-group
+\((1+4p_i^{-k-1})^f\le1+b^{-36}\) (the numerical step is in the proof of Lemma~\ref{lem:bad-trace}). Indeed the local full-group
 mean is the orthogonal projection of the mirabolic mean of
 Section~\ref{sec:krylov-pairs}, and its squared norm is at most
 \(\prod_{j=k+1}^{r-1}(1-p_i^{-j})^{-1}\). The two primes
@@ -80,7 +76,7 @@ gives \(s\le10^{-9}t,\ t\le1\); hence
 \]
 This accounts separately for the extra integral-group volume
 and both finite counting norms. Since \(K_T,C_T\) are compact, \(C\) is finite. With \(g=\prod_U c_U\), Corollary~\ref{cor:box} yields \(C+J\le Cg\), hence \(J\le C(g-1)\).
-By Section~\ref{sec:euler-supply},
+By Proposition~\ref{prop:prices}, \(0\le\log g\le(1000b^{100})^{-1}\); since \(b\ge1000\), this gives
 \[
  J\le V(1+c_0b^{-6})(g-1)
      \le V\frac{100020001}{10^{11}}\,b^{-100}.
@@ -93,5 +89,5 @@ The right side is the remaining allowance in units of \(V\). Our upper bound on 
 \(\bigl(100020001/10^{11}\bigr)b^{-94}<0.499999=1-c_0\), since \(b\ge1000\).
 Thus \(C+J\le V(1+b^{-6})\) for this very filling. Neither \(g\) nor the compact estimate needs to attain its upper bound.
 
-The single-orbit factor \(1+b^{-101}p(w)^{-2}\) and the summed logarithmic allowance \((1000b^{100})^{-1}\) are sufficient choices for \eqref{eq:cover-room}. The proof of Theorem~\ref{thm:priced} uses the displayed logarithmic allowance throughout. The relative estimate for a marked frame is subsequently applied to the same cover and carries its own subgroup index.
+The proof of Theorem~\ref{thm:priced} uses the displayed logarithmic allowance throughout. The relative estimate for a marked frame is subsequently applied to the same cover and carries its own subgroup index.
 \end{proof}

@@ -1,5 +1,7 @@
 # External Runner Evaluation, Runtime, and Cost Estimate
 
+> **Scope of this document.** The measurements and run identifiers below were taken on the v1.1.0 source tree (1,250 Lean modules, December 8, 2026). The current source tree adds the 89 modules of `src/New/Congruences/FontaineLaffaille/` to the second compilation stage and changes one further module; the comparison constants in `scripts/ci/` have been set to the values measured locally for the current source tree ([docs/VERIFICATION.md](docs/VERIFICATION.md)). The workflows are started by hand and have not yet been run on the integrated source tree, so no external run identifier for it exists. The added modules have not been timed on a hosted runner. In the recorded local build they account for 27,540 s of the 276,802 s of module compile time summed over all 1,339 project modules (longest single module: 1,625 s), so the Stage 2 estimates below understate the current tree, and whether Stage 2 completes within its 330-minute limit on a 2-vCPU runner has not been tested.
+
 All runtime projections below are grounded in two empirical baselines:
 
 1. **External CI baseline (run `48010785859`, `ubuntu-24.04` private runner, 2 vCPUs / 8 GB RAM):**
@@ -45,6 +47,6 @@ where measured `T_work = 706.2 CPU-min`, `T_crit = 98.8 min`, and `η(P)` captur
 ## 3. Resource & Cost Budget (2-Stage Pipeline on Private `ubuntu-24.04`)
 
 - **Billable minutes per full run:** `~2 + 145 + 235 + 1 ≈ 383` minutes (~19% of GitHub Free's 2,000 min/month quota).
-- **Peak memory:** `lake build` on 2 vCPUs ran cleanly within the 8 GB RAM envelope in run `48010785859`. Note that `con-ron --verified` on the 4.57 GB NDJSON export peaked at 15.33 GiB RSS on macOS; therefore `con-ron` is placed in the manual `kernel-replay.yml` workflow (ideal on 16 GB public runners or larger runners), while `leanchecker` (~19 s locally, low RSS) runs automatically in `verify.yml` Stage 2.
+- **Peak memory:** `lake build` on 2 vCPUs ran cleanly within the 8 GB RAM envelope in run `48010785859`. Note that `con-ron --verified` on the 4.57 GB NDJSON export peaked at 15.33 GiB RSS on macOS; therefore `con-ron` is placed in the manual `kernel-replay.yml` workflow (ideal on 16 GB public runners or larger runners), while `leanchecker` (~19 s locally, low RSS) runs in `verify.yml` Stage 4 (`stage-4-leanchecker`).
 - **Disk usage:** Freeing `/usr/local/lib/android/sdk` provides `>30 GiB` free SSD space; `.lake/packages` (~7.2 GB) + `.lake/build` (~10 GB peak) fits comfortably.
-- **Artifact storage:** Stage 1 tarball (`432.3 MB`, 1-day retention) + receipts (`<5 MB`, 90-day retention) = `~437 MB` peak, staying below the 500 MB Free quota.
+- **Artifact storage:** Stage 1 tarball (`432.3 MB`, 14-day retention) + receipts (`<5 MB`, 90-day retention) = `~437 MB` peak, staying below the 500 MB Free quota.

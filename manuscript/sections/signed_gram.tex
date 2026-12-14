@@ -76,7 +76,9 @@ Since \(f=\varphi(q)|\Phi_a|\) and
 \]
 
 \emph{The cost of every row.} Write \(n_i=k+i(t+1)\), \(H_0=r^8\)
-and \(\Delta=2H_0\). In the lift from \(n_i\) to \(n_{i+1}\), let
+and \(\Delta=2H_0\). The lift weights are
+\(\kappa_{j,\tau}=\kappa_\tau+(j+\tfrac12)\Delta\), so that
+\(\kappa_{i+1,\tau}=\kappa_{1,\tau}+i\Delta\). In the lift from \(n_i\) to \(n_{i+1}\), let
 \(d_{i\tau u}\) be the length of row \(u\), numbered from zero;
 it counts columns of heights \(h\) with \(u<h<n_{i+1}\).
 For the initial diagram the height-one excess contributes
@@ -160,12 +162,11 @@ bound with growth parameter \(a+1\) gives operator norm at most
 \(\exp(x^{50}+R_i/2)\). More explicitly its logarithm in excess
 of \(R_i/2\) is bounded by
 \[
- C_P(q_0 d_{\rm tow} h+1)^2+
+ C_P(q_1h+1)^2+
  f h\log(2(a+1)+2)+\tfrac12\sum_{\tau\in\Phi}\sum_{u<n_i}d_{i\tau u}/(a+1)
  \le x^{50},
 \]
-where \(h=n_i n_{i+1}\) and \(d_{\rm tow}=q_1/q_0\) denotes
-the tower multiplier. Here is the estimate in the Weyl metric. Pair the Schur polynomial
+where \(h=n_i n_{i+1}\). Here is the estimate in the Weyl metric. Pair the Schur polynomial
 with a unit dual vector. Singular-value decomposition bounds its
 squared modulus, divided by the squared input norm, by
 \(\prod\rho_{\tau u}^{d_{i\tau u}}\), with \(\rho_{\tau u}\) the
@@ -181,7 +182,11 @@ by the vacuum Gaussian \(e^{-\|z\|^2/2}\) leaves at most
 \(e^{-\|z\|^2/(2A+2)}\) times the row factors. Its integral
 in the normalized complex measure is \((2A+2)^{fh}\).
 The finite translated vacuum contributes the uniform Gaussian
-lattice bound \(\exp\{C_P(q_1h+1)^2\}\); conjugate translations
+lattice bound \(\exp\{C_P(q_1h+1)^2\}\): the integral vacuum scalar
+contributes \(\exp(C_{\rm vac}(P)q_1^2h)\) by
+Lemma~\ref{lem:vacuum-constant}, the Gaussian lattice sum contributes
+\(\exp\{(2d+6)(q_1h+1)^2\}\), and \(q_1^2h\le(q_1h+1)^2\),
+\(C_{\rm vac}(P)+2d+6\le C_P\). Conjugate translations
 have coefficient norm sum at most one. Taking the supremum over
 the unit dual vectors proves the stated Weyl norm estimate.
 The factorial and period part is precisely \(R_i/2\), since

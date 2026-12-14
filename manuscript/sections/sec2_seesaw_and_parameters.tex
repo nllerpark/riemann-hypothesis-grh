@@ -22,8 +22,12 @@ Here \(s\) is positive in the datum. The \(f\) archimedean places are represente
  6\log\log x_1\le\log\log b,\qquad q_1 x_1\mid b .
 \end{gathered}
 \]
-Here \(C_P\) is the fixed constant of the pair \(P=(q_0,d)\). It is the sum of the vacuum bound for \(P\), \(2d+6\), \(q_0\), the absolute Chowla--Selberg constant in the logarithmic normalization of the datum, and
-\(\sum_{\zeta\ {\rm primitive}\ q_0}|\log|\Phi'_{q_0}(\zeta)||\), where \(\Phi_{q_0}\) is the cyclotomic polynomial.
+Here \(C_P\) is the fixed constant of the pair \(P=(q_0,d)\):
+\[
+ C_P=C_{\rm vac}(P)+(2d+6)+q_0+|\gamma-\operatorname{Re}L'/L(1,\chi_K)|
+ +\sum_{\zeta\ {\rm primitive}\ q_0}|\log|\Phi'_{q_0}(\zeta)||,
+\]
+where \(C_{\rm vac}(P)\) is the nonnegative integer of Lemma~\ref{lem:vacuum-constant} below, \(\gamma\) is Euler's constant, \(\chi_K=(\cdot/d)\), so that \(\gamma-\operatorname{Re}L'/L(1,\chi_K)\) is the logarithm in the period normalization \(\Omega\) of Section~\ref{app:calcs}, and \(\Phi_{q_0}\) is the cyclotomic polynomial. All five summands are nonnegative. Hence \(C_P\ge q_0+2d+6\); in particular \(C_P\ge q_0\) and \(C_P\ge2d+6\).
 
 The chain length \(m\), target rank \(r\), and middle rank \(k\) satisfy
 \[
@@ -34,7 +38,7 @@ The chain length \(m\), target rank \(r\), and middle rank \(k\) satisfy
 \]
 A Bessel shape has \(\varrho\) hyperbolic planes, a finite middle index set of size \(k\), and a distinguished middle index. Its frame size is \(n=\varrho+1\) and its full rank is \(2\varrho+1+k\). We use \(n(j)=k+j(5r+1)\) only for the dimensions indexed by the lifting chain. Keeping \(n(j)\) distinct from the frame size matters in applying a rank reserve to a floor estimate.
 
-Put \(a=xb\). On a distinguished subset \(\Phi_b\subset\Phi\) the weight \(\kappa_\tau\) is \(b\), and elsewhere it is \(a/x_1\). The classes of the distinguished places are \(-1\bmod q_0\) and \(D_s\le |\Phi_b|\log b\). Their sparsity up to \(5rk\) has the following meaning. For every prime \(\ell\le5rk\) and \(0<i<j<\ell_0(s)\), there are no \(\sigma,\tau,\nu\in\Phi_b\) for which the classes of \(\tau/\sigma,\nu/\sigma\) in the prime-to-\(\ell\) part of \(q_1\) are respectively \(\pm\ell^i,\pm\ell^j\); the two signs are independent. The digit construction and the two residue-characteristic cases are given at the end of this section.
+Put \(a=xb\). On a distinguished subset \(\Phi_b\subset\Phi\) the weight \(\kappa_\tau\) is \(b\), and elsewhere it is \(a/x_1\). The classes of the distinguished places are \(-1\bmod q_0\) and \(D_s\le |\Phi_b|\log b\). Their sparsity up to \(5rk\) has the following meaning. For every prime \(\ell\le5rk\) and \(0<i<j<l_0\), with \(l_0\) as fixed at the end of this section, there are no \(\sigma,\tau,\nu\in\Phi_b\) for which the classes of \(\tau/\sigma,\nu/\sigma\) in the prime-to-\(\ell\) part of \(q_1\) are respectively \(\pm\ell^i,\pm\ell^j\); the two signs are independent. The digit construction and the two residue-characteristic cases are given at the end of this section.
 
 The distinct principal-level primes \(p_0,p_1\) satisfy
 \[
@@ -57,7 +61,7 @@ In the application one fixes \(q_0,d\) and \(0<\delta\le\varepsilon<1/100\) befo
  \log x_1\ge x^{\varepsilon/12},\qquad
  |\Phi_a|\le|\Phi_b|\,x^\delta .
 \]
-Here \(\Phi_a\) consists of the places of class \(1\bmod q_0\). There are two scales in this selection: \(W=x^{\varepsilon/6}\) controls the level and \(x^{\delta/6}\le W\) controls the support. The lattice datum is formed from the same sparse seed, two principal levels and junction prime in the stipulated window. Then \(x_1=\lfloor e^W\rfloor\) and \(W^6\le\log b\le W^6+1\); for large \(x\), \(\log\lfloor e^W\rfloor\ge W-1\ge x^{\varepsilon/12}\). This quantifier order permits eventual estimates depending on the fixed modulus, prime and exponents.
+Here \(\Phi_a\) consists of the places of class \(1\bmod q_0\). There are two scales in this selection: \(W=x^{\varepsilon/6}\) controls the level and \(x^{\delta/6}\le W\) controls the support. Concretely, apply the digit construction at the end of this section with its parameter \(W\) replaced by \(W_\delta=x^{\delta/6}\), with largest tested prime at most \(5rk\) and \(d_*=\lceil s\log2/\log W_\delta\rceil\le200/\delta\). Since \(l_0\le81s\le2592\log x\), \(5rk\le45x^{10}\) and \(x^{11}\le2^s\le2^{22}x^{11}\), its four hypotheses hold for every sufficiently large \(x\), and it gives \(D_s\le|\Phi_b|W_\delta^6=|\Phi_b|x^\delta\). The prime \(d\) is prime to \(q_1\), so \(K\) is linearly disjoint from \(\mathbb Q(\boldsymbol\mu_{q_1})\), \(f=[E:K]=\varphi(q_1)\), and the class map identifies \(\Phi\) with \((\mathbb Z/q_1)^\times\). Thus \(\Phi_a\) is a fibre of the reduction \((\mathbb Z/q_1)^\times\to(\mathbb Z/q_0)^\times\); as every prime dividing \(q_1\) divides \(q_0\), it has \(\varphi(q_1)/\varphi(q_0)=D_s\) elements. This gives \(|\Phi_a|=D_s\le|\Phi_b|x^\delta\), and also \(D_s\le|\Phi_b|\log b\) since \(x^\delta\le\log b\). The lattice datum is formed from the same sparse seed, two principal levels and junction prime in the stipulated window. Then \(x_1=\lfloor e^W\rfloor\) and \(W^6\le\log b\le W^6+1\); for large \(x\), \(\log\lfloor e^W\rfloor\ge W-1\ge x^{\varepsilon/12}\). This quantifier order permits eventual estimates depending on the fixed modulus, prime and exponents.
 
 We give the simultaneous construction of the three level primes.
 Write \(L=\log b\) and let \(h_K\) be the class number of \(K\).
@@ -106,6 +110,51 @@ For the Bessel shape of this datum \(n=m/2\), and
 Equating \(r=k+2\varrho+1\) and \(k=r+1-m\) gives
 \(m=2\varrho+2=2n\). Multiplying the two principal-level intervals gives the asserted bounds on \(M\). Since \(q_1x_1\mid b\), \(x_1\) divides \(xb\). This last divisibility permits using the same weight both as a jet order and in a finite-place divisibility estimate.
 \end{proof}
+
+\begin{lemma}[The rank reserve]\label{lem:rank-reserve}
+Let \(x\ge10^{12}\). For the Bessel shape of this datum,
+\[
+ \varrho\ge10^5,\qquad k\ge1000(2\varrho+2)^9=512000\,n^9,\qquad
+ b\ge1000,\qquad b^{10}\le2^\varrho .
+\]
+Consequently \(10^{10}n^4\le n^6\), \(3n^6+12\le\tfrac12n^7\), and
+\(k\) is at least each of \(3248n^7+6864n^4\), \(9040n^4\),
+\(12+72n^3\), \(2000n\) and \(\tfrac12n^7\).
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:scale-book}, \(n=m/2\), so \(\sqrt x/2\le n\le\sqrt x\), and
+\(k=r+1-m\ge x^5+1-2\sqrt x\). Since \(\sqrt x\ge10^6\), we get
+\(\varrho=n-1\ge5\cdot10^5-1\ge10^5\). Since \(2\sqrt x\le x^{9/2}\),
+\(k\ge x^{9/2}(\sqrt x-1)\ge(10^6-1)x^{9/2}\ge512000\,n^9\).
+The scale constraints give \(\log b\ge10^6\log x_1\ge10^{12}\log x\),
+so \(b\ge1000\), and \(100\log\log b\le\log x\) gives
+\(\log b\le x^{1/100}\le x^{-49/100}\sqrt x\le10^{-5}\sqrt x\). Hence
+\(10\log b\le10^{-4}\sqrt x\le(\sqrt x/2-1)\log2\le\varrho\log2\).
+For the consequences, \(n\ge10^5\) gives \(10^{10}n^4\le n^6\) and
+\(\tfrac12n^7-3n^6=n^6(n/2-3)\ge n^6\ge12\). Each of the five listed
+lower bounds for \(k\) is at most \(10112\,n^7\le512000\,n^9\).
+\end{proof}
+In the application \(x\) is sufficiently large, so this lemma applies
+to every datum used in the remainder argument.
+
+\begin{lemma}[The vacuum constant]\label{lem:vacuum-constant}
+There is an integer \(C_{\rm vac}(P)\ge0\), depending only on \(P\), with the following property. For every \(s\) let \(v\) be the vacuum of the standard Hermitian line over \(E\). There is a nonzero scalar \(c\) such that every value \(z\) of \(v^\circ=cv\) at a finite adelic point satisfies \(|\sigma(z)|\le\exp(C_{\rm vac}(P)q_1^2)\) for every field automorphism \(\sigma\) of \(\C\).
+\end{lemma}
+\begin{proof}
+Consider the normalized CM curves \(C\) with multiplication by \(\mathcal O_K\): a lattice \(\Lambda_C\subset\C\) stable under \(\mathcal O_K\), a point \(t_2\) of order two, and the coordinate \(x_c=\wp(z+t_2)-\wp(t_2)=z^2+\cdots\) of the one-curve calculation on p.~\pageref{local:theta-coordinates}ff. Write \(A_C\) for the covolume of \(\Lambda_C\), \(\theta_C\) for the even translated theta section with \(\theta_C(0)=1\), and \(T_u\theta_C(0)=\exp(-\pi|u|^2/2A_C)\,\theta_C(u)\), \(u\in\C\), for the value at zero of its twisted translate of degree one. Translation by a period multiplies the twisted translate by a number of modulus one. So \(|T_u\theta_C(0)|\) is a continuous periodic function of \(u\), hence bounded. The lattices stable under \(\mathcal O_K\) form \(h_K\) homothety classes. Replacing \(\Lambda_C\) by \(\lambda\Lambda_C\) multiplies the quadratic coefficient of \(x_c\) by \(\lambda^{-4}\), so the normalization fixes \(\Lambda_C\) up to a fourth root of unity; and there are three points of order two. Thus there are finitely many \(C\), and
+\[
+ M_P=\sup_{C,\,u\in\C}|T_u\theta_C(0)|
+\]
+is finite and depends only on \(d\). Put \(C_{\rm vac}(P)=\lceil M_P\rceil+2\).
+
+Let \(C\) be the curve of the datum, with lattice \(\Omega\mathcal O_K\), and let \(\sigma\) fix \(K\). By complex multiplication \(\sigma\) carries the normalized model \(y^2+a_1x_cy=x_c^3+x_c\) of \(C\) to the normalized model of a curve \(C^\sigma\) of the same kind, and for every torsion point \(u\in K\Omega\) there is \(u'\in\C\) with \(\sigma(T_u\theta_C(0))=T_{u'}\theta_{C^\sigma}(0)\). Hence \(|\sigma(T_u\theta_C(0))|\le M_P\le e^{M_P}\). If \(\sigma\) does not fix \(K\), complex conjugation after \(\sigma\) fixes \(K\) and changes no absolute value; so this bound holds for every \(\sigma\).
+
+Now take the rank-one case of the passage to the actual vacuum (p.~\pageref{local:vacuum-passage}), where \(b_0=q_1\) and \(M_0=(q_1^2)^f\). Its two identities give \(\sum_ic_iv(t_i)=M_0\ne0\). Choose \(i\) with \(c_i\ne0\) and put \(c=c_i\), so that \(v^\circ=\sum_jH(\gamma_j)\rho(-t_i)F\). The index \(j\) runs over \(M_0\) classes, and each \(H(\gamma_j)\rho(-t_i)\) is a finite translation with its Heisenberg phase. So a value of \(v^\circ\) at a finite adelic point is a sum of \(M_0\) values of \(F\) at finite adelic points, each multiplied by a root of unity. By the approximation and the torsion shifts \(u_i\in K\Omega\) of that passage, a value of \(F\) at a finite adelic point is the product, over the \(q_1\) frame vectors each repeated \(q_1\) times, of torsion values \(T_{u_i}\theta_C(0)\). Every conjugate of a value of \(F\) is thus a product of \(q_1^2\) numbers of modulus at most \(e^{M_P}\). Since \(f=\varphi(q_1)\le q_1\le e^{q_1}\), every conjugate of a value of \(v^\circ\) has modulus at most
+\[
+ (q_1^2)^fe^{M_Pq_1^2}\le e^{2q_1^2}e^{\lceil M_P\rceil q_1^2}=\exp(C_{\rm vac}(P)q_1^2).
+\]
+\end{proof}
+We take \(v^\circ\) as the integral vacuum of rank one. In rank \(n\) the integral vacuum is \(c^nv\), the tensor product of \(n\) copies of \(v^\circ\). Its values at finite adelic points are products of \(n\) values of \(v^\circ\), so all their conjugates have modulus at most \(\exp(C_{\rm vac}(P)q_1^2n)\).
 
 \subsection*{A single sparse set for all coefficient primes}
 We give the sparse seed used for the weights. Put \(l_0=3^{\lfloor\log_3s\rfloor+4}\), so that \(D_s=3l_0 2^s\). Let \(d_*>0\) be the dimension of a digit box, \(W\ge1\), and \(L\) the largest prime to be tested. Assume

@@ -22,9 +22,9 @@ REQUIRED_LC_MODULES = [
     "OrbitalMasses.RiemannHypothesis",
     "GRH",
 ]
-EXPECTED_CON_RON_DECLARATIONS = 219149
-LOCAL_EXPORT_SHA256 = "97368e69364790e4453e4ab076245e3cc4ea6a23c2deea6c0e5c5ec3962d5647"
-LOCAL_EXPORT_BYTES = 4570728561
+EXPECTED_CON_RON_DECLARATIONS = 226313
+LOCAL_EXPORT_SHA256 = "ca3842a5976bf929b6464f03b443b0d878d7e50cf24f9a4362de8c1c657367d1"
+LOCAL_EXPORT_BYTES = 5086968352
 
 
 def require(cond: bool, msg: str) -> None:
@@ -104,7 +104,7 @@ def parse_con_ron(
 
     post_freeze = load_json(con_ron_dir / "post-replay-source-integrity.json")
     require(post_freeze.get("status") == "pass", "Post-replay source freeze check failed")
-    require(post_freeze.get("checked_input_count") == 1261, "Unexpected post-replay frozen input count")
+    require(post_freeze.get("checked_input_count") == 1350, "Unexpected post-replay frozen input count")
     require(
         post_freeze.get("math_source_tree_sha256") == source_integrity["math_source_tree_sha256"],
         "Post-replay mathematical source tree SHA-256 mismatch",
@@ -209,7 +209,7 @@ def main() -> None:
     ad = args.artifacts_dir
     source_integrity = load_json(ad / "preflight-receipts/source-integrity.json")
     require(source_integrity.get("status") == "pass", "Source freeze check did not pass")
-    require(source_integrity.get("checked_input_count") == 1261, "Unexpected frozen input count")
+    require(source_integrity.get("checked_input_count") == 1350, "Unexpected frozen input count")
 
     stage3_dir = ad / "stage-3-receipts"
     stage4_dir = ad / "stage-4-receipts"
@@ -282,7 +282,7 @@ def main() -> None:
             "mathlib_rev": source_integrity["mathlib_rev"],
             "lockfile_sha256": source_integrity["lockfile_sha256"],
             "upstream_mathlib_cache_used": True,
-            "upstream_mathlib_cache_note": "Official pinned Mathlib oleans fetched from cache.mathlib.org; all 1,250 project Lean modules compiled externally from frozen source.",
+            "upstream_mathlib_cache_note": "Official pinned Mathlib oleans fetched from cache.mathlib.org; all 1,339 project Lean modules compiled externally from frozen source.",
         },
         "external_runner_environment": {
             "runner_os": stage1_prov["runner_os"],
@@ -358,14 +358,14 @@ def main() -> None:
 - **Workflow Run:** {run_url}
 - **CI Infrastructure Commit:** `{report['ci_infrastructure_commit']}`
 - **Mathematical Source Tree SHA-256:** `{report['math_source_freeze']['math_source_tree_sha256']}`
-- **Frozen Inputs Verified:** {report['math_source_freeze']['checked_input_count']} / 1261 (`{report['math_source_freeze']['math_lean_file_count']}` Lean modules)
+- **Frozen Inputs Verified:** {report['math_source_freeze']['checked_input_count']} / 1350 (`{report['math_source_freeze']['math_lean_file_count']}` Lean modules)
 
 ## Toolchain & External Provenance
 
 - **Lean:** `{report['toolchain_and_dependencies']['lean_version']}` (`{report['toolchain_and_dependencies']['lean_toolchain']}`)
-- **Mathlib:** `{report['toolchain_and_dependencies']['mathlib_rev']}` (official pinned cache; all 1,250 project modules compiled externally)
+- **Mathlib:** `{report['toolchain_and_dependencies']['mathlib_rev']}` (official pinned cache; all 1,339 project modules compiled externally)
 - **Stage 1 Artifact (`Lib`, 496 modules):** run `{stage1_prov['workflow_run_id']}`, SHA-256 `{stage1_prov['artifact_sha256']}` ({stage1_prov['artifact_bytes']:,} bytes)
-- **Stage 2 Artifact (`GRH` delta, 754 modules):** run `{stage2_prov['workflow_run_id']}`, SHA-256 `{stage2_prov['artifact_sha256']}` ({stage2_prov['artifact_bytes']:,} bytes)
+- **Stage 2 Artifact (`GRH` delta, 843 modules):** run `{stage2_prov['workflow_run_id']}`, SHA-256 `{stage2_prov['artifact_sha256']}` ({stage2_prov['artifact_bytes']:,} bytes)
 
 ## Verified Theorems, Axioms & Independent Kernel Replay
 

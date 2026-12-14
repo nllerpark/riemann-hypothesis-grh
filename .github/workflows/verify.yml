@@ -148,7 +148,7 @@ jobs:
           path: .verification/stage-1/
 
   stage-2-grh-build:
-    name: Stage 2 — Compile Remaining GRH Modules (754 modules) & Publish Artifact
+    name: Stage 2 — Compile Remaining GRH Modules (843 modules) & Publish Artifact
     needs: [preflight, stage-1-lib]
     if: >-
       always() &&
