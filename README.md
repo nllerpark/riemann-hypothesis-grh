@@ -5,6 +5,7 @@
 **Park Junhu · Seoul National University** (`nller.park@snu.ac.kr`)\
 184-page human-readable mathematical argument · Lean 4 formalization · Zero sorry · Independent kernel verification
 
+[![Recorded full external verification: PASS (2026-12-21)](https://img.shields.io/badge/Recorded%20full%20external%20verification-PASS%20%282026--12--21%29-brightgreen)](https://github.com/nllerpark/riemann-hypothesis-grh/actions/runs/50703607467)
 [Recorded full external verification (December 21, 2026)](https://github.com/nllerpark/riemann-hypothesis-grh/actions/runs/50703607467) · [Certification evidence](verification/external/50703607467/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24883549.svg)](https://doi.org/10.5281/zenodo.24883549)
 
@@ -326,10 +327,10 @@ For full hosted CI reproduction, explicitly select `mode=full` when dispatching 
 
 ```sh
 gh workflow run verify.yml --repo nllerpark/riemann-hypothesis-grh \
-  --ref ci/reproduction-fl-v2 -f mode=full
+  --ref main -f mode=full -f heavy_swap_gib=16
 ```
 
-Select the promoted ref after promotion. The workflow defaults to `receipt-only`, which checks the frozen inputs and historical receipts without executing Lean. Full mode builds and checks the project and runs the independent Rust kernel in a single run attempt. See [CI architecture](CI_ARCHITECTURE.md).
+The workflow defaults to `receipt-only`, which checks the frozen inputs and historical receipts without executing Lean. Full mode builds and checks the project and runs the independent Rust kernel in a single run attempt. See [CI architecture](CI_ARCHITECTURE.md).
 
 [Release manifest and reproducibility](RELEASE_MANIFEST.md) · [Repository metadata](REPOSITORY_METADATA.md)
 

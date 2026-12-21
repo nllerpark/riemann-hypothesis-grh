@@ -132,10 +132,10 @@ To request a new full run, use the registered [`verify.yml`](../.github/workflow
 
 ```sh
 gh workflow run verify.yml --repo nllerpark/riemann-hypothesis-grh \
-  --ref ci/reproduction-fl-v2 -f mode=full
+  --ref main -f mode=full -f heavy_swap_gib=16
 ```
 
-After promotion, select the promoted ref instead. The tested workflow defaults to `receipt-only`, which checks frozen source and historical receipt integrity without live compilation or kernel replay. A successful receipt-only run does not certify a full reproduction. Full mode also exposes `heavy_runner` (default `ubuntu-24.04`) and `heavy_swap_gib` (default `0`); it checks the selected runner's real capacity before compilation and again before export and replay.
+The tested workflow defaults to `receipt-only`, which checks frozen source and historical receipt integrity without live compilation or kernel replay. A successful receipt-only run does not certify a full reproduction. Full mode also exposes `heavy_runner` (default `ubuntu-24.04`) and `heavy_swap_gib` (default `0`); it checks the selected runner's real capacity before compilation and again before export and replay.
 
 The design and measured stages are described in [CI_ARCHITECTURE.md](../CI_ARCHITECTURE.md), [CI_DEPENDENCY_DAG.md](../CI_DEPENDENCY_DAG.md), [CI_RUNTIME_AND_COST_ESTIMATE.md](../CI_RUNTIME_AND_COST_ESTIMATE.md) and [CI_TRUST_AND_PROVENANCE.md](../CI_TRUST_AND_PROVENANCE.md). The v1.1.0 external runs and the legacy `kernel-replay.yml` and `con-ron-diagnostic.yml` paths documented there belong to the earlier CI architecture. The December 14 companion essay also predates this external run. Machine reproduction establishes the recorded formal verification scope; scholarly examination remains outstanding.
 

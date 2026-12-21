@@ -22,10 +22,10 @@ Use the registered `verify.yml` entrypoint with explicit full mode:
 
 ```sh
 gh workflow run verify.yml --repo nllerpark/riemann-hypothesis-grh \
-  --ref ci/reproduction-fl-v2 -f mode=full
+  --ref main -f mode=full -f heavy_swap_gib=16
 ```
 
-Select the promoted ref after promotion. The tested default is `receipt-only`. That mode performs preflight and historical receipt integrity checks and skips the live build, audit, export, replay and full certification. The full path supports `heavy_runner` and `heavy_swap_gib` for the preflight, export and replay resource checks. Each full reproduction requires a complete successful attempt; cross-run resume and recovery from a previous attempt are unsupported. Dispatch a new full run after a failed attempt. The legacy `kernel-replay.yml` and `con-ron-diagnostic.yml` workflows remain in the tree, but their old resume inputs and artifact formats are outside the integrated pipeline.
+The tested default is `receipt-only`. That mode performs preflight and historical receipt integrity checks and skips the live build, audit, export, replay and full certification. The full path supports `heavy_runner` and `heavy_swap_gib` for the preflight, export and replay resource checks. Each full reproduction requires a complete successful attempt; cross-run resume and recovery from a previous attempt are unsupported. Dispatch a new full run after a failed attempt. The legacy `kernel-replay.yml` and `con-ron-diagnostic.yml` workflows remain in the tree, but their old resume inputs and artifact formats are outside the integrated pipeline.
 
 ## Historical v1.1.0 architecture (December 8–9, 2026)
 
