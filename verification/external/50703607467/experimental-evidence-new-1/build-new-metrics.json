@@ -1,0 +1,20 @@
+{
+  "stage": "build-new",
+  "command": [
+    "lake",
+    "build",
+    "New"
+  ],
+  "started_utc": "2026-12-21T03:26:39Z",
+  "finished_utc": "2026-12-21T04:13:07Z",
+  "elapsed_seconds": 2788.172,
+  "exit_code": 0,
+  "modules_built": 344,
+  "last_target_index": 9986,
+  "total_targets": 9987,
+  "last_module": "New.A31.FlagSixth",
+  "end_mem_used_mib": 1317.4,
+  "end_mem_total_mib": 15983.9,
+  "end_disk_free_gib": 68.64,
+  "log_file": "/home/runner/work/riemann-hypothesis-grh/riemann-hypothesis-grh/.verification/reproduction/evidence/build-new.log"
+}

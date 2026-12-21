@@ -1,0 +1,21 @@
+{
+  "stage": "con-ron",
+  "command": [
+    "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/con-ron",
+    "--verified",
+    "--jobs=4",
+    "/home/runner/work/riemann-hypothesis-grh/riemann-hypothesis-grh/.verification/reproduction/incoming/terms.ndjson"
+  ],
+  "started_utc": "2026-12-21T04:38:43Z",
+  "finished_utc": "2026-12-21T04:43:17Z",
+  "elapsed_seconds": 273.932,
+  "exit_code": 0,
+  "modules_built": 0,
+  "last_target_index": null,
+  "total_targets": null,
+  "last_module": null,
+  "end_mem_used_mib": 1038.4,
+  "end_mem_total_mib": 15983.9,
+  "end_disk_free_gib": 61.03,
+  "log_file": "/home/runner/work/riemann-hypothesis-grh/riemann-hypothesis-grh/.verification/reproduction/evidence/con-ron.log"
+}

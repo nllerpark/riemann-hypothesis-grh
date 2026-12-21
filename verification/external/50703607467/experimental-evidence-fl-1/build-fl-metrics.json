@@ -1,0 +1,20 @@
+{
+  "stage": "build-fl",
+  "command": [
+    "lake",
+    "build",
+    "+New.Congruences.FontaineLaffaille.LocalLossImport"
+  ],
+  "started_utc": "2026-12-21T02:06:52Z",
+  "finished_utc": "2026-12-21T03:24:12Z",
+  "elapsed_seconds": 4639.553,
+  "exit_code": 0,
+  "modules_built": 100,
+  "last_target_index": 9294,
+  "total_targets": 9294,
+  "last_module": "New.Congruences.FontaineLaffaille.LocalLossImport",
+  "end_mem_used_mib": 1421.8,
+  "end_mem_total_mib": 15982.9,
+  "end_disk_free_gib": 71.38,
+  "log_file": "/home/runner/work/riemann-hypothesis-grh/riemann-hypothesis-grh/.verification/reproduction/evidence/build-fl.log"
+}

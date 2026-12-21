@@ -5,8 +5,7 @@
 **Park Junhu · Seoul National University** (`nller.park@snu.ac.kr`)\
 184-page human-readable mathematical argument · Lean 4 formalization · Zero sorry · Independent kernel verification
 
-[![Lean Build, Statement & Axiom Audit](https://github.com/nllerpark/riemann-hypothesis-grh/actions/workflows/verify.yml/badge.svg)](https://github.com/nllerpark/riemann-hypothesis-grh/actions/workflows/verify.yml)
-[![Independent Kernel Replay](https://github.com/nllerpark/riemann-hypothesis-grh/actions/workflows/kernel-replay.yml/badge.svg)](https://github.com/nllerpark/riemann-hypothesis-grh/actions/workflows/kernel-replay.yml)
+[Recorded full external verification (December 21, 2026)](https://github.com/nllerpark/riemann-hypothesis-grh/actions/runs/50703607467) · [Certification evidence](verification/external/50703607467/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24883549.svg)](https://doi.org/10.5281/zenodo.24883549)
 
 [Read the 184-page manuscript (PDF)](manuscript/main.pdf) · [TeX sources](manuscript/main.tex) · [Public Lean entry point (`GRH.lean`)](GRH.lean) · [Mathematical contributions](MATHEMATICAL_CONTRIBUTIONS.md) · [Verification receipts](RELEASE_MANIFEST.md)
@@ -24,6 +23,7 @@ The accompanying Lean 4 formalization has passed the recorded native and indepen
 | **`sorry` / axioms** | **Zero `sorryAx` dependencies** in the audited theorem closure; depends strictly on the **three standard foundational axioms** `propext`, `Classical.choice`, and `Quot.sound` ([theorems.log](verification/receipts/theorems.log)) |
 | **Native kernel replay** | **`leanchecker` passed** on `GRH`, `OrbitalMasses.RiemannHypothesis`, and `OrbitalMasses.GeneralizedRiemannHypothesis` ([leanchecker.log](verification/receipts/leanchecker.log)) |
 | **Independent Rust kernel** | `con-ron --verified` accepted 226,313 declarations from the 5,086,968,352-byte two-root export ([con-ron.log](verification/receipts/con-ron.log) · [replay.json](verification/receipts/replay.json)); v1.1.0: 219,149 declarations from 4,570,728,561 bytes |
+| **External full reproduction** | Passed on GitHub-hosted Linux x86_64 runners, [run `50703607467`](https://github.com/nllerpark/riemann-hypothesis-grh/actions/runs/50703607467), attempt 1; tested SHA `1ce27bc64eb177ef521241496175bc6197e80db8`. The closure graph and raw export hashes match the local verification. |
 | **Toolchain & library** | Lean 4.35.0, Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`, 1,339 mathematical Lean 4 source files (633,376 lines); v1.1.0: 1,250 files (513,558 lines) |
 | **Direct Fontaine–Laffaille formalization** | The case $p\nmid MJ$ of the local estimate (Lemma 15.10), which the manuscript proves by a Fontaine–Laffaille extension (and also through the Kummer chart), is now proved in Lean by the Fontaine–Laffaille argument. The four other local cases proceed through the Kummer chart, in the manuscript and in Lean ([details](docs/FONTAINE_LAFFAILLE.md)) |
 | Scholarly status | Manuscript and formalization presented for independent mathematical examination. Kernel verification and scholarly acceptance are distinguished throughout this repository. |
@@ -322,6 +322,15 @@ elan toolchain install "$(cat lean-toolchain)"
 bash ./verify.sh
 ```
 
+For full hosted CI reproduction, explicitly select `mode=full` when dispatching `verify.yml`:
+
+```sh
+gh workflow run verify.yml --repo nllerpark/riemann-hypothesis-grh \
+  --ref ci/reproduction-fl-v2 -f mode=full
+```
+
+Select the promoted ref after promotion. The workflow defaults to `receipt-only`, which checks the frozen inputs and historical receipts without executing Lean. Full mode builds and checks the project and runs the independent Rust kernel in a single run attempt. See [CI architecture](CI_ARCHITECTURE.md).
+
 [Release manifest and reproducibility](RELEASE_MANIFEST.md) · [Repository metadata](REPOSITORY_METADATA.md)
 
 ### Recorded Verification Status
@@ -417,7 +426,11 @@ Export SHA-256 of the integrated source tree:
 ca3842a5976bf929b6464f03b443b0d878d7e50cf24f9a4362de8c1c657367d1
 ```
 
-The external GitHub Actions runs recorded above verified v1.1.0. The workflows are started manually and have not yet been run on the integrated source tree; the figures in this subsection are from one local machine. [Verification guide](docs/VERIFICATION.md) · [Release manifest](RELEASE_MANIFEST.md)
+#### Recorded External Verification of the Integrated Source Tree (December 21, 2026)
+
+[Run `50703607467`](https://github.com/nllerpark/riemann-hypothesis-grh/actions/runs/50703607467), attempt 1, ran `.github/workflows/verify.yml` in full mode at commit `1ce27bc64eb177ef521241496175bc6197e80db8` (`ci/reproduction-fl-v2`). All full-mode jobs passed, with 1,339 project modules built from frozen source on GitHub-hosted Ubuntu 24.04 x86_64 runners and official precompiled Mathlib cache at the pinned revision. The two theorem statements, three-axiom closure of 229,785 constants, dependency graph hash, three sequential endpoint `leanchecker` replays, and two-root export were verified. `con-ron --verified` accepted 226,313 declarations from the same 5,086,968,352-byte export with the SHA-256 above. The final certification recorded `status: pass` and `mode: full-reproduction`.
+
+This run used only same-run, same-attempt project build artifacts. The v1.1.0 runs above and the December 14 local measurements remain historical records of their respective executions. The additional all-Fontaine–Laffaille-module replay is recorded locally. External machine reproduction does not establish scholarly acceptance. [External evidence](verification/external/50703607467/) · [Verification guide](docs/VERIFICATION.md) · [Release manifest](RELEASE_MANIFEST.md)
 
 #### Why did I undertake this seemingly expensive experiment?
 

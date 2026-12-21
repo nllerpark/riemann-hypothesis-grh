@@ -1,0 +1,68 @@
+{
+  "archive_bytes": 821947995,
+  "archive_sha256": "654beb19b03a9ca75716c1bd9f4be4c58574fdcf66281184e95903164f08132a",
+  "chain_sha256": "2998e027859332f4f85a2080af4f18c8fe6c0daf532a8ee98069e89c32fe21a2",
+  "export_bytes": 5086968352,
+  "export_exit": 0,
+  "export_seconds": 373.702526638,
+  "export_sha256": "ca3842a5976bf929b6464f03b443b0d878d7e50cf24f9a4362de8c1c657367d1",
+  "identity": {
+    "frozen_commit": "016d66a5ae6ac471915c35715fb4942966540639",
+    "run": {
+      "GITHUB_REPOSITORY": "nllerpark/riemann-hypothesis-grh",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_RUN_ID": "50703607467",
+      "GITHUB_SHA": "1ce27bc64eb177ef521241496175bc6197e80db8",
+      "GITHUB_WORKFLOW_REF": "nllerpark/riemann-hypothesis-grh/.github/workflows/verify.yml@refs/heads/ci/reproduction-fl-v2",
+      "RUNNER_ARCH": "X64",
+      "RUNNER_ENVIRONMENT": "github-hosted",
+      "RUNNER_OS": "Linux"
+    },
+    "schema": "grh-experimental-reproduction/v1",
+    "source": {
+      "checked_input_count": 1350,
+      "frozen_inputs_tree_sha256": "e8443481cb2957eef946b5143ebb0985e8cf36eb2c6d605f77fb25649fd21c63",
+      "git_commit": "1ce27bc64eb177ef521241496175bc6197e80db8",
+      "input_list_sha256": "e8443481cb2957eef946b5143ebb0985e8cf36eb2c6d605f77fb25649fd21c63",
+      "lake_manifest_sha256": "eff792b1a6805c260c624975165cbbc13c799e07268cbbae60b8585a725c9701",
+      "lakefile_sha256": "c5a2babf21977ec95b8363422b54e52fc7ca95ff05630f3e2603e0fecb67ad83",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "lockfile_sha256": "9a578cc7c6ee8f044bb7eba774fd6ec369252ea4b972b9668fd960803714d559",
+      "math_lean_file_count": 1339,
+      "math_source_tree_sha256": "6d5dc2919853137a26a6bf9bf17a6673835cd3a1668106acca29330ec434683f",
+      "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "status": "pass"
+    }
+  },
+  "module": "GRH",
+  "producer": {
+    "job_id": "export",
+    "runner_name": "GitHub Actions 1000000735"
+  },
+  "roots": [
+    "OrbitalMasses.riemannHypothesis",
+    "OrbitalMasses.generalizedRiemannHypothesis"
+  ],
+  "theorem_records": {
+    "OrbitalMasses.generalizedRiemannHypothesis": {
+      "name_id": 1482541,
+      "type_id": 91731085,
+      "value_id": 91731600
+    },
+    "OrbitalMasses.riemannHypothesis": {
+      "name_id": 1482524,
+      "type_id": 91541879,
+      "value_id": 91730758
+    }
+  },
+  "tools": {
+    "binaries": {
+      "con-ron": "60f4ca9fb9436c323789fa49aae33af6dcd1b9b54b43a66b461779ce79fd8eec",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanc": "1e0b075573c5ea98e6b196e35d3b159b93e3226714e28cd8febb30a240ec735c",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074"
+    },
+    "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  }
+}

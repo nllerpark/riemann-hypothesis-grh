@@ -1,0 +1,164 @@
+[
+  {
+    "archive_bytes": 449934489,
+    "archive_sha256": "ebe2bdba277d5ddd80147ba78b11130f379dad24f2a4c059158263b4f428e6bc",
+    "file_count": 3472,
+    "identity": {
+      "frozen_commit": "016d66a5ae6ac471915c35715fb4942966540639",
+      "run": {
+        "GITHUB_REPOSITORY": "nllerpark/riemann-hypothesis-grh",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "50703607467",
+        "GITHUB_SHA": "1ce27bc64eb177ef521241496175bc6197e80db8",
+        "GITHUB_WORKFLOW_REF": "nllerpark/riemann-hypothesis-grh/.github/workflows/verify.yml@refs/heads/ci/reproduction-fl-v2",
+        "RUNNER_ARCH": "X64",
+        "RUNNER_ENVIRONMENT": "github-hosted",
+        "RUNNER_OS": "Linux"
+      },
+      "schema": "grh-experimental-reproduction/v1",
+      "source": {
+        "checked_input_count": 1350,
+        "frozen_inputs_tree_sha256": "e8443481cb2957eef946b5143ebb0985e8cf36eb2c6d605f77fb25649fd21c63",
+        "git_commit": "1ce27bc64eb177ef521241496175bc6197e80db8",
+        "input_list_sha256": "e8443481cb2957eef946b5143ebb0985e8cf36eb2c6d605f77fb25649fd21c63",
+        "lake_manifest_sha256": "eff792b1a6805c260c624975165cbbc13c799e07268cbbae60b8585a725c9701",
+        "lakefile_sha256": "c5a2babf21977ec95b8363422b54e52fc7ca95ff05630f3e2603e0fecb67ad83",
+        "lean_toolchain": "leanprover/lean4:v4.35.0",
+        "lockfile_sha256": "9a578cc7c6ee8f044bb7eba774fd6ec369252ea4b972b9668fd960803714d559",
+        "math_lean_file_count": 1339,
+        "math_source_tree_sha256": "6d5dc2919853137a26a6bf9bf17a6673835cd3a1668106acca29330ec434683f",
+        "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "status": "pass"
+      }
+    },
+    "log_sha256": "ef16bebeb6e57f1e73288e4c1bcabb53604862d2d62d9add073855da480644bb",
+    "metrics_sha256": "33744156097f1598d06afbdc3c6a9b86dfe73143157b1d384a3abdc9020655d7",
+    "olean_count": 496,
+    "parent_sha256": null,
+    "payload_bytes": 1401069994,
+    "producer": {
+      "job_id": "build",
+      "runner_name": "GitHub Actions 1000000731"
+    },
+    "stage": "lib",
+    "tools": {
+      "binaries": {
+        "con-ron": "60f4ca9fb9436c323789fa49aae33af6dcd1b9b54b43a66b461779ce79fd8eec",
+        "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+        "leanc": "1e0b075573c5ea98e6b196e35d3b159b93e3226714e28cd8febb30a240ec735c",
+        "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+        "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074"
+      },
+      "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+    },
+    "upstream_mathlib_cache": "official"
+  },
+  {
+    "archive_bytes": 697014782,
+    "archive_sha256": "41d12f2d8547b0ecb00bc453ec1a7bf0487bfe01e12c0222e452ccc4ddaf7a50",
+    "file_count": 4172,
+    "identity": {
+      "frozen_commit": "016d66a5ae6ac471915c35715fb4942966540639",
+      "run": {
+        "GITHUB_REPOSITORY": "nllerpark/riemann-hypothesis-grh",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "50703607467",
+        "GITHUB_SHA": "1ce27bc64eb177ef521241496175bc6197e80db8",
+        "GITHUB_WORKFLOW_REF": "nllerpark/riemann-hypothesis-grh/.github/workflows/verify.yml@refs/heads/ci/reproduction-fl-v2",
+        "RUNNER_ARCH": "X64",
+        "RUNNER_ENVIRONMENT": "github-hosted",
+        "RUNNER_OS": "Linux"
+      },
+      "schema": "grh-experimental-reproduction/v1",
+      "source": {
+        "checked_input_count": 1350,
+        "frozen_inputs_tree_sha256": "e8443481cb2957eef946b5143ebb0985e8cf36eb2c6d605f77fb25649fd21c63",
+        "git_commit": "1ce27bc64eb177ef521241496175bc6197e80db8",
+        "input_list_sha256": "e8443481cb2957eef946b5143ebb0985e8cf36eb2c6d605f77fb25649fd21c63",
+        "lake_manifest_sha256": "eff792b1a6805c260c624975165cbbc13c799e07268cbbae60b8585a725c9701",
+        "lakefile_sha256": "c5a2babf21977ec95b8363422b54e52fc7ca95ff05630f3e2603e0fecb67ad83",
+        "lean_toolchain": "leanprover/lean4:v4.35.0",
+        "lockfile_sha256": "9a578cc7c6ee8f044bb7eba774fd6ec369252ea4b972b9668fd960803714d559",
+        "math_lean_file_count": 1339,
+        "math_source_tree_sha256": "6d5dc2919853137a26a6bf9bf17a6673835cd3a1668106acca29330ec434683f",
+        "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "status": "pass"
+      }
+    },
+    "log_sha256": "d9d8f61ec371d7d91399ba389c97f734bc66e4a1091728b9638b65e7734079da",
+    "metrics_sha256": "8e88e069c1e142db40495b67a350ae0c8fbdee7746007c345061e5262964fb33",
+    "olean_count": 596,
+    "parent_sha256": "190420c8a67088315b5df94e6f1c289d648d2bcb18f7755e2b3a1c6430788b25",
+    "payload_bytes": 2181699903,
+    "producer": {
+      "job_id": "build",
+      "runner_name": "GitHub Actions 1000000732"
+    },
+    "stage": "fl",
+    "tools": {
+      "binaries": {
+        "con-ron": "60f4ca9fb9436c323789fa49aae33af6dcd1b9b54b43a66b461779ce79fd8eec",
+        "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+        "leanc": "1e0b075573c5ea98e6b196e35d3b159b93e3226714e28cd8febb30a240ec735c",
+        "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+        "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074"
+      },
+      "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+    },
+    "upstream_mathlib_cache": "official"
+  },
+  {
+    "archive_bytes": 1025119072,
+    "archive_sha256": "6fd783c22ef228385d9aad1d509e9a59cc6c79bcea975cca06760ea2a92bb533",
+    "file_count": 6580,
+    "identity": {
+      "frozen_commit": "016d66a5ae6ac471915c35715fb4942966540639",
+      "run": {
+        "GITHUB_REPOSITORY": "nllerpark/riemann-hypothesis-grh",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "50703607467",
+        "GITHUB_SHA": "1ce27bc64eb177ef521241496175bc6197e80db8",
+        "GITHUB_WORKFLOW_REF": "nllerpark/riemann-hypothesis-grh/.github/workflows/verify.yml@refs/heads/ci/reproduction-fl-v2",
+        "RUNNER_ARCH": "X64",
+        "RUNNER_ENVIRONMENT": "github-hosted",
+        "RUNNER_OS": "Linux"
+      },
+      "schema": "grh-experimental-reproduction/v1",
+      "source": {
+        "checked_input_count": 1350,
+        "frozen_inputs_tree_sha256": "e8443481cb2957eef946b5143ebb0985e8cf36eb2c6d605f77fb25649fd21c63",
+        "git_commit": "1ce27bc64eb177ef521241496175bc6197e80db8",
+        "input_list_sha256": "e8443481cb2957eef946b5143ebb0985e8cf36eb2c6d605f77fb25649fd21c63",
+        "lake_manifest_sha256": "eff792b1a6805c260c624975165cbbc13c799e07268cbbae60b8585a725c9701",
+        "lakefile_sha256": "c5a2babf21977ec95b8363422b54e52fc7ca95ff05630f3e2603e0fecb67ad83",
+        "lean_toolchain": "leanprover/lean4:v4.35.0",
+        "lockfile_sha256": "9a578cc7c6ee8f044bb7eba774fd6ec369252ea4b972b9668fd960803714d559",
+        "math_lean_file_count": 1339,
+        "math_source_tree_sha256": "6d5dc2919853137a26a6bf9bf17a6673835cd3a1668106acca29330ec434683f",
+        "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "status": "pass"
+      }
+    },
+    "log_sha256": "5d8588b30a87b9c2b7e2739aceda5d1aa64810dd94942e7eb9ebc188fe407558",
+    "metrics_sha256": "f6aa35a2dec50d7740097d150cf0a8e8e4c7f7ee28431b0f45214a397f58728c",
+    "olean_count": 940,
+    "parent_sha256": "9f603c8f5dabb064d1b16feae39a7e73fc4aba9429e37256ff7f35627a977115",
+    "payload_bytes": 3205406561,
+    "producer": {
+      "job_id": "build",
+      "runner_name": "GitHub Actions 1000000733"
+    },
+    "stage": "new",
+    "tools": {
+      "binaries": {
+        "con-ron": "60f4ca9fb9436c323789fa49aae33af6dcd1b9b54b43a66b461779ce79fd8eec",
+        "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+        "leanc": "1e0b075573c5ea98e6b196e35d3b159b93e3226714e28cd8febb30a240ec735c",
+        "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+        "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074"
+      },
+      "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+    },
+    "upstream_mathlib_cache": "official"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "stage": "leanchecker-OrbitalMasses.RiemannHypothesis",
+  "command": [
+    "lake",
+    "env",
+    "leanchecker",
+    "--verbose",
+    "OrbitalMasses.RiemannHypothesis"
+  ],
+  "started_utc": "2026-12-21T04:33:21Z",
+  "finished_utc": "2026-12-21T04:33:25Z",
+  "elapsed_seconds": 4.786,
+  "exit_code": 0,
+  "modules_built": 0,
+  "last_target_index": null,
+  "total_targets": null,
+  "last_module": null,
+  "end_mem_used_mib": 1217.5,
+  "end_mem_total_mib": 15701.6,
+  "end_disk_free_gib": 73.76,
+  "log_file": "/home/runner/work/riemann-hypothesis-grh/riemann-hypothesis-grh/.verification/reproduction/evidence/leanchecker-OrbitalMasses.RiemannHypothesis.log"
+}

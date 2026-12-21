@@ -1,0 +1,22 @@
+{
+  "stage": "leanchecker-GRH",
+  "command": [
+    "lake",
+    "env",
+    "leanchecker",
+    "--verbose",
+    "GRH"
+  ],
+  "started_utc": "2026-12-21T04:33:25Z",
+  "finished_utc": "2026-12-21T04:33:30Z",
+  "elapsed_seconds": 4.918,
+  "exit_code": 0,
+  "modules_built": 0,
+  "last_target_index": null,
+  "total_targets": null,
+  "last_module": null,
+  "end_mem_used_mib": 1131.8,
+  "end_mem_total_mib": 15701.6,
+  "end_disk_free_gib": 73.76,
+  "log_file": "/home/runner/work/riemann-hypothesis-grh/riemann-hypothesis-grh/.verification/reproduction/evidence/leanchecker-GRH.log"
+}

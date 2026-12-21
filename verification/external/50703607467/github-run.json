@@ -1,0 +1,20 @@
+{
+  "conclusion": "success",
+  "created_at": "2026-12-21T00:51:31Z",
+  "event": "workflow_dispatch",
+  "head_branch": "ci/reproduction-fl-v2",
+  "head_sha": "1ce27bc64eb177ef521241496175bc6197e80db8",
+  "html_url": "https://github.com/nllerpark/riemann-hypothesis-grh/actions/runs/50703607467",
+  "id": 50703607467,
+  "name": "Experimental frozen GRH reproduction",
+  "path": ".github/workflows/verify.yml",
+  "repository": {
+    "full_name": "nllerpark/riemann-hypothesis-grh",
+    "id": 1488108538
+  },
+  "run_attempt": 1,
+  "run_started_at": "2026-12-21T00:51:31Z",
+  "status": "completed",
+  "updated_at": "2026-12-21T04:43:37Z",
+  "workflow_id": 445173455
+}

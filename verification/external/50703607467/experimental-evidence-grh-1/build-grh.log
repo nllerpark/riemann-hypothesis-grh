@@ -1,0 +1,1900 @@
+⚠ [9045/9156] Replayed UnifiedHodgeheg.SchurGramDeterminant
+warning: src/UnifiedHodgeheg/SchurGramDeterminant.lean: imports `Mathlib.Analysis.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/SchurGramDeterminant.lean: imports `Mathlib.Analysis.Matrix.Spectrum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/SchurGramDeterminant.lean: imports `Mathlib.LinearAlgebra.Matrix.Block` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/SchurGramDeterminant.lean: imports `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/SchurGramDeterminant.lean: imports `Mathlib.Topology.Algebra.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9046/9475] Replayed UnifiedHodgeheg.IntegralDVRDuality
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.Algebra.Module.Torsion.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.Data.Matrix.Composition` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.LinearAlgebra.Dual.Basis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.LinearAlgebra.FreeModule.PID` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.LinearAlgebra.Matrix.Basis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.LinearAlgebra.Matrix.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.LinearAlgebra.Matrix.Nondegenerate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.LinearAlgebra.Matrix.ToLin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.RingTheory.DiscreteValuationRing.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.RingTheory.Length` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.RingTheory.Localization.FractionRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.RingTheory.PrincipalIdealDomain` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9047/9475] Replayed Portfolio.GroupSparsityAndPositivity
+warning: src/Portfolio/GroupSparsityAndPositivity.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/GroupSparsityAndPositivity.lean: imports `Mathlib.Data.Matrix.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/GroupSparsityAndPositivity.lean: imports `Mathlib.GroupTheory.OrderOfElement` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/GroupSparsityAndPositivity.lean: imports `Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/GroupSparsityAndPositivity.lean: imports `Mathlib.NumberTheory.LegendreSymbol.AddCharacter` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/GroupSparsityAndPositivity.lean:372:60: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/Portfolio/GroupSparsityAndPositivity.lean:379:50: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [9048/9475] Replayed Portfolio.FINERQuantitative
+warning: src/Portfolio/FINERQuantitative.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/FINERQuantitative.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/FINERQuantitative.lean: imports `Mathlib.Data.Matrix.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/FINERQuantitative.lean: imports `Mathlib.Data.Nat.Totient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/FINERQuantitative.lean: imports `Mathlib.Data.NNRat.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9049/9734] Replayed Portfolio.SPADESHS
+warning: src/Portfolio/SPADESHS.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SPADESHS.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SPADESHS.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SPADESHS.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SPADESHS.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SPADESHS.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SPADESHS.lean: imports `Mathlib.LinearAlgebra.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SPADESHS.lean: imports `Mathlib.RepresentationTheory.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SPADESHS.lean:172:0: automatically included section variable(s) unused in theorem `Portfolio.SPADESHS.adjoint_rep_of_unitary`:
+  [Fintype Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9050/9734] Replayed New.Congruences.FontaineLaffaille.FilteredModules
+warning: src/New/Congruences/FontaineLaffaille/FilteredModules.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/FilteredModules.lean: imports `Mathlib.LinearAlgebra.Span.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9051/9734] Replayed New.Congruences.FontaineLaffaille.StrictnessAndSplitting
+warning: src/New/Congruences/FontaineLaffaille/StrictnessAndSplitting.lean: imports `Mathlib.Algebra.Module.Projective` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9052/9734] Replayed New.Congruences.FontaineLaffaille.StrictnessFL
+warning: src/New/Congruences/FontaineLaffaille/StrictnessFL.lean: imports `Mathlib.LinearAlgebra.Dimension.Finrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/StrictnessFL.lean: imports `Mathlib.LinearAlgebra.Dimension.RankNullity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/StrictnessFL.lean: imports `Mathlib.LinearAlgebra.Dimension.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/StrictnessFL.lean: imports `Mathlib.LinearAlgebra.Dimension.DivisionRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/StrictnessFL.lean: imports `Mathlib.LinearAlgebra.Dimension.Free` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/StrictnessFL.lean: imports `Mathlib.LinearAlgebra.Dimension.StrongRankCondition` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/StrictnessFL.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9053/9734] Replayed New.Congruences.FontaineLaffaille.StrictnessPn
+warning: src/New/Congruences/FontaineLaffaille/StrictnessPn.lean: imports `Mathlib.RingTheory.Length` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/StrictnessPn.lean: imports `Mathlib.RingTheory.Ideal.Quotient.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9056/10184] Replayed Portfolio.SCCLinearAndValuationRing
+warning: src/Portfolio/SCCLinearAndValuationRing.lean: imports `Mathlib.LinearAlgebra.Dimension.Finrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SCCLinearAndValuationRing.lean: imports `Mathlib.LinearAlgebra.Matrix.Block` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SCCLinearAndValuationRing.lean: imports `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SCCLinearAndValuationRing.lean: imports `Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SCCLinearAndValuationRing.lean: imports `Mathlib.LinearAlgebra.Matrix.NonsingularInverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SCCLinearAndValuationRing.lean: imports `Mathlib.LinearAlgebra.Matrix.Reindex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SCCLinearAndValuationRing.lean: imports `Mathlib.LinearAlgebra.Matrix.ToLin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SCCLinearAndValuationRing.lean: imports `Mathlib.RingTheory.LocalRing.ResidueField.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SCCLinearAndValuationRing.lean: imports `Mathlib.RingTheory.Nakayama` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SCCLinearAndValuationRing.lean: imports `Mathlib.RingTheory.Valuation.ValuationRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SCCLinearAndValuationRing.lean:191:8: automatically included section variable(s) unused in theorem `_private.Portfolio.SCCLinearAndValuationRing.0.Portfolio.SCCLinearAndValuationRing.elimColMat_mul_inv`:
+  [IsDomain O]
+  [ValuationRing O]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain O] [ValuationRing O] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Portfolio/SCCLinearAndValuationRing.lean:228:8: automatically included section variable(s) unused in theorem `_private.Portfolio.SCCLinearAndValuationRing.0.Portfolio.SCCLinearAndValuationRing.elimColMat_mul_apply_zero`:
+  [IsDomain O]
+  [ValuationRing O]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain O] [ValuationRing O] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Portfolio/SCCLinearAndValuationRing.lean:241:17: This simp argument is unused:
+  Ne.symm hi0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Portfolio/SCCLinearAndValuationRing.lean:247:8: automatically included section variable(s) unused in theorem `_private.Portfolio.SCCLinearAndValuationRing.0.Portfolio.SCCLinearAndValuationRing.elimColMat_mul_apply_row0`:
+  [IsDomain O]
+  [ValuationRing O]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain O] [ValuationRing O] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Portfolio/SCCLinearAndValuationRing.lean:436:26: `Matrix.reindexAlgEquiv_apply` has been deprecated: Use `Matrix.coe_reindexAlgEquiv` instead
+
+Note: The updated constant has a different type:
+  ∀ {m : Type u_1} {n : Type u_2} (R : Type u_9) (A : Type u_10) [inst : CommSemiring R] [inst_1 : Fintype n]
+    [inst_2 : Fintype m] [inst_3 : DecidableEq m] [inst_4 : DecidableEq n] [inst_5 : Semiring A] [inst_6 : Algebra R A]
+    (e : m ≃ n), ⇑(reindexAlgEquiv R A e) = ⇑(reindex e e)
+instead of
+  ∀ {m : Type u_1} {n : Type u_2} (R : Type u_9) (A : Type u_10) [inst : CommSemiring R] [inst_1 : Fintype n]
+    [inst_2 : Fintype m] [inst_3 : DecidableEq m] [inst_4 : DecidableEq n] [inst_5 : Semiring A] [inst_6 : Algebra R A]
+    (e : m ≃ n) (M : Matrix m m A), (reindexAlgEquiv R A e) M = (reindex e e) M
+warning: src/Portfolio/SCCLinearAndValuationRing.lean:439:13: `Matrix.reindexAlgEquiv_apply` has been deprecated: Use `Matrix.coe_reindexAlgEquiv` instead
+
+Note: The updated constant has a different type:
+  ∀ {m : Type u_1} {n : Type u_2} (R : Type u_9) (A : Type u_10) [inst : CommSemiring R] [inst_1 : Fintype n]
+    [inst_2 : Fintype m] [inst_3 : DecidableEq m] [inst_4 : DecidableEq n] [inst_5 : Semiring A] [inst_6 : Algebra R A]
+    (e : m ≃ n), ⇑(reindexAlgEquiv R A e) = ⇑(reindex e e)
+instead of
+  ∀ {m : Type u_1} {n : Type u_2} (R : Type u_9) (A : Type u_10) [inst : CommSemiring R] [inst_1 : Fintype n]
+    [inst_2 : Fintype m] [inst_3 : DecidableEq m] [inst_4 : DecidableEq n] [inst_5 : Semiring A] [inst_6 : Algebra R A]
+    (e : m ≃ n) (M : Matrix m m A), (reindexAlgEquiv R A e) M = (reindex e e) M
+warning: src/Portfolio/SCCLinearAndValuationRing.lean:440:6: This simp argument is unused:
+  Equiv.apply_eq_iff_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [φ, Matrix.reindexAlgEquiv_apply, Matrix.reindex_apply, Matrix.diagonal_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9057/10184] Replayed UnifiedHodgeheg.ClearingPeeling
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.Algebra.CharP.Frobenius` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.Analysis.Normed.Field.Ultra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.Data.Nat.Log` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.FieldTheory.IsAlgClosed.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.LinearAlgebra.Determinant` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.RingTheory.Length` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.FieldTheory.Separable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.RingTheory.Valuation.ValuationSubring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.Topology.Algebra.Valued.NormedValued` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9058/10184] Replayed Portfolio.TwoPhaseSelection
+warning: src/Portfolio/TwoPhaseSelection.lean:12:0: automatically included section variable(s) unused in theorem `Portfolio.SPADESHS.extend_until_deficiency`:
+  [Module.Finite ℂ V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Module.Finite ℂ V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Portfolio/TwoPhaseSelection.lean:12:63: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9059/10184] Replayed Portfolio.RawTerminalBudget
+warning: src/Portfolio/RawTerminalBudget.lean:80:29: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Portfolio/RawTerminalBudget.lean:80:54: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Portfolio/RawTerminalBudget.lean:80:69: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Portfolio/RawTerminalBudget.lean:80:73: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Portfolio/RawTerminalBudget.lean:80:73: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/Portfolio/RawTerminalBudget.lean:80:29: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Portfolio/RawTerminalBudget.lean:80:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [9060/10184] Replayed Portfolio.MixedPhaseSelection
+warning: src/Portfolio/MixedPhaseSelection.lean:41:23: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Portfolio/MixedPhaseSelection.lean:41:43: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Portfolio/MixedPhaseSelection.lean:41:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Portfolio/MixedPhaseSelection.lean:41:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [9062/10193] Built OrbitalMasses.OrbitalGeometry.RankAdaptiveMassBudget (3.4s)
+warning: OrbitalMasses/OrbitalGeometry/RankAdaptiveMassBudget.lean: imports `Mathlib.Algebra.BigOperators.Intervals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/OrbitalGeometry/RankAdaptiveMassBudget.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/OrbitalGeometry/RankAdaptiveMassBudget.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9063/10193] Built OrbitalMasses.Arithmetic.WeightedPrimeReciprocal (3.6s)
+warning: OrbitalMasses/Arithmetic/WeightedPrimeReciprocal.lean: imports `Mathlib.NumberTheory.PrimeCounting` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/Arithmetic/WeightedPrimeReciprocal.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9064/10193] Built OrbitalMasses.IntegralGeometry.TransverseResponse (3.7s)
+warning: OrbitalMasses/IntegralGeometry/TransverseResponse.lean: imports `Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/IntegralGeometry/TransverseResponse.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9065/10193] Built OrbitalMasses.Determinants.StructuralHookBudget (5.2s)
+warning: OrbitalMasses/Determinants/StructuralHookBudget.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9066/10193] Built OrbitalMasses.IntegralGeometry.StructuralFiniteAverage (4.0s)
+warning: OrbitalMasses/IntegralGeometry/StructuralFiniteAverage.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9067/10193] Built OrbitalMasses.OrbitalGeometry.StructuralAffineOrbit (5.6s)
+warning: OrbitalMasses/OrbitalGeometry/StructuralAffineOrbit.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9068/10193] Built OrbitalMasses.FourierAnalysis.AnalyticFourierWeights (5.7s)
+warning: OrbitalMasses/FourierAnalysis/AnalyticFourierWeights.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9069/10193] Built OrbitalMasses.Arithmetic.StructuralRowCharacters (5.3s)
+warning: OrbitalMasses/Arithmetic/StructuralRowCharacters.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9070/10193] Replayed Statements
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9071/10193] Built OrbitalMasses.IntegralGeometry.StructuralAdjacentInverse (4.9s)
+warning: OrbitalMasses/IntegralGeometry/StructuralAdjacentInverse.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9072/10193] Replayed Lib.Speed
+warning: src/Lib/Speed.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9073/10193] Built OrbitalMasses.Arithmetic.StructuralResidueCharacter (4.9s)
+warning: OrbitalMasses/Arithmetic/StructuralResidueCharacter.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9074/10193] Built OrbitalMasses.Arithmetic.StructuralQuotientCharacter (5.6s)
+warning: OrbitalMasses/Arithmetic/StructuralQuotientCharacter.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9075/10193] Built OrbitalMasses.IntegralGeometry.AnalyticFiniteKernelBound (5.5s)
+warning: OrbitalMasses/IntegralGeometry/AnalyticFiniteKernelBound.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9076/10193] Built OrbitalMasses.Determinants.CofactorResponse (2.6s)
+⚠ [9077/10193] Built OrbitalMasses.Determinants.WeightedShallowCap (5.6s)
+warning: OrbitalMasses/Determinants/WeightedShallowCap.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9078/10193] Built OrbitalMasses.Determinants.StructuralHookUniform (5.5s)
+✔ [9079/10193] Built OrbitalMasses.IntegralGeometry.AnalyticConjugacyTransfer (4.0s)
+✔ [9082/10195] Built OrbitalMasses.IntegralGeometry.StructuralBlockRecursion (5.4s)
+✔ [9083/10195] Built OrbitalMasses.FourierAnalysis.AnalyticFourierOrbit (5.6s)
+✔ [9084/10195] Built OrbitalMasses.IntegralGeometry.StructuralMatrixRowAction (4.6s)
+✔ [9085/10195] Built OrbitalMasses.Arithmetic.StructuralExtensionCharacters (4.8s)
+✔ [9106/10195] Built OrbitalMasses.IntegralGeometry.StructuralModuleKernel (5.5s)
+✔ [9107/10195] Built OrbitalMasses.IntegralGeometry.AnalyticIntegralKernelReduction (5.0s)
+✔ [9125/10198] Built OrbitalMasses.Determinants.HookProductBudget (5.3s)
+✔ [9141/10198] Built OrbitalMasses.OrbitalGeometry.StructuralMirabolicCard (5.1s)
+✔ [9142/10198] Built OrbitalMasses.FourierAnalysis.AnalyticFourierIntertwiners (5.7s)
+✔ [9143/10198] Built OrbitalMasses.OrbitalGeometry.MirabolicSourceBudget (4.6s)
+✔ [9152/10198] Built OrbitalMasses.FourierAnalysis.AnalyticFourierInducedSupport (5.7s)
+✔ [9165/10202] Built OrbitalMasses.OrbitalGeometry.StructuralConcreteExtensionOrbit (4.9s)
+✔ [9166/10202] Built OrbitalMasses.IntegralGeometry.StructuralUnitriangularCard (4.4s)
+ℹ [9168/10202] Replayed Lib.General.NumberTheory.EmbeddingsAndDifferent
+info: src/Lib/General/NumberTheory/EmbeddingsAndDifferent.lean:249:8: Try these:
+  [apply] [grind .] for pattern: [@star (RingHom #3 `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+  [apply] [grind
+    =>] for pattern: [IsTotallyComplex #3 #2, @star (RingHom _ `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+✔ [9173/10202] Built OrbitalMasses.OrbitalGeometry.AnalyticBlockNormalizer (4.8s)
+✔ [9184/10205] Built OrbitalMasses.OrbitalGeometry.StructuralMirabolicSemidirect (5.0s)
+✔ [9186/10205] Built OrbitalMasses.FourierAnalysis.AnalyticFourierAveraging (7.2s)
+✔ [9195/10205] Built OrbitalMasses.IntegralGeometry.AnalyticInductionRestriction (6.7s)
+⚠ [9206/10205] Replayed New.Congruences.FontaineLaffaille.LubinTate
+warning: src/New/Congruences/FontaineLaffaille/LubinTate.lean: imports `Mathlib.RingTheory.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LubinTate.lean: imports `Mathlib.Algebra.Polynomial.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9208/10205] Built OrbitalMasses.IntegralGeometry.StructuralRightStepGroup (5.5s)
+✔ [9221/10209] Built OrbitalMasses.OrbitalGeometry.AnalyticAdelicCokernel (5.3s)
+ℹ [9224/10214] Replayed Lib.GLn.SchurModule.WeylKernel
+info: src/Lib/GLn/SchurModule/WeylKernel.lean:283:2: Try these:
+  [apply] [grind
+    =] for pattern: [@DFunLike.coe (Finsupp (Prod #5 `[ℕ]) `[ℕ] `[Nat.instMulZeroClass.toZero]) (Prod _ `[ℕ]) _ _ (@diagramWeight _ #4 #2 #3) (@Prod.mk _ `[ℕ] #1 #0)]
+  [apply] [grind
+    =_] for pattern: [@HAdd.hAdd `[ℕ] `[ℕ] `[ℕ] `[instHAdd] _ (@DFunLike.coe (Finsupp (Prod #5 `[ℕ]) `[ℕ] `[Nat.instMulZeroClass.toZero]) (Prod _ `[ℕ]) _ _ (@diagramWeight _ #4 #2 #3) (@Prod.mk _ `[ℕ] #1 (#0 + 1)))]
+⚠ [9231/10214] Replayed New.Congruences.FontaineLaffaille.LubinTateFormalGroup
+warning: src/New/Congruences/FontaineLaffaille/LubinTateFormalGroup.lean: imports `Mathlib.RingTheory.PowerSeries.Substitution` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LubinTateFormalGroup.lean: imports `Mathlib.RingTheory.MvPowerSeries.Substitution` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LubinTateFormalGroup.lean: imports `Mathlib.RingTheory.FormalGroup.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LubinTateFormalGroup.lean: imports `Mathlib.FieldTheory.Finite.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LubinTateFormalGroup.lean: imports `Mathlib.RingTheory.WittVector.DiscreteValuationRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9232/10214] Built OrbitalMasses.OrbitalGeometry.StructuralMatrixMirabolic (4.9s)
+✔ [9233/10214] Built OrbitalMasses.FourierAnalysis.StructuralBesselCard (6.3s)
+✔ [9240/10214] Built OrbitalMasses.Arithmetic.StructuralRightStepCharacter (5.8s)
+✔ [9263/10214] Built OrbitalMasses.FourierAnalysis.AnalyticFourierHomEquiv (6.4s)
+✔ [9264/10214] Built OrbitalMasses.OrbitalGeometry.StructuralAdelicModuleKernel (4.8s)
+✔ [9266/10214] Built OrbitalMasses.OrbitalGeometry.AnalyticAdelicKernelBound (5.0s)
+✔ [9271/10214] Built OrbitalMasses.OrbitalGeometry.WeightedFixer (5.0s)
+✔ [9290/10217] Built OrbitalMasses.IntegralGeometry.StructuralFiniteOrders (4.7s)
+✔ [9295/10217] Built OrbitalMasses.Arithmetic.StructuralRightChainCharacter (4.0s)
+✔ [9307/10217] Built OrbitalMasses.Arithmetic.WeightedEulerNearOne (5.5s)
+✔ [9308/10217] Built OrbitalMasses.OrbitalGeometry.AnalyticCorrectionQuotient (6.6s)
+✔ [9317/10217] Built OrbitalMasses.FourierAnalysis.AnalyticInducedFourierFiber (8.3s)
+ℹ [9320/10218] Replayed Lib.CM.ConjugateCurve
+info: src/Lib/CM/ConjugateCurve.lean:338:8: Try these:
+  [apply] [grind
+    =] for pattern: [@DFunLike.coe (AlgEquiv (@Subtype `[ℂ] _) `[ℂ] `[ℂ] _ `[Complex.instSemiring] `[Complex.instSemiring] _ _) `[ℂ] `[fun
+      x ↦
+    ℂ] _ #1 #2]
+  [apply] [grind
+    =>] for pattern: [@Membership.mem `[ℂ] `[Subring ℂ] `[SetLike.instMembership] (quadInt #3) #2, @DFunLike.coe (AlgEquiv (@Subtype `[ℂ] _) `[ℂ] `[ℂ] _ `[Complex.instSemiring] `[Complex.instSemiring] _ _) `[ℂ] `[fun
+      x ↦
+    ℂ] _ #1 #2]
+⚠ [9334/10218] Replayed New.Congruences.FontaineLaffaille.O5ChartFreeFixedRatios
+warning: src/New/Congruences/FontaineLaffaille/O5ChartFreeFixedRatios.lean: imports `Mathlib.FieldTheory.Galois.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/O5ChartFreeFixedRatios.lean: imports `Mathlib.FieldTheory.Separable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9335/10218] Built OrbitalMasses.Arithmetic.ScaledMassBudget (2.5s)
+✔ [9336/10224] Built OrbitalMasses.OrbitalGeometry.StructuralMirabolicBudget (5.9s)
+⚠ [9351/10225] Replayed Lib.DiscreteSeries.Bruhat.QuadricBlocks
+warning: src/Lib/DiscreteSeries/Bruhat/QuadricBlocks.lean: imports `Mathlib.Probability.Kernel.Composition.MeasureCompProd` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9358/10225] Replayed New.Congruences.FontaineLaffaille.LubinTateCharacter
+warning: src/New/Congruences/FontaineLaffaille/LubinTateCharacter.lean: imports `Mathlib.Analysis.SpecificLimits.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LubinTateCharacter.lean: imports `Mathlib.Analysis.Normed.Group.InfiniteSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9362/10225] Built OrbitalMasses.Arithmetic.StructuralEdgeCharacter (4.5s)
+⚠ [9373/10225] Replayed Lib.DiscreteSeries.Bruhat.FourierKernels
+warning: src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean: imports `Mathlib.Probability.Kernel.Composition.IntegralCompProd` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9376/10225] Replayed Lib.LocalGL.Iwahori.QuadraticRelation
+info: src/Lib/LocalGL/Iwahori/QuadraticRelation.lean:56:2: Try this:
+  [apply] [grind
+    =] for pattern: [@Membership.mem (Units _ _) (Subgroup (Units _ _) _) _ (@blockParahoric #5 #4 #3 #2 #1) #0]
+✔ [9380/10225] Built OrbitalMasses.Arithmetic.WeightedQuarterEuler (5.5s)
+⚠ [9404/10228] Replayed New.Congruences.FontaineLaffaille.LubinTateColemanPeriod
+warning: src/New/Congruences/FontaineLaffaille/LubinTateColemanPeriod.lean: imports `Mathlib.LinearAlgebra.Vandermonde` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LubinTateColemanPeriod.lean: imports `Mathlib.RingTheory.WittVector.Truncated` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LubinTateColemanPeriod.lean: imports `Mathlib.RingTheory.PowerSeries.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9407/10228] Built OrbitalMasses.Determinants.AnalyticCorrectionCardBound (5.0s)
+⚠ [9428/10229] Replayed Lib.DiscreteSeries.Bruhat.SphereFibres
+warning: src/Lib/DiscreteSeries/Bruhat/SphereFibres.lean: imports `Mathlib.Probability.Kernel.WithDensity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9440/10229] Replayed New.Congruences.FontaineLaffaille.TorsionRealization
+warning: src/New/Congruences/FontaineLaffaille/TorsionRealization.lean: imports `Mathlib.RepresentationTheory.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9443/10229] Built OrbitalMasses.OrbitalGeometry.TwoRankMassBudget (3.1s)
+warning: OrbitalMasses/OrbitalGeometry/TwoRankMassBudget.lean: imports `Mathlib.Algebra.BigOperators.Intervals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/OrbitalGeometry/TwoRankMassBudget.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/OrbitalGeometry/TwoRankMassBudget.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9487/10233] Replayed Lib.SiegelWeil.NeighbourLattices
+warning: src/Lib/SiegelWeil/NeighbourLattices.lean: imports `Mathlib.LinearAlgebra.Projectivization.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9515/10233] Replayed New.Congruences.FontaineLaffaille.TcrisExactness
+warning: src/New/Congruences/FontaineLaffaille/TcrisExactness.lean: imports `Mathlib.RepresentationTheory.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9520/10233] Replayed New.Congruences.FontaineLaffaille.FLFullFaithfulnessGeneral
+warning: src/New/Congruences/FontaineLaffaille/FLFullFaithfulnessGeneral.lean: imports `Mathlib.Algebra.Polynomial.HasseDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/FLFullFaithfulnessGeneral.lean: imports `Mathlib.NumberTheory.Padics.PadicVal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/New/Congruences/FontaineLaffaille/FLFullFaithfulnessGeneral.lean:3025:58: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [9531/10233] Built OrbitalMasses.OrbitalGeometry.Cycle (2.8s)
+warning: OrbitalMasses/OrbitalGeometry/Cycle.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/OrbitalGeometry/Cycle.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9549/10233] Replayed New.Congruences.FontaineLaffaille.LaffailleExistence
+warning: src/New/Congruences/FontaineLaffaille/LaffailleExistence.lean: imports `Mathlib.NumberTheory.Padics.Hensel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LaffailleExistence.lean: imports `Mathlib.LinearAlgebra.Determinant` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LaffailleExistence.lean: imports `Mathlib.LinearAlgebra.FreeModule.PID` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9551/10233] Replayed New.Congruences.FontaineLaffaille.UnramifiedFLComparison
+warning: src/New/Congruences/FontaineLaffaille/UnramifiedFLComparison.lean: imports `Mathlib.RingTheory.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/UnramifiedFLComparison.lean: imports `Mathlib.RingTheory.Flat.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/UnramifiedFLComparison.lean: imports `Mathlib.FieldTheory.Finite.GaloisField` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9558/10233] Built OrbitalMasses.IntegralGeometry.AnalyticLittleGroupStep (6.9s)
+⚠ [9577/10233] Replayed New.Congruences.FontaineLaffaille.LaffailleBoundedness
+warning: src/New/Congruences/FontaineLaffaille/LaffailleBoundedness.lean: imports `Mathlib.Topology.Algebra.Valued.ValuedField` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LaffailleBoundedness.lean: imports `Mathlib.LinearAlgebra.Matrix.Block` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9579/10233] Replayed New.Congruences.FontaineLaffaille.GeneralUnramifiedFullFaithfulness
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean: imports `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean: imports `Mathlib.LinearAlgebra.Matrix.NonsingularInverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean: imports `Mathlib.FieldTheory.Finite.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean:1674:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean:1675:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean:1779:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean:1852:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean:1906:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean:2306:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean:3441:5: Variable name `P` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _P
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean:4146:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean:4332:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean:4291:8: Variable name `hperf'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hperf'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9581/10233] Replayed New.Congruences.FontaineLaffaille.YonedaVanishing
+warning: src/New/Congruences/FontaineLaffaille/YonedaVanishing.lean:62:0: automatically included section variable(s) unused in theorem `New.Congruences.FontaineLaffaille.modPairing_equivariant`:
+  [TopologicalSpace Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9583/10233] Replayed New.Congruences.FontaineLaffaille.CoefficientProjectivity
+warning: src/New/Congruences/FontaineLaffaille/CoefficientProjectivity.lean: imports `Mathlib.RingTheory.Flat.EquationalCriterion` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/CoefficientProjectivity.lean: imports `Mathlib.RingTheory.WittVector.Complete` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9589/10233] Built OrbitalMasses.Determinants.WeightedScalarSeparation (4.0s)
+warning: OrbitalMasses/Determinants/WeightedScalarSeparation.lean: imports `Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9591/10233] Built OrbitalMasses.Nonvanishing.AnalyticRegularEndpoint (5.4s)
+⚠ [9605/10233] Replayed New.Congruences.FontaineLaffaille.FontaineWeakAdmissibility
+warning: src/New/Congruences/FontaineLaffaille/FontaineWeakAdmissibility.lean: imports `Mathlib.FieldTheory.Fixed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/FontaineWeakAdmissibility.lean: imports `Mathlib.FieldTheory.Galois.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/FontaineWeakAdmissibility.lean: imports `Mathlib.RingTheory.Norm.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/FontaineWeakAdmissibility.lean: imports `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9607/10233] Replayed New.Congruences.FontaineLaffaille.SimpleObjectClassification
+warning: src/New/Congruences/FontaineLaffaille/SimpleObjectClassification.lean: imports `Mathlib.FieldTheory.IsAlgClosed.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/SimpleObjectClassification.lean: imports `Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/SimpleObjectClassification.lean: imports `Mathlib.FieldTheory.Separable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/SimpleObjectClassification.lean: imports `Mathlib.RingTheory.Nullstellensatz` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/SimpleObjectClassification.lean: imports `Mathlib.RingTheory.Jacobson.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9617/10233] Built OrbitalMasses.Determinants.WeightedIdealZetaTwo (6.8s)
+✔ [9618/10233] Built OrbitalMasses.Determinants.WeightedIdealZetaNearOne (6.5s)
+⚠ [9621/10233] Built OrbitalMasses.IntegralGeometry.StructuralInventoryZeta (5.5s)
+warning: OrbitalMasses/IntegralGeometry/StructuralInventoryZeta.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9622/10233] Built OrbitalMasses.Determinants.WeightedScalarAtChosen (5.0s)
+⚠ [9630/10247] Replayed Lib.General.LinearAlgebra.BlockEmbeddings
+warning: src/Lib/General/LinearAlgebra/BlockEmbeddings.lean: imports `Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9640/10247] Replayed New.Congruences.FontaineLaffaille.O1UnconditionalExt1
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:71:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:119:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:171:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:302:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:303:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:743:29: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:745:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:780:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:814:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:814:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:825:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:825:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:560:37: This simp argument is unused:
+  one_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.sub_self, coeffC, one_mul] at h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:560:46: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.sub_self, coeffC, one_pow] at h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:583:38: This simp argument is unused:
+  hnext_ne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bFlat, ↓reduceIte, hnext]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:605:43: This simp argument is unused:
+  hnext_ne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bFlat, hj0, ↓reduceIte, hnext]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:899:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:1109:16: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:1336:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:1370:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:1404:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:1415:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:1602:12: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:1777:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:2114:10: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:2554:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:2758:8: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:2951:12: Unused tactic linter: `change c.1 • e₀ ∈ E.fil j` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:3071:33: This simp argument is unused:
+  A₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [FLModule.rankOneUnit]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:3576:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:3722:31: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.smul_apply, hne.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:4992:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5120:57: This simp argument is unused:
+  hne1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Q, Polynomial.coeff_X_pow, Polynomial.coeff_X, hne1.symm] at hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5186:26: `Submodule.linearProjOfIsCompl` has been deprecated: Use `Submodule.projectionOnto` instead
+
+Hint: Replace the deprecated name:
+  S̵u̵b̵m̵o̵d̵u̵l̵e̵.̵l̵i̵n̵e̵a̵r̵P̵r̵o̵j̵O̵f̵I̵s̵C̵o̵m̵p̵l̵p̲r̲o̲j̲e̲c̲t̲i̲o̲n̲O̲n̲t̲o̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5208:35: `Submodule.linearProjOfIsCompl_apply_left` has been deprecated: Use `Submodule.projectionOnto_apply_left` instead
+
+Hint: Replace the deprecated name:
+  S̵u̵b̵m̵o̵d̵u̵l̵e̵.̵l̵i̵n̵e̵a̵r̵P̵r̵o̵j̵O̵f̵I̵s̵C̵o̵m̵p̵l̵_̵a̵p̵p̵l̵y̵_̵l̵e̵f̵t̵p̲r̲o̲j̲e̲c̲t̲i̲o̲n̲O̲n̲t̲o̲_̲a̲p̲p̲l̲y̲_̲l̲e̲f̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5212:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Algebra.smul_def, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5255:16: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5260:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5261:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5614:20: This simp argument is unused:
+  ← map_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5736:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5737:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5858:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5859:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5950:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5951:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5952:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:6216:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:6242:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9649/10247] Built OrbitalMasses.Arithmetic.AnalyticCoinducedCharacter (5.9s)
+✔ [9665/10247] Built OrbitalMasses.IntegralGeometry.AnalyticCoinductionTransport (5.8s)
+⚠ [9666/10247] Replayed New.Congruences.FontaineLaffaille.O3UnramifiedRealization
+warning: src/New/Congruences/FontaineLaffaille/O3UnramifiedRealization.lean: imports `Mathlib.RingTheory.WittVector.DiscreteValuationRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/O3UnramifiedRealization.lean:949:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O3UnramifiedRealization.lean:1788:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O3UnramifiedRealization.lean:2183:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O3UnramifiedRealization.lean:2184:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9667/10247] Replayed New.Congruences.FontaineLaffaille.O1MixedWeightExt1
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:3101:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:3101:33: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:3114:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:3274:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:3274:32: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:3287:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:3490:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:3538:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:4570:96: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:4610:91: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:4619:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:4619:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:4632:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [9668/10247] Built OrbitalMasses.FourierAnalysis.WeightedPhasePacking (5.1s)
+✔ [9677/10247] Built OrbitalMasses.Determinants.GramRadiusBudget (5.0s)
+⚠ [9685/10247] Replayed New.Congruences.FontaineLaffaille.CyclicCartierDual
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:33:0: automatically included section variable(s) unused in theorem `New.Congruences.FontaineLaffaille.isPrimitivePeriod_dual`:
+  hp
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hp in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:61:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:76:8: automatically included section variable(s) unused in theorem `_private.New.Congruences.FontaineLaffaille.CyclicCartierDual.0.New.Congruences.FontaineLaffaille.dualRC_fun_smul`:
+  hp
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hp in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:129:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:153:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:96:39: Variable name `hperf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hperf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:176:16: This simp argument is unused:
+  uMStar.inv_val
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:215:40: This simp argument is unused:
+  uAStar.inv_val
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:307:19: This simp argument is unused:
+  LinearMap.mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [LinearMap.mem_ker]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:307:40: This simp argument is unused:
+  LinearMap.mem_ker
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [LinearMap.mem_range]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:319:18: This simp argument is unused:
+  MStar
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [FLModule.rankOneUnit, hle]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:355:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:367:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:371:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:507:19: This simp argument is unused:
+  M
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [FLModule.rankOneUnit, le_refl, dite_true, LinearMap.coe_mk, AddHom.coe_mk, Nat.sub_self, pow_zero,
+    one_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9686/10247] Replayed New.Congruences.FontaineLaffaille.CyclicResidueTrace
+warning: src/New/Congruences/FontaineLaffaille/CyclicResidueTrace.lean: imports `Mathlib.FieldTheory.Finite.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9690/10247] Built OrbitalMasses.FourierAnalysis.AnalyticCoinducedEnergy (5.7s)
+✔ [9700/10247] Built OrbitalMasses.Arithmetic.TwistPV (5.6s)
+✔ [9701/10247] Built OrbitalMasses.Determinants.ElementaryDetector (4.8s)
+⚠ [9712/10247] Replayed New.Congruences.FontaineLaffaille.CyclicRankOneExt
+warning: src/New/Congruences/FontaineLaffaille/CyclicRankOneExt.lean:2003:96: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/CyclicRankOneExt.lean:2053:91: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/New/Congruences/FontaineLaffaille/CyclicRankOneExt.lean:2062:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/CyclicRankOneExt.lean:2062:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/CyclicRankOneExt.lean:2080:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [9716/10247] Built OrbitalMasses.IntegralGeometry.AnalyticIntersectionStep (5.7s)
+✔ [9723/10247] Built OrbitalMasses.FourierAnalysis.AnalyticAmbientInducedEnergy (4.7s)
+✔ [9726/10247] Built OrbitalMasses.Determinants.GramMinorBudget (5.0s)
+✔ [9727/10247] Built OrbitalMasses.IntegralGeometry.AnalyticCentralCoordinates (4.5s)
+⚠ [9728/10247] Built OrbitalMasses.Arithmetic.TwistPolynomial (5.6s)
+warning: OrbitalMasses/Arithmetic/TwistPolynomial.lean: imports `Mathlib.NumberTheory.LSeries.Dirichlet` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9749/10251] Replayed New.Congruences.FontaineLaffaille.O1GeneralExt1
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:222:8: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:238:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:367:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:191:61: This simp argument is unused:
+  Subtype.coe_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [valB, Submodule.coe_add, Submodule.coe_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:558:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:624:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:758:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:769:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:957:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:1078:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:1094:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:1109:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:1110:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:1186:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:1187:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:1194:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:1289:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9754/10251] Built OrbitalMasses.IntegralGeometry.StructuralShearChartPacking (4.6s)
+✔ [9755/10251] Built OrbitalMasses.IntegralGeometry.AnalyticFullNormalStep (5.6s)
+⚠ [9773/10255] Replayed New.Congruences.FontaineLaffaille.O6CrystallineBridge
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:26:47: Ambiguous namespace `Submodule`: it is interpreted as `_root_.New.Congruences.FontaineLaffaille.Submodule` because this `open` occurs inside `namespace New.Congruences.FontaineLaffaille`, while `_root_.Submodule` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.New.Congruences.FontaineLaffaille.Submodule`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:38:0: automatically included section variable(s) unused in theorem `New.Congruences.FontaineLaffaille.inClass_isCrystalline_of_top`:
+  [Module.Free ℤ_[p] O]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Module.Free ℤ_[p] O] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:92:0: automatically included section variable(s) unused in theorem `New.Congruences.FontaineLaffaille.crysCocycles_pair_toBcris_witness`:
+  [Module.Free ℤ_[p] O]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Module.Free ℤ_[p] O] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:398:33: Variable name `hY` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hY
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:398:56: Variable name `hL` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hL
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:519:33: Variable name `hY` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hY
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:519:56: Variable name `hL` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hL
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:1287:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:1289:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:1889:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:1892:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:2149:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:2152:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:2165:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9777/10255] Built OrbitalMasses.FourierAnalysis.StructuralRightFourierStep (7.3s)
+⚠ [9781/10255] Built OrbitalMasses.Arithmetic.TwistDetector (4.9s)
+warning: OrbitalMasses/Arithmetic/TwistDetector.lean: imports `Mathlib.Analysis.SumIntegralComparisons` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/Arithmetic/TwistDetector.lean: imports `Mathlib.Analysis.SpecialFunctions.Integrals.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9784/10255] Replayed Lib.SiegelWeil.UnramifiedSeries.VacuumCoefficients
+warning: src/Lib/SiegelWeil/UnramifiedSeries/VacuumCoefficients.lean: imports `Mathlib.LinearAlgebra.Projectivization.Cardinality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9800/10255] Built OrbitalMasses.Determinants.StructuralGramImage (4.7s)
+⚠ [9801/10255] Replayed New.A31.ZeroDyadic
+warning: src/New/A31/ZeroDyadic.lean: imports `Mathlib.NumberTheory.Divisors` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/A31/ZeroDyadic.lean: imports `Mathlib.Data.Nat.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/A31/ZeroDyadic.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9805/10255] Built OrbitalMasses.IntegralGeometry.AnalyticMatrixLittleGroup (7.6s)
+✔ [9806/10255] Built OrbitalMasses.FourierAnalysis.WeightedPhaseIntegrality (5.4s)
+✔ [9810/10255] Built OrbitalMasses.Arithmetic.AnalyticFullRowCharacter (5.8s)
+✔ [9811/10255] Built OrbitalMasses.Arithmetic.StructuralActualResidue (4.5s)
+⚠ [9832/10258] Built OrbitalMasses.Arithmetic.TwistFamily (6.1s)
+warning: OrbitalMasses/Arithmetic/TwistFamily.lean: imports `Mathlib.Algebra.Order.Chebyshev` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/Arithmetic/TwistFamily.lean: imports `Mathlib.Algebra.BigOperators.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9833/10258] Built OrbitalMasses.IntegralGeometry.StructuralPrefixKernelCount (5.1s)
+warning: OrbitalMasses/IntegralGeometry/StructuralPrefixKernelCount.lean: imports `Mathlib.FieldTheory.Finiteness` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9834/10258] Built OrbitalMasses.IntegralGeometry.StructuralSharedImage (4.9s)
+✔ [9835/10258] Built OrbitalMasses.OrbitalGeometry.MirabolicIndexCard (4.5s)
+✔ [9837/10258] Built OrbitalMasses.IntegralGeometry.StructuralRightReassembly (6.0s)
+✔ [9839/10258] Built OrbitalMasses.Determinants.StructuralInventoryBudget (5.1s)
+✔ [9848/10258] Built OrbitalMasses.OrbitalGeometry.AnalyticClassLattice (5.7s)
+✔ [9854/10260] Built OrbitalMasses.Determinants.StructuralLiftCorrection (5.8s)
+✔ [9855/10260] Built OrbitalMasses.FourierAnalysis.StructuralActualPhase (5.6s)
+✔ [9856/10260] Built OrbitalMasses.OrbitalGeometry.Adelic (10s)
+✔ [9857/10260] Built OrbitalMasses.Arithmetic.MellinCut (5.9s)
+✔ [9858/10260] Built OrbitalMasses.IntegralGeometry.StructuralRightNextSubgroup (4.6s)
+✔ [9860/10260] Built OrbitalMasses.IntegralGeometry.StructuralKernelAverage (4.8s)
+⚠ [9861/10260] Built OrbitalMasses.Determinants.ActualPrefixDiscriminant (4.4s)
+warning: OrbitalMasses/Determinants/ActualPrefixDiscriminant.lean: imports `Mathlib.RingTheory.Ideal.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9862/10260] Built OrbitalMasses.OrbitalGeometry.WeightedCutoffTail (4.0s)
+✔ [9873/10262] Built OrbitalMasses.IntegralGeometry.StructuralFixedInventory (6.0s)
+✔ [9874/10262] Built OrbitalMasses.OrbitalGeometry.WeightedMassZetaReplacement (8.4s)
+✔ [9877/10262] Built OrbitalMasses.OrbitalGeometry.MassSharper (8.1s)
+✔ [9878/10262] Built OrbitalMasses.Determinants.StructuralCorrectionDenominator (5.2s)
+✔ [9879/10262] Built OrbitalMasses.OrbitalGeometry.MassIndependentParameters (8.0s)
+✔ [9880/10262] Built OrbitalMasses.FourierAnalysis.GaussianTail (6.5s)
+✔ [9893/10262] Built OrbitalMasses.Arithmetic.SharpChannels (5.1s)
+✔ [9895/10262] Built OrbitalMasses.OrbitalGeometry.StructuralActualRootTuple (5.7s)
+✔ [9897/10262] Built OrbitalMasses.Arithmetic.StructuralRightNextCharacter (5.7s)
+✔ [9900/10262] Built OrbitalMasses.IntegralGeometry.StructuralLeftReassembly (4.6s)
+✔ [9911/10262] Built OrbitalMasses.OrbitalGeometry.RankAdaptiveMassRatio (4.5s)
+✔ [9913/10262] Built OrbitalMasses.Arithmetic.ZeroMellinPrice (5.5s)
+✔ [9914/10262] Built OrbitalMasses.Determinants.Bottom (7.2s)
+✔ [9915/10262] Built OrbitalMasses.FourierAnalysis.StructuralSinglePhase (4.9s)
+✔ [9931/10262] Built OrbitalMasses.IntegralGeometry.StructuralLeftEdgeExtension (5.1s)
+⚠ [9932/10262] Built OrbitalMasses.Determinants.StructuralActualHookIndex (4.7s)
+warning: OrbitalMasses/Determinants/StructuralActualHookIndex.lean: imports `Mathlib.LinearAlgebra.Matrix.Reindex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9933/10262] Built OrbitalMasses.IntegralGeometry.StructuralRightIterationGroup (8.5s)
+✔ [9934/10262] Built OrbitalMasses.IntegralGeometry.StructuralRestrictedCollision (4.9s)
+✔ [9943/10262] Built OrbitalMasses.IntegralGeometry.StructuralLeftGroup (7.6s)
+✔ [9944/10262] Built OrbitalMasses.OrbitalGeometry.StructuralActualSingleRoot (5.3s)
+✔ [9945/10262] Built OrbitalMasses.Determinants.StructuralActualHookSubgroup (4.5s)
+✔ [9946/10262] Built OrbitalMasses.OrbitalGeometry.WeightedScalarFrame (4.7s)
+✔ [9955/10262] Built OrbitalMasses.Arithmetic.SieveFloor (7.7s)
+✔ [9956/10262] Built OrbitalMasses.Nonvanishing.StructuralRightEndpoint (5.7s)
+✔ [9968/10264] Built OrbitalMasses.Arithmetic.StructuralLeftCharacter (5.8s)
+✔ [9969/10264] Built OrbitalMasses.IntegralGeometry.StructuralRestrictedBlockSquares (6.7s)
+✔ [9970/10264] Built OrbitalMasses.IntegralGeometry.StructuralRightRecursiveStep (7.4s)
+✔ [9971/10264] Built OrbitalMasses.Determinants.WeightedScalarDual (5.6s)
+✔ [9985/10264] Built OrbitalMasses.OrbitalGeometry.WeightedActualSupport (6.1s)
+✔ [9986/10264] Built OrbitalMasses.IntegralGeometry.StructuralLeftIterationGroup (6.0s)
+✔ [9989/10269] Built OrbitalMasses.IntegralGeometry.StructuralLeftEdgeTower (4.0s)
+✔ [9990/10269] Built OrbitalMasses.OrbitalGeometry.WeightedCompactRemainder (9.1s)
+✔ [9991/10269] Built OrbitalMasses.OrbitalGeometry.MassTwoRank (5.2s)
+✔ [10000/10269] Built OrbitalMasses.OrbitalGeometry.MassSharperBudget (4.0s)
+⚠ [10001/10269] Built OrbitalMasses.OrbitalGeometry.Flags (5.8s)
+warning: OrbitalMasses/OrbitalGeometry/Flags.lean: imports `Mathlib.LinearAlgebra.Basis.VectorSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/OrbitalGeometry/Flags.lean: imports `Mathlib.LinearAlgebra.Matrix.ToLin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/OrbitalGeometry/Flags.lean: imports `Mathlib.Algebra.Group.AddChar` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/OrbitalGeometry/Flags.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [10002/10269] Built OrbitalMasses.OrbitalGeometry.StructuralCellRestrictedCollision (5.9s)
+✔ [10005/10274] Built OrbitalMasses.IntegralGeometry.StructuralRightIteration (4.3s)
+✔ [10014/10274] Built OrbitalMasses.FourierAnalysis.StructuralLeftTowerPhase (4.4s)
+✔ [10015/10274] Built OrbitalMasses.IntegralGeometry.StructuralLeftRecursiveStep (7.7s)
+✔ [10017/10274] Built OrbitalMasses.OrbitalGeometry.Stationary (5.7s)
+✔ [10028/10274] Built OrbitalMasses.OrbitalGeometry.MassAuxiliaryTransfer (4.0s)
+⚠ [10030/10274] Built OrbitalMasses.Determinants.Lift (6.9s)
+warning: OrbitalMasses/Determinants/Lift.lean: imports `Mathlib.RingTheory.LocalRing.ResidueField.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/Determinants/Lift.lean: imports `Mathlib.LinearAlgebra.Matrix.SchurComplement` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [10031/10274] Built OrbitalMasses.IntegralGeometry.StructuralMajorantBlockCount (5.9s)
+⚠ [10052/10280] Replayed New.OneLift.ComparisonOperator.ProductsSpan
+warning: src/New/OneLift/ComparisonOperator/ProductsSpan.lean:99:44: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [10059/10280] Built OrbitalMasses.IntegralGeometry.StructuralLeftIteration (5.0s)
+⚠ [10060/10280] Replayed New.A30.Mixed
+warning: src/New/A30/Mixed.lean:109:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/New/A30/Mixed.lean:109:21: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/A30/Mixed.lean:288:28: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [φ, Prod.ext_iff] at h
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: src/New/A30/Mixed.lean:288:28: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [φ, Prod.ext_iff] at h
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: src/New/A30/Mixed.lean:339:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/New/A30/Mixed.lean:339:21: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/A30/Mixed.lean:399:0: automatically included section variable(s) unused in theorem `New.translateSynthesis_apply_basis`:
+  [FiniteDimensional ℂ X]
+  [FiniteDimensional ℂ V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℂ X] [FiniteDimensional ℂ V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/New/A30/Mixed.lean:463:32: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/New/A30/Mixed.lean:464:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [10061/10280] Built OrbitalMasses.IntegralGeometry.AnalyticMiddleRightBridge (9.8s)
+✔ [10071/10280] Built OrbitalMasses.Determinants.StructuralInitialHookInduction (7.2s)
+✔ [10074/10280] Built OrbitalMasses.OrbitalGeometry.MassPrice (8.5s)
+✔ [10080/10280] Built OrbitalMasses.OrbitalGeometry.ActualSplitSupport (10s)
+⚠ [10085/10280] Built OrbitalMasses.FourierAnalysis.KrylovFourier (6.5s)
+warning: OrbitalMasses/FourierAnalysis/KrylovFourier.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [10089/10286] Replayed New.Congruences.LocalLoss.CrystallineDefect
+warning: src/New/Congruences/LocalLoss/CrystallineDefect.lean:241:46: This simp argument is unused:
+  card_flatFq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [KummerChart.Letter, Nat.card_units, hζ.pow_eq_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [10095/10286] Built OrbitalMasses.OrbitalGeometry.StructuralInitialHookSupport (5.2s)
+✔ [10098/10289] Built OrbitalMasses.IntegralGeometry.AnalyticLastLeftStep (8.8s)
+✔ [10099/10296] Built OrbitalMasses.FourierAnalysis.KrylovFourierEnergy (5.6s)
+✔ [10100/10296] Built OrbitalMasses.OrbitalGeometry.SplitPairProjection (8.3s)
+⚠ [10103/10298] Built OrbitalMasses.FourierAnalysis.KrylovPlanes (6.6s)
+warning: OrbitalMasses/FourierAnalysis/KrylovPlanes.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [10104/10298] Built OrbitalMasses.FourierAnalysis.KrylovOptimization (5.8s)
+warning: OrbitalMasses/FourierAnalysis/KrylovOptimization.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [10106/10298] Built OrbitalMasses.OrbitalGeometry.FiniteFixer (5.7s)
+warning: OrbitalMasses/OrbitalGeometry/FiniteFixer.lean: imports `Mathlib.Algebra.Order.Chebyshev` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/OrbitalGeometry/FiniteFixer.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/OrbitalGeometry/FiniteFixer.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [10108/10298] Built OrbitalMasses.IntegralGeometry.AnalyticEmptyRowCoordinates (9.4s)
+✔ [10110/10298] Built OrbitalMasses.OrbitalGeometry.SplitPairLattices (7.9s)
+⚠ [10111/10298] Replayed New.Reduction.MainInequality
+warning: src/New/Reduction/MainInequality.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [10112/10298] Built OrbitalMasses.FourierAnalysis.KrylovMoments (6.2s)
+⚠ [10118/10298] Replayed New.A30.FlagSupply
+warning: src/New/A30/FlagSupply.lean:169:20: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/New/A30/FlagSupply.lean:169:16: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/A30/FlagSupply.lean:169:20: Unused tactic linter: `exact Subsingleton.elim _ _` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [10122/10298] Built OrbitalMasses.FourierAnalysis.KrylovFramePartition (5.1s)
+✔ [10125/10298] Built OrbitalMasses.Arithmetic.AnalyticNormalizedHookEnd (4.4s)
+✔ [10126/10298] Built OrbitalMasses.FourierAnalysis.KrylovTail (5.0s)
+⚠ [10129/10298] Replayed New.A31.ShellLocal
+warning: src/New/A31/ShellLocal.lean:65:6: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Pi.mulSingle_eq_of_ne hj]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: src/New/A31/ShellLocal.lean:92:23: This simp argument is unused:
+  Pi.mulSingle_eq_of_ne hw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [t, hw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [10130/10298] Replayed New.A30.SharpBudget
+warning: src/New/A30/SharpBudget.lean:22:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [10131/10303] Built OrbitalMasses.Determinants.AnalyticHookAmbientConsumer (5.6s)
+⚠ [10132/10303] Replayed New.A31.FlagTensor
+warning: src/New/A31/FlagTensor.lean: imports `Mathlib.Data.Matrix.Block` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/A31/FlagTensor.lean:22:62: This simp argument is unused:
+  mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.sum_add_distrib, nsmul_eq_mul, hp.ne', add_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/A31/FlagTensor.lean:22:71: This simp argument is unused:
+  add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.sum_add_distrib, nsmul_eq_mul, hp.ne', mul_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/A31/FlagTensor.lean:19:37: Unused tactic linter: `positivity` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [10134/10303] Replayed New.A31.ShellEnergy
+warning: src/New/A31/ShellEnergy.lean:34:10: This simp argument is unused:
+  Fintype.expect_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/A31/ShellEnergy.lean:38:4: This simp argument is unused:
+  Fintype.card_pi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fintype.expect_eq_sum_div_card, Nat.cast_prod, Finset.prod_div_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/A31/ShellEnergy.lean:38:21: This simp argument is unused:
+  Nat.cast_prod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fintype.expect_eq_sum_div_card, Fintype.card_pi, Finset.prod_div_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/A31/ShellEnergy.lean:72:2: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [siteOffEnergy, S.siteMean_one, add_comm]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [10137/10303] Built OrbitalMasses.OrbitalGeometry.SplitPairLevel (9.8s)
+✔ [10138/10306] Built OrbitalMasses.OrbitalGeometry.RootIncidence (10s)
+✔ [10139/10306] Built OrbitalMasses.OrbitalGeometry.FiniteFixerImproved (6.0s)
+⚠ [10140/10306] Built OrbitalMasses.OrbitalGeometry.CompactOrbital (6.1s)
+warning: OrbitalMasses/OrbitalGeometry/CompactOrbital.lean: imports `Mathlib.MeasureTheory.Group.Measure` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/OrbitalGeometry/CompactOrbital.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.SumMeasure` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/OrbitalGeometry/CompactOrbital.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Set` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/OrbitalGeometry/CompactOrbital.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [10141/10306] Replayed New.A31.FlagBlocks
+warning: src/New/A31/FlagBlocks.lean:20:0: automatically included section variable(s) unused in theorem `New.FlagBlocks.block_action`:
+  [Fintype G]
+  [Fintype k]
+  [DecidableEq k]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [Fintype k] [DecidableEq k] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/New/A31/FlagBlocks.lean:25:0: automatically included section variable(s) unused in theorem `New.FlagBlocks.block_dual`:
+  [Fintype G]
+  [Fintype k]
+  [DecidableEq k]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [Fintype k] [DecidableEq k] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [10142/10306] Replayed New.A31.ShellOrbit
+warning: src/New/A31/ShellOrbit.lean:34:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/A31/ShellOrbit.lean:35:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [10143/10306] Built OrbitalMasses.Determinants.StructuralHookCentralBound (4.7s)
+⚠ [10145/10306] Replayed New.A31.ZeroExclusion
+warning: src/New/A31/ZeroExclusion.lean:59:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [10146/10306] Built OrbitalMasses.Arithmetic.StructuralActualCharacter (8.6s)
+⚠ [10147/10306] Replayed New.A31.FlagProduct
+warning: src/New/A31/FlagProduct.lean:64:4: Unused tactic linter: `congr 1` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [10148/10306] Built OrbitalMasses.FourierAnalysis.ProductFieldFourier (6.0s)
+✔ [10149/10308] Built OrbitalMasses.Determinants.ActualCentralBudget (4.2s)
+✔ [10150/10308] Built OrbitalMasses.Determinants.ActualSiteBudget (5.7s)
+⚠ [10151/10313] Replayed New.A31.FlagArithmetic
+warning: src/New/A31/FlagArithmetic.lean:15:0: automatically included section variable(s) unused in theorem `New.FlagBlocks.transportVector`:
+  [Fintype n]
+  [DecidableEq n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype n] [DecidableEq n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/New/A31/FlagArithmetic.lean:49:0: automatically included section variable(s) unused in theorem `New.Filling.det_minorFrame`:
+  [S.IsAdmissible]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [S.IsAdmissible] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/New/A31/FlagArithmetic.lean:58:0: automatically included section variable(s) unused in theorem `New.Filling.coord_nonzero`:
+  [S.IsAdmissible]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [S.IsAdmissible] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/New/A31/FlagArithmetic.lean:73:57: This simp argument is unused:
+  Units.smul_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.false_eq_true, ↓reduceIte, minorFrame] at hx ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/A31/FlagArithmetic.lean:76:62: This simp argument is unused:
+  Matrix.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [↓reduceIte, minorDual, minorFrame, Units.smul_def] at hx ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/A31/FlagArithmetic.lean:74:45: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/New/A31/FlagArithmetic.lean:77:45: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/New/A31/FlagArithmetic.lean:74:41: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/A31/FlagArithmetic.lean:74:45: Unused tactic linter: `try apply Subsingleton.elim` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/A31/FlagArithmetic.lean:77:41: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/A31/FlagArithmetic.lean:77:45: Unused tactic linter: `try apply Subsingleton.elim` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/A31/FlagArithmetic.lean:120:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [10152/10313] Built OrbitalMasses.Arithmetic.TwistDensity (4.9s)
+✔ [10153/10313] Built OrbitalMasses.Determinants.StructuralActualAdjoint (6.6s)
+⚠ [10155/10313] Replayed New.A31.FlagJoint
+warning: src/New/A31/FlagJoint.lean:31:29: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [10156/10313] Built OrbitalMasses.OrbitalGeometry.CompactFilling (11s)
+⚠ [10157/10313] Replayed New.A31.FlagSixth
+warning: src/New/A31/FlagSixth.lean:33:55: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/New/A31/FlagSixth.lean:28:85: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/New/A31/FlagSixth.lean:28:85: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/A31/FlagSixth.lean:33:51: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/A31/FlagSixth.lean:33:55: Unused tactic linter: `congr 3` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/A31/FlagSixth.lean:79:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/A31/FlagSixth.lean:106:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [10158/10313] Built OrbitalMasses.Arithmetic.Twist (5.2s)
+✔ [10159/10319] Built OrbitalMasses.FourierAnalysis.StructuralActualHookPhase (4.7s)
+✔ [10160/10321] Built OrbitalMasses.Determinants.StructuralActualPrefixDirections (5.5s)
+✔ [10161/10322] Built OrbitalMasses.Arithmetic.Density2 (6.1s)
+✔ [10162/10322] Built OrbitalMasses.Determinants.StructuralActualMiddle (4.9s)
+✔ [10163/10322] Built OrbitalMasses.Determinants.StructuralActualShallowWeight (6.4s)
+✔ [10164/10322] Built OrbitalMasses.Determinants.BudgetSelection (8.4s)
+⚠ [10165/10329] Built OrbitalMasses.Arithmetic.DensityEnvelope (7.1s)
+warning: OrbitalMasses/Arithmetic/DensityEnvelope.lean: imports `Mathlib.NumberTheory.ArithmeticFunction.Misc` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [10166/10329] Built OrbitalMasses.Determinants.StructuralActualFullShear (4.8s)
+warning: OrbitalMasses/Determinants/StructuralActualFullShear.lean: imports `Mathlib.LinearAlgebra.Matrix.ElementaryRowOperations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [10167/10329] Built OrbitalMasses.Determinants.StructuralActualShallowPrice (5.3s)
+⚠ [10168/10338] Built OrbitalMasses.OrbitalGeometry.FixerContrast (2.2s)
+warning: OrbitalMasses/OrbitalGeometry/FixerContrast.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/OrbitalGeometry/FixerContrast.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Sigma` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/OrbitalGeometry/FixerContrast.lean: imports `Mathlib.GroupTheory.Index` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [10169/10354] Built OrbitalMasses.Arithmetic.UniformCardinalBudget (4.4s)
+warning: OrbitalMasses/Arithmetic/UniformCardinalBudget.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [10170/10354] Built OrbitalMasses.Determinants.StructuralActualNormalizedHook (5.2s)
+✔ [10171/10354] Built OrbitalMasses.OrbitalGeometry.WeightedActualCutoffTail (4.8s)
+✔ [10172/10354] Built OrbitalMasses.FourierAnalysis.BesselTrace (4.9s)
+✔ [10173/10354] Built OrbitalMasses.FourierAnalysis.KrylovFourierActual (5.3s)
+✔ [10174/10359] Built OrbitalMasses.IntegralGeometry.ProductFieldCoordinates (36s)
+✔ [10175/10359] Built OrbitalMasses.FourierAnalysis.SpineIndex (5.1s)
+✔ [10176/10359] Built OrbitalMasses.FourierAnalysis.SplitPairPhase (10s)
+✔ [10177/10364] Built OrbitalMasses.FourierAnalysis.StructuralActualOrderedPhase (5.6s)
+✔ [10178/10364] Built OrbitalMasses.Determinants.WeightedCofactorResidual (5.4s)
+✔ [10179/10364] Built OrbitalMasses.Determinants.WeightedBlockNormalization (5.6s)
+✔ [10180/10364] Built OrbitalMasses.FourierAnalysis.KrylovFourierPhysical (4.5s)
+✔ [10181/10364] Built OrbitalMasses.FourierAnalysis.KrylovFourierFibers (8.2s)
+✔ [10182/10364] Built OrbitalMasses.OrbitalGeometry.NonzeroKernelIncidence (7.5s)
+✔ [10183/10368] Built OrbitalMasses.Arithmetic.StructuralActualTowerCharacter (5.6s)
+✔ [10184/10368] Built OrbitalMasses.Arithmetic.SplitResidueCharacter (7.3s)
+✔ [10185/10368] Built OrbitalMasses.OrbitalGeometry.WeightedSelectedBlockNormalization (5.0s)
+✔ [10186/10369] Built OrbitalMasses.FourierAnalysis.WeightedActualPhaseCount (5.7s)
+✔ [10187/10369] Built OrbitalMasses.Determinants.WeightedPairCosts (4.6s)
+✔ [10188/10369] Built OrbitalMasses.FourierAnalysis.StructuralActualSiteEnergy (4.7s)
+✔ [10189/10373] Built OrbitalMasses.FourierAnalysis.StructuralCommonLatticePhase (4.7s)
+✔ [10190/10373] Built OrbitalMasses.Determinants.WeightedCorrectionBudget (5.5s)
+✔ [10191/10373] Built OrbitalMasses.OrbitalGeometry.StructuralActualMirabolicSite (5.1s)
+✔ [10192/10373] Built OrbitalMasses.OrbitalGeometry.SelectedCoordinates (12s)
+✔ [10193/10375] Built OrbitalMasses.Determinants.StructuralResidualSpace (5.5s)
+✔ [10194/10375] Built OrbitalMasses.Determinants.StructuralActualCorrection (5.2s)
+⚠ [10195/10375] Built OrbitalMasses.Arithmetic.SharpEuler (6.6s)
+warning: OrbitalMasses/Arithmetic/SharpEuler.lean: imports `Mathlib.NumberTheory.EulerProduct.DirichletLSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/Arithmetic/SharpEuler.lean: imports `Mathlib.NumberTheory.LSeries.HurwitzZetaValues` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [10196/10375] Built OrbitalMasses.Determinants.WeightedCorrectionInputs (5.3s)
+✔ [10197/10377] Built OrbitalMasses.FourierAnalysis.KrylovFourierVariance (5.8s)
+✔ [10198/10377] Built OrbitalMasses.Determinants.IndependentFiniteSource (4.6s)
+✔ [10199/10377] Built OrbitalMasses.Determinants.StructuralResidualBounds (5.9s)
+⚠ [10200/10377] Built OrbitalMasses.Arithmetic.ActualInert (5.0s)
+warning: OrbitalMasses/Arithmetic/ActualInert.lean: imports `Mathlib.RingTheory.Polynomial.Cyclotomic.Roots` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/Arithmetic/ActualInert.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [10201/10377] Built OrbitalMasses.Arithmetic.StructuralNonsingularResidues (5.7s)
+✔ [10202/10377] Built OrbitalMasses.FourierAnalysis.JointFourierMean (32s)
+⚠ [10203/10379] Built OrbitalMasses.Arithmetic.Euler (4.7s)
+warning: OrbitalMasses/Arithmetic/Euler.lean: imports `Mathlib.Analysis.Real.Pi.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [10204/10379] Built OrbitalMasses.OrbitalGeometry.WeightedFrameGaugeBudget (5.6s)
+⚠ [10205/10379] Built OrbitalMasses.Arithmetic.CNPrice (2.2s)
+warning: OrbitalMasses/Arithmetic/CNPrice.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/Arithmetic/CNPrice.lean: imports `Mathlib.Algebra.Group.AddChar` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/Arithmetic/CNPrice.lean: imports `Mathlib.LinearAlgebra.Matrix.DotProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/Arithmetic/CNPrice.lean: imports `Mathlib.Basic.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/Arithmetic/CNPrice.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [10206/10379] Built OrbitalMasses.Determinants.WeightedClassCorrection (5.0s)
+✔ [10207/10379] Built OrbitalMasses.FourierAnalysis.KrylovFourierTransfer (5.0s)
+✔ [10208/10379] Built OrbitalMasses.OrbitalGeometry.Orbital (5.1s)
+✔ [10209/10379] Built OrbitalMasses.OrbitalGeometry.StructuralSingularCellFactor (4.0s)
+✔ [10210/10379] Built OrbitalMasses.FourierAnalysis.Bessel (5.0s)
+⚠ [10211/10379] Built OrbitalMasses.Arithmetic.SmallInertExclusion (4.0s)
+warning: OrbitalMasses/Arithmetic/SmallInertExclusion.lean: imports `Mathlib.FieldTheory.Finite.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [10213/10386] Built OrbitalMasses.Determinants.StructuralResidualPacking (5.0s)
+✔ [10214/10386] Built OrbitalMasses.IntegralGeometry.FourCornerAverage (4.7s)
+✔ [10215/10386] Built OrbitalMasses.Arithmetic.StructuralProperResidues (5.9s)
+✔ [10216/10386] Built OrbitalMasses.OrbitalGeometry.IntrinsicQuotientBudget (5.3s)
+✔ [10217/10386] Built OrbitalMasses.IntegralGeometry.JointKernelCount (7.6s)
+✔ [10218/10386] Built OrbitalMasses.Determinants.WeightedAllCorankBudget (5.8s)
+✔ [10219/10386] Built OrbitalMasses.OrbitalGeometry.WeightedActualCorrectionQuotient (5.7s)
+✔ [10220/10386] Built OrbitalMasses.FourierAnalysis.KrylovFourierAtoms (6.6s)
+✔ [10221/10386] Built OrbitalMasses.IntegralGeometry.StructuralIntrinsicRows (5.9s)
+✔ [10222/10386] Built OrbitalMasses.Determinants.Source (6.3s)
+✔ [10223/10386] Built OrbitalMasses.OrbitalGeometry.OrbitalMass (10s)
+✔ [10224/10386] Built OrbitalMasses.Determinants.IntrinsicProperBudget (6.0s)
+✔ [10225/10386] Built OrbitalMasses.Determinants.IntrinsicFixedGramBudget (5.4s)
+✔ [10226/10386] Built OrbitalMasses.OrbitalGeometry.JointDeterminantIncidence (6.9s)
+✔ [10227/10386] Built OrbitalMasses.Determinants.WeightedCorrectionColors (4.9s)
+✔ [10228/10386] Built OrbitalMasses.FourierAnalysis.KrylovFirstSpine (6.1s)
+✔ [10229/10386] Built OrbitalMasses.Determinants.StructuralRowProjection (5.4s)
+✔ [10230/10386] Built OrbitalMasses.Determinants.StructuralIntrinsicSource (5.8s)
+✔ [10231/10386] Built OrbitalMasses.Determinants.Final (5.6s)
+✔ [10232/10386] Built OrbitalMasses.Determinants.Weighted (6.1s)
+✔ [10233/10386] Built OrbitalMasses.Determinants.JointHistogram (6.2s)
+✔ [10234/10386] Built OrbitalMasses.FourierAnalysis.WeightedSamePhaseCount (6.8s)
+✔ [10235/10386] Built OrbitalMasses.FourierAnalysis.KrylovSpineTransport (7.2s)
+⚠ [10236/10386] Built OrbitalMasses.Determinants.Selection (5.5s)
+warning: OrbitalMasses/Determinants/Selection.lean: imports `Mathlib.NumberTheory.LSeries.PrimesInAP` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [10237/10386] Built OrbitalMasses.OrbitalGeometry.OrbitalFixer (14s)
+✔ [10238/10386] Built OrbitalMasses.OrbitalGeometry.StructuralIntrinsicQuotient (5.6s)
+✔ [10239/10386] Built OrbitalMasses.Determinants.WeightedResidualFiberCount (4.9s)
+✔ [10240/10386] Built OrbitalMasses.Determinants.WeightedFixedGramCount (5.3s)
+✔ [10241/10386] Built OrbitalMasses.IntegralGeometry.StructuralIntrinsicMove (5.6s)
+✔ [10242/10386] Built OrbitalMasses.Nonvanishing.ZetaEndpoints (15s)
+✔ [10243/10386] Built OrbitalMasses.Arithmetic.DensitySelector (5.0s)
+✔ [10244/10386] Built OrbitalMasses.FourierAnalysis.KrylovFullSpine (8.6s)
+✔ [10245/10386] Built OrbitalMasses.Determinants.WeightedAllCorankFixedGram (4.8s)
+✔ [10246/10386] Built OrbitalMasses.Determinants.StructuralProjectedRows (5.3s)
+✔ [10247/10386] Built OrbitalMasses.OrbitalGeometry.WeightedCorankOneFrameCount (5.7s)
+✔ [10248/10386] Built OrbitalMasses.Arithmetic.DensitySieve (5.7s)
+✔ [10249/10386] Built OrbitalMasses.Determinants.PhysicalDual (5.5s)
+✔ [10250/10386] Built OrbitalMasses.OrbitalGeometry.WeightedAllCorankFrameCount (6.9s)
+✔ [10251/10386] Built OrbitalMasses.Determinants.StructuralProjectedRowCount (7.3s)
+✔ [10252/10386] Built OrbitalMasses.OrbitalGeometry.WeightedPairLatticeColoring (8.0s)
+✔ [10253/10386] Built OrbitalMasses.Nonvanishing.OrbitalEndpoints (18s)
+⚠ [10254/10386] Built OrbitalMasses.Arithmetic.DensityScale (9.4s)
+warning: OrbitalMasses/Arithmetic/DensityScale.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [10255/10386] Built OrbitalMasses.Determinants.WeightedAllCorankPairColoring (9.0s)
+✔ [10256/10386] Built OrbitalMasses.Determinants.StructuralProjectedSource (7.1s)
+✔ [10257/10386] Built OrbitalMasses.Determinants.WeightedNonsingularPairInventory (5.4s)
+✔ [10258/10386] Built OrbitalMasses.OrbitalGeometry.WeightedSameLinkGeometry (4.9s)
+✔ [10259/10386] Built OrbitalMasses.OrbitalGeometry.OrbitalSelected (35s)
+✔ [10260/10386] Built OrbitalMasses.Arithmetic.DensityAsymptotic (7.5s)
+✔ [10261/10386] Built OrbitalMasses.Determinants.WeightedAllCorankPairInventory (5.5s)
+✔ [10262/10386] Built OrbitalMasses.Arithmetic.SharpScales (10s)
+✔ [10263/10386] Built OrbitalMasses.Determinants.StructuralProjectedColorMove (5.2s)
+✔ [10264/10386] Built OrbitalMasses.OrbitalGeometry.OrbitalPairConsumer (5.2s)
+✔ [10265/10386] Built OrbitalMasses.OrbitalGeometry.WeightedSameLinkPrice (6.8s)
+✔ [10266/10386] Built OrbitalMasses.Determinants.WeightedNonsingularGainSum (6.0s)
+✔ [10267/10386] Built OrbitalMasses.Determinants.StructuralProperCorrectionCount (5.8s)
+✔ [10268/10386] Built OrbitalMasses.OrbitalGeometry.WeightedNonsingularDistinctLinks (5.4s)
+✔ [10269/10386] Built OrbitalMasses.FourierAnalysis.WeightedLinkMomentInterface (5.6s)
+✔ [10270/10386] Built OrbitalMasses.OrbitalGeometry.RelativeOrbitalSupply (10s)
+✔ [10271/10386] Built OrbitalMasses.FourierAnalysis.WeightedLinkMomentPrice (4.8s)
+✔ [10272/10386] Built OrbitalMasses.Determinants.WeightedCanonicalCrossBudget (5.4s)
+✔ [10273/10386] Built OrbitalMasses.OrbitalGeometry.WeightedMeetEnvelopeFloor (4.8s)
+✔ [10274/10386] Built OrbitalMasses.Determinants.WeightedCanonicalDistinctBlocks (4.7s)
+✔ [10275/10386] Built OrbitalMasses.OrbitalGeometry.StructuralProperFrameCount (14s)
+✔ [10276/10386] Built OrbitalMasses.OrbitalGeometry.StructuralCellGramImage (6.8s)
+✔ [10277/10386] Built OrbitalMasses.Determinants.StructuralUnifiedFixedGram (6.9s)
+✔ [10278/10386] Built OrbitalMasses.OrbitalGeometry.WeightedCanonicalLinkReduction (10s)
+✔ [10279/10386] Built OrbitalMasses.OrbitalGeometry.PairCompactReduction (17s)
+✔ [10280/10386] Built OrbitalMasses.OrbitalGeometry.StructuralAllCellFrameCount (3.2s)
+✔ [10281/10386] Built OrbitalMasses.OrbitalGeometry.StructuralAllCellCount (3.7s)
+✔ [10282/10386] Built OrbitalMasses.FourierAnalysis.KrylovCompactQuotient (7.4s)
+✔ [10283/10386] Built OrbitalMasses.OrbitalGeometry.WeightedAllCellPairColoring (3.8s)
+✔ [10284/10386] Built OrbitalMasses.OrbitalGeometry.WeightedAllCellPairInventory (3.6s)
+✔ [10285/10386] Built OrbitalMasses.OrbitalGeometry.WeightedAllCellGainSum (3.5s)
+✔ [10286/10386] Built OrbitalMasses.OrbitalGeometry.WeightedAllCellApart (3.8s)
+✔ [10287/10386] Built OrbitalMasses.OrbitalGeometry.WeightedAllCellCanonicalApart (3.5s)
+✔ [10288/10386] Built OrbitalMasses.FourierAnalysis.KrylovSelectedPrice (18s)
+✔ [10289/10386] Built OrbitalMasses.Determinants.Terminal (7.9s)
+✔ [10290/10386] Built OrbitalMasses.OrbitalGeometry.WeightedAllCellLinkReduction (5.5s)
+✔ [10291/10386] Built OrbitalMasses.OrbitalGeometry.AllCell (3.8s)
+✔ [10292/10386] Built OrbitalMasses.Determinants.Final2 (6.2s)
+✔ [10293/10386] Built OrbitalMasses.OrbitalGeometry.AllCellZeta (4.5s)
+✔ [10294/10386] Built OrbitalMasses.OrbitalGeometry.WeightedLink (5.2s)
+✔ [10295/10386] Built OrbitalMasses.Determinants.WeightedDense (4.1s)
+✔ [10296/10386] Built OrbitalMasses.Determinants.Integration (14s)
+✔ [10297/10386] Built OrbitalMasses.Determinants.SparseCut (2.0s)
+✔ [10298/10386] Built OrbitalMasses.Nonvanishing.SparseEndpoints (4.1s)
+✔ [10299/10386] Built OrbitalMasses.Determinants.HistoricalPrice (6.1s)
+✔ [10300/10386] Built OrbitalMasses.Determinants.RankBudget (3.5s)
+✔ [10301/10386] Built OrbitalMasses.OrbitalGeometry.CumulativeMass (8.0s)
+⚠ [10302/10386] Built OrbitalMasses.OrbitalGeometry.CongruenceGraph (4.4s)
+warning: OrbitalMasses/OrbitalGeometry/CongruenceGraph.lean: imports `Mathlib.Analysis.InnerProductSpace.SingularValues` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: OrbitalMasses/OrbitalGeometry/CongruenceGraph.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [10303/10386] Built OrbitalMasses.OrbitalGeometry.AuxiliaryMinkowskiConsumer (4.4s)
+✔ [10304/10386] Built OrbitalMasses.OrbitalGeometry.Orbit (5.2s)
+✔ [10305/10386] Built OrbitalMasses.OrbitalGeometry.CumulativePairIncidence (6.9s)
+✔ [10306/10386] Built OrbitalMasses.OrbitalGeometry.CongruenceKyFan (4.5s)
+✔ [10307/10386] Built OrbitalMasses.Determinants.TraceBudget (4.4s)
+✔ [10308/10386] Built OrbitalMasses.IntegralGeometry.NonzeroTotal (4.6s)
+✔ [10309/10386] Built OrbitalMasses.OrbitalGeometry.FixerPrice (6.7s)
+✔ [10310/10386] Built OrbitalMasses.IntegralGeometry.JointTransfer (3.8s)
+✔ [10311/10386] Built OrbitalMasses.Determinants.NonzeroRawConsumer (4.9s)
+✔ [10312/10386] Built OrbitalMasses.Determinants.JointHistogram2 (5.0s)
+✔ [10313/10386] Built OrbitalMasses.Nonvanishing.ArithmeticEndpoints (5.7s)
+✔ [10314/10386] Built OrbitalMasses.Arithmetic.CardinalRectangle (5.2s)
+✔ [10315/10386] Built OrbitalMasses.OrbitalGeometry.ActualJointIncidence (8.0s)
+✔ [10316/10386] Built OrbitalMasses.OrbitalGeometry.OrbitalAllowance (8.4s)
+✔ [10317/10386] Built OrbitalMasses.Arithmetic.PrimeDiscard (7.9s)
+✔ [10318/10386] Built OrbitalMasses.Determinants.CenteredIdentityPrice (5.9s)
+✔ [10319/10386] Built OrbitalMasses.Determinants.BudgetActual (12s)
+✔ [10320/10386] Built OrbitalMasses.Determinants.ActualJointConsumer (5.8s)
+✔ [10321/10386] Built OrbitalMasses.Arithmetic.SquareSieve (5.6s)
+✔ [10322/10386] Built OrbitalMasses.Arithmetic.SharpWitness (5.2s)
+✔ [10323/10386] Built OrbitalMasses.OrbitalGeometry.OrbitalRelative (7.5s)
+✔ [10324/10386] Built OrbitalMasses.Arithmetic.PrimeDiscardMean (5.5s)
+✔ [10325/10386] Built OrbitalMasses.Nonvanishing.HybridEndpoint (5.7s)
+✔ [10326/10386] Built OrbitalMasses.OrbitalGeometry.RegionTerminal (7.5s)
+✔ [10327/10386] Built OrbitalMasses.FourierAnalysis.ActualVarianceDirections (8.1s)
+✔ [10328/10386] Built OrbitalMasses.Arithmetic.FiniteJacobiMean (6.3s)
+✔ [10329/10386] Built OrbitalMasses.Arithmetic.IndependentSieve (4.4s)
+✔ [10330/10386] Built OrbitalMasses.OrbitalGeometry.RegionPrice (5.1s)
+✔ [10331/10386] Built OrbitalMasses.Arithmetic.SharpForcing (6.4s)
+✔ [10332/10386] Built OrbitalMasses.Arithmetic.Rounding (7.2s)
+✔ [10333/10386] Built OrbitalMasses.FourierAnalysis.ActualVarianceDecomposition (5.7s)
+⚠ [10334/10386] Built OrbitalMasses.FourierAnalysis.GaussianMean (12s)
+warning: OrbitalMasses/FourierAnalysis/GaussianMean.lean: imports `Mathlib.Data.PNat.Interval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [10335/10386] Built OrbitalMasses.Nonvanishing.SharpEndpoint (8.8s)
+✔ [10336/10386] Built OrbitalMasses.OrbitalGeometry.RegionRoot (11s)
+✔ [10337/10386] Built OrbitalMasses.FourierAnalysis.JointVarianceConsumer (5.3s)
+✔ [10338/10386] Built OrbitalMasses.OrbitalGeometry.Incidence (5.8s)
+✔ [10339/10386] Built OrbitalMasses.Arithmetic.Exceptional (5.6s)
+✔ [10340/10386] Built OrbitalMasses.Determinants.ActualCenteredPrice (7.6s)
+✔ [10341/10386] Built OrbitalMasses.FourierAnalysis.JointVarianceAuxiliary (5.2s)
+✔ [10342/10386] Built OrbitalMasses.OrbitalGeometry.DenominatorCover (28s)
+✔ [10343/10386] Built OrbitalMasses.Arithmetic.JointDirectionCardinal (5.1s)
+✔ [10344/10386] Built OrbitalMasses.OrbitalGeometry.RegionActual (18s)
+✔ [10345/10386] Built OrbitalMasses.OrbitalGeometry.Overlap (6.4s)
+✔ [10346/10386] Built OrbitalMasses.Determinants.CenteredPriceConsumer (5.0s)
+✔ [10347/10386] Built OrbitalMasses.OrbitalGeometry.Contrast (8.3s)
+✔ [10348/10386] Built OrbitalMasses.OrbitalGeometry.ContrastHaar (4.7s)
+✔ [10349/10386] Built OrbitalMasses.OrbitalGeometry.ContrastAllPlaces (4.3s)
+✔ [10350/10386] Built OrbitalMasses.OrbitalGeometry.RegionComparison (4.5s)
+✔ [10351/10386] Built OrbitalMasses.Determinants.JointUniformCoefficient (5.5s)
+✔ [10352/10386] Built OrbitalMasses.Nonvanishing.RegionEndpoint (6.3s)
+✔ [10353/10386] Built OrbitalMasses.OrbitalGeometry.Region (4.1s)
+✔ [10354/10386] Built OrbitalMasses.Arithmetic.JointCardinalAuxiliary (4.3s)
+✔ [10355/10386] Built OrbitalMasses.Arithmetic.Arithmetic (4.0s)
+✔ [10356/10386] Built OrbitalMasses.Determinants.Compression (4.2s)
+✔ [10357/10386] Built OrbitalMasses.Determinants.ActualUniformGeometric (4.3s)
+✔ [10358/10386] Built OrbitalMasses.Arithmetic.ArithmeticCardinal (3.7s)
+✔ [10359/10386] Built OrbitalMasses.FourierAnalysis.Energy (3.7s)
+✔ [10360/10386] Built OrbitalMasses.FourierAnalysis.BesselTail (4.8s)
+✔ [10361/10386] Built OrbitalMasses.FourierAnalysis.EnergyBudget (3.9s)
+✔ [10362/10386] Built OrbitalMasses.FourierAnalysis.BesselSpecialization (5.8s)
+✔ [10363/10386] Built OrbitalMasses.FourierAnalysis.EnergyPartner (4.7s)
+✔ [10364/10386] Built OrbitalMasses.Determinants.CompressionActual (15s)
+✔ [10365/10386] Built OrbitalMasses.OrbitalGeometry.Normalizer (4.5s)
+✔ [10366/10386] Built OrbitalMasses.OrbitalGeometry.NormalizerPrice (5.2s)
+✔ [10367/10386] Built OrbitalMasses.Nonvanishing.NormalizerEndpoint (3.1s)
+✔ [10368/10386] Built OrbitalMasses.OrbitalGeometry.Coupled (3.2s)
+✔ [10369/10386] Built OrbitalMasses.FourierAnalysis.Spectral (3.6s)
+✔ [10370/10386] Built OrbitalMasses.Determinants.Margin (3.1s)
+✔ [10371/10386] Built OrbitalMasses.Determinants.Dimension (4.1s)
+✔ [10372/10386] Built OrbitalMasses.Determinants.SignedPrice (3.6s)
+✔ [10373/10386] Built OrbitalMasses.Determinants.RankBarrier (3.2s)
+✔ [10374/10386] Built OrbitalMasses.Determinants.Failure (3.2s)
+✔ [10375/10386] Built OrbitalMasses.Determinants.Control (4.1s)
+✔ [10376/10386] Built OrbitalMasses.Determinants.RepricedControl (8.2s)
+✔ [10377/10386] Built OrbitalMasses.OrbitalGeometry.AuxiliaryOrbital (15s)
+✔ [10378/10386] Built OrbitalMasses.OrbitalGeometry.SignedShell (3.4s)
+✔ [10379/10386] Built OrbitalMasses.OrbitalGeometry.AuxiliaryFactors (3.8s)
+✔ [10380/10386] Built OrbitalMasses.Nonvanishing.CoverEndpoint (3.1s)
+✔ [10381/10386] Built OrbitalMasses.OrbitalGeometry.SingleOrbitShells (19s)
+✔ [10382/10386] Built OrbitalMasses.Nonvanishing.SingleOrbitEndpoint (3.1s)
+✔ [10383/10386] Built OrbitalMasses.GeneralizedRiemannHypothesis (2.0s)
+✔ [10384/10386] Built OrbitalMasses.RiemannHypothesis (3.0s)
+✔ [10385/10386] Built GRH (3.0s)
+Build completed successfully (10386 jobs).

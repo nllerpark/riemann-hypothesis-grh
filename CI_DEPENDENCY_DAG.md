@@ -1,6 +1,21 @@
 # Lean 4 Module Dependency DAG Analysis
 
-> **Scope of this document.** The measurements and run identifiers below were taken on the v1.1.0 source tree (1,250 Lean modules, December 8, 2026). The current source tree adds the 89 modules of `src/New/Congruences/FontaineLaffaille/` to the second compilation stage and changes one further module; the comparison constants in `scripts/ci/` have been set to the values measured locally for the current source tree ([docs/VERIFICATION.md](docs/VERIFICATION.md)). The workflows are started by hand and have not yet been run on the integrated source tree, so no external run identifier for it exists.
+## Integrated source tree (December 21, 2026)
+
+The actual import DAG of the 1,339-module integrated tree is checked by `scripts/ci/reproduction/pipeline.py`. [Run `50703607467`](https://github.com/nllerpark/riemann-hypothesis-grh/actions/runs/50703607467), attempt 1, tested `1ce27bc64eb177ef521241496175bc6197e80db8` and completed each cumulative checkpoint on GitHub-hosted Ubuntu 24.04 x86_64 runners.
+
+| Stage | Lake target | Added project modules | Cumulative closure |
+|---|---|---:|---:|
+| `lib` | `Lib` | 496 | 496 |
+| `fl` | `+New.Congruences.FontaineLaffaille.LocalLossImport` | 100 | 596 |
+| `new` | `New` | 344 | 940 |
+| `grh` | `GRH` | 399 | 1,339 |
+
+The second checkpoint includes all 89 Fontaine–Laffaille modules and their additional prerequisites. The build metrics report exactly the added module counts above, using only parent checkpoints from the same run attempt. Audit and export depend on `grh`; replay depends on export. See [CI architecture](CI_ARCHITECTURE.md) and the [build chains and metrics](verification/external/50703607467/).
+
+## Historical v1.1.0 DAG analysis (December 8, 2026)
+
+The following measurements, partition comparison and artifact quota projections apply to the 1,250-module v1.1.0 tree and its earlier runner configuration.
 
 All metrics in this document were measured directly from the frozen `1,250`-module Lean 4 source tree (`src/`, `OrbitalMasses/`, `GRH.lean`) and the actual 2-vCPU x86_64 compilation log of GitHub Actions run `48010785859` (`1,238` built modules; `30 s` conservative estimate for the `12` remaining terminal modules).
 

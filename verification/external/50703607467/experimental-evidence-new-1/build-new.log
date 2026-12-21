@@ -1,0 +1,1749 @@
+⚠ [9045/9293] Replayed UnifiedHodgeheg.IntegralDVRDuality
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.Algebra.Module.Torsion.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.Data.Matrix.Composition` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.LinearAlgebra.Dual.Basis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.LinearAlgebra.FreeModule.PID` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.LinearAlgebra.Matrix.Basis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.LinearAlgebra.Matrix.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.LinearAlgebra.Matrix.Nondegenerate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.LinearAlgebra.Matrix.ToLin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.RingTheory.DiscreteValuationRing.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.RingTheory.Length` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.RingTheory.Localization.FractionRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/IntegralDVRDuality.lean: imports `Mathlib.RingTheory.PrincipalIdealDomain` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9046/9293] Replayed UnifiedHodgeheg.SchurGramDeterminant
+warning: src/UnifiedHodgeheg/SchurGramDeterminant.lean: imports `Mathlib.Analysis.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/SchurGramDeterminant.lean: imports `Mathlib.Analysis.Matrix.Spectrum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/SchurGramDeterminant.lean: imports `Mathlib.LinearAlgebra.Matrix.Block` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/SchurGramDeterminant.lean: imports `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/SchurGramDeterminant.lean: imports `Mathlib.Topology.Algebra.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9752] Replayed Lib.Speed
+warning: src/Lib/Speed.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9059/9752] Replayed Lib.General.NumberTheory.EmbeddingsAndDifferent
+info: src/Lib/General/NumberTheory/EmbeddingsAndDifferent.lean:249:8: Try these:
+  [apply] [grind .] for pattern: [@star (RingHom #3 `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+  [apply] [grind
+    =>] for pattern: [IsTotallyComplex #3 #2, @star (RingHom _ `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+⚠ [9111/9752] Replayed New.Congruences.FontaineLaffaille.FilteredModules
+warning: src/New/Congruences/FontaineLaffaille/FilteredModules.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/FilteredModules.lean: imports `Mathlib.LinearAlgebra.Span.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9112/9752] Replayed New.Congruences.FontaineLaffaille.StrictnessAndSplitting
+warning: src/New/Congruences/FontaineLaffaille/StrictnessAndSplitting.lean: imports `Mathlib.Algebra.Module.Projective` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9113/9752] Replayed New.Congruences.FontaineLaffaille.StrictnessFL
+warning: src/New/Congruences/FontaineLaffaille/StrictnessFL.lean: imports `Mathlib.LinearAlgebra.Dimension.Finrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/StrictnessFL.lean: imports `Mathlib.LinearAlgebra.Dimension.RankNullity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/StrictnessFL.lean: imports `Mathlib.LinearAlgebra.Dimension.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/StrictnessFL.lean: imports `Mathlib.LinearAlgebra.Dimension.DivisionRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/StrictnessFL.lean: imports `Mathlib.LinearAlgebra.Dimension.Free` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/StrictnessFL.lean: imports `Mathlib.LinearAlgebra.Dimension.StrongRankCondition` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/StrictnessFL.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9114/9752] Replayed New.Congruences.FontaineLaffaille.StrictnessPn
+warning: src/New/Congruences/FontaineLaffaille/StrictnessPn.lean: imports `Mathlib.RingTheory.Length` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/StrictnessPn.lean: imports `Mathlib.RingTheory.Ideal.Quotient.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9150/9758] Built Portfolio.FINERQuantitative (4.1s)
+warning: src/Portfolio/FINERQuantitative.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/FINERQuantitative.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/FINERQuantitative.lean: imports `Mathlib.Data.Matrix.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/FINERQuantitative.lean: imports `Mathlib.Data.Nat.Totient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/FINERQuantitative.lean: imports `Mathlib.Data.NNRat.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9153/9758] Built Portfolio.GroupSparsityAndPositivity (11s)
+warning: src/Portfolio/GroupSparsityAndPositivity.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/GroupSparsityAndPositivity.lean: imports `Mathlib.Data.Matrix.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/GroupSparsityAndPositivity.lean: imports `Mathlib.GroupTheory.OrderOfElement` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/GroupSparsityAndPositivity.lean: imports `Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/GroupSparsityAndPositivity.lean: imports `Mathlib.NumberTheory.LegendreSymbol.AddCharacter` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/GroupSparsityAndPositivity.lean:372:60: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/Portfolio/GroupSparsityAndPositivity.lean:379:50: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [9154/9758] Built New.Spanning.MainTerm.SieveSystem (19s)
+ℹ [9162/9761] Replayed Lib.GLn.SchurModule.WeylKernel
+info: src/Lib/GLn/SchurModule/WeylKernel.lean:283:2: Try these:
+  [apply] [grind
+    =] for pattern: [@DFunLike.coe (Finsupp (Prod #5 `[ℕ]) `[ℕ] `[Nat.instMulZeroClass.toZero]) (Prod _ `[ℕ]) _ _ (@diagramWeight _ #4 #2 #3) (@Prod.mk _ `[ℕ] #1 #0)]
+  [apply] [grind
+    =_] for pattern: [@HAdd.hAdd `[ℕ] `[ℕ] `[ℕ] `[instHAdd] _ (@DFunLike.coe (Finsupp (Prod #5 `[ℕ]) `[ℕ] `[Nat.instMulZeroClass.toZero]) (Prod _ `[ℕ]) _ _ (@diagramWeight _ #4 #2 #3) (@Prod.mk _ `[ℕ] #1 (#0 + 1)))]
+✔ [9172/9761] Built New.Appendix.DiscreteSeries.SteepParameters (10s)
+⚠ [9173/9761] Replayed New.Congruences.FontaineLaffaille.LubinTate
+warning: src/New/Congruences/FontaineLaffaille/LubinTate.lean: imports `Mathlib.RingTheory.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LubinTate.lean: imports `Mathlib.Algebra.Polynomial.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9175/9765] Built New.Spanning.SecondMoment.PositiveType (11s)
+✔ [9176/9767] Built New.Reduction.Data.FieldsAndPlaces (29s)
+⚠ [9194/9767] Replayed New.Congruences.FontaineLaffaille.LubinTateFormalGroup
+warning: src/New/Congruences/FontaineLaffaille/LubinTateFormalGroup.lean: imports `Mathlib.RingTheory.PowerSeries.Substitution` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LubinTateFormalGroup.lean: imports `Mathlib.RingTheory.MvPowerSeries.Substitution` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LubinTateFormalGroup.lean: imports `Mathlib.RingTheory.FormalGroup.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LubinTateFormalGroup.lean: imports `Mathlib.FieldTheory.Finite.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LubinTateFormalGroup.lean: imports `Mathlib.RingTheory.WittVector.DiscreteValuationRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9198/9772] Built New.Appendix.DiscreteSeries.MinorSecondOrder (20s)
+⚠ [9213/9773] Built Portfolio.SPADESHS (44s)
+warning: src/Portfolio/SPADESHS.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SPADESHS.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SPADESHS.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SPADESHS.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SPADESHS.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SPADESHS.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SPADESHS.lean: imports `Mathlib.LinearAlgebra.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SPADESHS.lean: imports `Mathlib.RepresentationTheory.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SPADESHS.lean:172:0: automatically included section variable(s) unused in theorem `Portfolio.SPADESHS.adjoint_rep_of_unitary`:
+  [Fintype Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9230/9777] Built New.Spanning.MainTerm.Frequencies (12s)
+ℹ [9236/9781] Replayed Lib.CM.ConjugateCurve
+info: src/Lib/CM/ConjugateCurve.lean:338:8: Try these:
+  [apply] [grind
+    =] for pattern: [@DFunLike.coe (AlgEquiv (@Subtype `[ℂ] _) `[ℂ] `[ℂ] _ `[Complex.instSemiring] `[Complex.instSemiring] _ _) `[ℂ] `[fun
+      x ↦
+    ℂ] _ #1 #2]
+  [apply] [grind
+    =>] for pattern: [@Membership.mem `[ℂ] `[Subring ℂ] `[SetLike.instMembership] (quadInt #3) #2, @DFunLike.coe (AlgEquiv (@Subtype `[ℂ] _) `[ℂ] `[ℂ] _ `[Complex.instSemiring] `[Complex.instSemiring] _ _) `[ℂ] `[fun
+      x ↦
+    ℂ] _ #1 #2]
+✔ [9239/9781] Built New.Reduction.Zeros.PrimeError (13s)
+✔ [9252/9781] Built New.UpperBound.Objects.InsertBlock (9.8s)
+⚠ [9253/9781] Replayed Lib.DiscreteSeries.Bruhat.QuadricBlocks
+warning: src/Lib/DiscreteSeries/Bruhat/QuadricBlocks.lean: imports `Mathlib.Probability.Kernel.Composition.MeasureCompProd` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9254/9787] Built New.Derivatives.Field.PrimeDecomposition (18s)
+ℹ [9272/9787] Replayed Lib.LocalGL.Iwahori.QuadraticRelation
+info: src/Lib/LocalGL/Iwahori/QuadraticRelation.lean:56:2: Try this:
+  [apply] [grind
+    =] for pattern: [@Membership.mem (Units _ _) (Subgroup (Units _ _) _) _ (@blockParahoric #5 #4 #3 #2 #1) #0]
+⚠ [9281/9787] Replayed Lib.DiscreteSeries.Bruhat.FourierKernels
+warning: src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean: imports `Mathlib.Probability.Kernel.Composition.IntegralCompProd` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9282/9787] Replayed New.Congruences.FontaineLaffaille.O5ChartFreeFixedRatios
+warning: src/New/Congruences/FontaineLaffaille/O5ChartFreeFixedRatios.lean: imports `Mathlib.FieldTheory.Galois.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/O5ChartFreeFixedRatios.lean: imports `Mathlib.FieldTheory.Separable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9294/9791] Replayed New.Congruences.FontaineLaffaille.LubinTateCharacter
+warning: src/New/Congruences/FontaineLaffaille/LubinTateCharacter.lean: imports `Mathlib.Analysis.SpecificLimits.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LubinTateCharacter.lean: imports `Mathlib.Analysis.Normed.Group.InfiniteSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9309/9795] Built New.Appendix.DiscreteSeries.Positions (14s)
+⚠ [9311/9795] Replayed New.Congruences.FontaineLaffaille.LubinTateColemanPeriod
+warning: src/New/Congruences/FontaineLaffaille/LubinTateColemanPeriod.lean: imports `Mathlib.LinearAlgebra.Vandermonde` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LubinTateColemanPeriod.lean: imports `Mathlib.RingTheory.WittVector.Truncated` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LubinTateColemanPeriod.lean: imports `Mathlib.RingTheory.PowerSeries.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9341/9795] Built New.Spanning.SecondMoment.FewTranslates (17s)
+⚠ [9343/9795] Replayed Lib.DiscreteSeries.Bruhat.SphereFibres
+warning: src/Lib/DiscreteSeries/Bruhat/SphereFibres.lean: imports `Mathlib.Probability.Kernel.WithDensity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9345/9795] Replayed New.Congruences.FontaineLaffaille.TorsionRealization
+warning: src/New/Congruences/FontaineLaffaille/TorsionRealization.lean: imports `Mathlib.RepresentationTheory.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9364/9812] Replayed Lib.SiegelWeil.NeighbourLattices
+warning: src/Lib/SiegelWeil/NeighbourLattices.lean: imports `Mathlib.LinearAlgebra.Projectivization.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9373/9812] Built New.Spanning.Frames.Lengths (19s)
+⚠ [9375/9812] Replayed New.Congruences.FontaineLaffaille.TcrisExactness
+warning: src/New/Congruences/FontaineLaffaille/TcrisExactness.lean: imports `Mathlib.RepresentationTheory.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9377/9812] Built New.Appendix.DiscreteSeries.StationaryPosition (16s)
+✔ [9383/9812] Built New.Derivatives.Divisibility.NullFrames (23s)
+✔ [9386/9812] Built New.Spanning.Bessel.Basic (33s)
+✔ [9397/9829] Built New.Spanning.Frames.TwoGauges (20s)
+✔ [9405/9829] Built New.Reduction.Lattices.Heights (13s)
+✔ [9406/9829] Built New.Derivatives.Divisibility.NormalForm (26s)
+✔ [9407/9829] Built New.Spanning.Frames.Levels (40s)
+✔ [9409/9829] Built New.Appendix.DiscreteSeries.OneMinor (19s)
+✔ [9418/9829] Built New.Spanning.Unfolding.Setup (29s)
+✔ [9421/9829] Built New.Spanning.Bessel.Orthonormality (20s)
+✔ [9428/9833] Built New.Congruences.Selmer.AuxiliaryPrimes (20s)
+✔ [9436/9833] Built New.Congruences.Selmer.RootsOfUnity (12s)
+✔ [9437/9833] Built New.Derivatives.Field.WeilData (13s)
+✔ [9444/9833] Built New.Spanning.Frames.Correlations (16s)
+⚠ [9446/9833] Replayed New.Congruences.FontaineLaffaille.FLFullFaithfulnessGeneral
+warning: src/New/Congruences/FontaineLaffaille/FLFullFaithfulnessGeneral.lean: imports `Mathlib.Algebra.Polynomial.HasseDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/FLFullFaithfulnessGeneral.lean: imports `Mathlib.NumberTheory.Padics.PadicVal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/New/Congruences/FontaineLaffaille/FLFullFaithfulnessGeneral.lean:3025:58: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [9447/9833] Built New.Spanning.Bessel.GramSection (44s)
+✔ [9448/9833] Built New.Spanning.RemainingTerms.SiegelLemma (23s)
+✔ [9450/9833] Built New.Congruences.FirstOrder.EvenClasses (22s)
+✔ [9452/9833] Built New.Congruences.Selmer.SelmerData (38s)
+✔ [9458/9833] Built New.Appendix.DiscreteSeries.GaussianShape (21s)
+✔ [9461/9833] Built New.Appendix.DiscreteSeries.Localization (35s)
+⚠ [9463/9833] Replayed New.Congruences.FontaineLaffaille.YonedaVanishing
+warning: src/New/Congruences/FontaineLaffaille/YonedaVanishing.lean:62:0: automatically included section variable(s) unused in theorem `New.Congruences.FontaineLaffaille.modPairing_equivariant`:
+  [TopologicalSpace Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9467/9833] Built New.Spanning.RemainingTerms.Box (14s)
+✔ [9474/9833] Built New.Spanning.Unfolding.BesselLevelStructure (61s)
+⚠ [9475/9833] Replayed New.Congruences.FontaineLaffaille.LaffailleExistence
+warning: src/New/Congruences/FontaineLaffaille/LaffailleExistence.lean: imports `Mathlib.NumberTheory.Padics.Hensel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LaffailleExistence.lean: imports `Mathlib.LinearAlgebra.Determinant` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LaffailleExistence.lean: imports `Mathlib.LinearAlgebra.FreeModule.PID` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9477/9833] Replayed New.Congruences.FontaineLaffaille.UnramifiedFLComparison
+warning: src/New/Congruences/FontaineLaffaille/UnramifiedFLComparison.lean: imports `Mathlib.RingTheory.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/UnramifiedFLComparison.lean: imports `Mathlib.RingTheory.Flat.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/UnramifiedFLComparison.lean: imports `Mathlib.FieldTheory.Finite.GaloisField` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9479/9833] Built New.Derivatives.FormalGroup.FrobeniusCongruence (17s)
+✔ [9480/9840] Built New.Spanning.Frames.QuadricVolumes (23s)
+✔ [9487/9848] Built New.Spanning.Bessel.MeanValue (30s)
+✔ [9495/9848] Built New.Spanning.RemainingTerms.Discriminants (19s)
+⚠ [9498/9848] Replayed New.Congruences.FontaineLaffaille.LaffailleBoundedness
+warning: src/New/Congruences/FontaineLaffaille/LaffailleBoundedness.lean: imports `Mathlib.Topology.Algebra.Valued.ValuedField` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/LaffailleBoundedness.lean: imports `Mathlib.LinearAlgebra.Matrix.Block` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9500/9848] Replayed New.Congruences.FontaineLaffaille.GeneralUnramifiedFullFaithfulness
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean: imports `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean: imports `Mathlib.LinearAlgebra.Matrix.NonsingularInverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean: imports `Mathlib.FieldTheory.Finite.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean:1674:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean:1675:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean:1779:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean:1852:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean:1906:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean:2306:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean:3441:5: Variable name `P` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _P
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean:4146:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean:4332:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/GeneralUnramifiedFullFaithfulness.lean:4291:8: Variable name `hperf'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hperf'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9502/9848] Replayed New.Congruences.FontaineLaffaille.CoefficientProjectivity
+warning: src/New/Congruences/FontaineLaffaille/CoefficientProjectivity.lean: imports `Mathlib.RingTheory.Flat.EquationalCriterion` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/CoefficientProjectivity.lean: imports `Mathlib.RingTheory.WittVector.Complete` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9503/9848] Built New.Congruences.Selmer.OneSystem (19s)
+✔ [9504/9848] Built New.Spanning.Frames.RealPlaceGauge (54s)
+✔ [9505/9848] Built New.Spanning.Unfolding.Terms (25s)
+✔ [9507/9848] Built New.Derivatives.FormalGroup.Exponent (31s)
+✔ [9510/9848] Built New.Spanning.MainTerm.GlobalSieve (45s)
+✔ [9512/9848] Built New.Spanning.Frames.QuadricPlancherel (27s)
+⚠ [9519/9864] Replayed Lib.General.LinearAlgebra.BlockEmbeddings
+warning: src/Lib/General/LinearAlgebra/BlockEmbeddings.lean: imports `Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9521/9864] Built New.Congruences.FirstOrder.OnePrime (24s)
+✔ [9522/9864] Built New.Spanning.Bessel.Average (24s)
+⚠ [9528/9864] Replayed New.Congruences.FontaineLaffaille.FontaineWeakAdmissibility
+warning: src/New/Congruences/FontaineLaffaille/FontaineWeakAdmissibility.lean: imports `Mathlib.FieldTheory.Fixed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/FontaineWeakAdmissibility.lean: imports `Mathlib.FieldTheory.Galois.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/FontaineWeakAdmissibility.lean: imports `Mathlib.RingTheory.Norm.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/FontaineWeakAdmissibility.lean: imports `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9530/9864] Replayed New.Congruences.FontaineLaffaille.SimpleObjectClassification
+warning: src/New/Congruences/FontaineLaffaille/SimpleObjectClassification.lean: imports `Mathlib.FieldTheory.IsAlgClosed.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/SimpleObjectClassification.lean: imports `Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/SimpleObjectClassification.lean: imports `Mathlib.FieldTheory.Separable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/SimpleObjectClassification.lean: imports `Mathlib.RingTheory.Nullstellensatz` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/SimpleObjectClassification.lean: imports `Mathlib.RingTheory.Jacobson.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9533/9864] Built New.Congruences.Selmer.Count (22s)
+✔ [9534/9864] Built New.Spanning.Bessel.SobolevBound (34s)
+✔ [9537/9888] Built New.Congruences.FirstOrder.RibetMethod (40s)
+✔ [9538/9888] Built New.Spanning.Unfolding.Link (23s)
+✔ [9540/9888] Built New.Congruences.Selmer.Untied (29s)
+✔ [9544/9896] Built New.Spanning.RemainingTerms.OrbitSize (26s)
+⚠ [9547/9896] Built Portfolio.SCCLinearAndValuationRing (7.0s)
+warning: src/Portfolio/SCCLinearAndValuationRing.lean: imports `Mathlib.LinearAlgebra.Dimension.Finrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SCCLinearAndValuationRing.lean: imports `Mathlib.LinearAlgebra.Matrix.Block` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SCCLinearAndValuationRing.lean: imports `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SCCLinearAndValuationRing.lean: imports `Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SCCLinearAndValuationRing.lean: imports `Mathlib.LinearAlgebra.Matrix.NonsingularInverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SCCLinearAndValuationRing.lean: imports `Mathlib.LinearAlgebra.Matrix.Reindex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SCCLinearAndValuationRing.lean: imports `Mathlib.LinearAlgebra.Matrix.ToLin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SCCLinearAndValuationRing.lean: imports `Mathlib.RingTheory.LocalRing.ResidueField.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SCCLinearAndValuationRing.lean: imports `Mathlib.RingTheory.Nakayama` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SCCLinearAndValuationRing.lean: imports `Mathlib.RingTheory.Valuation.ValuationRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Portfolio/SCCLinearAndValuationRing.lean:191:8: automatically included section variable(s) unused in theorem `_private.Portfolio.SCCLinearAndValuationRing.0.Portfolio.SCCLinearAndValuationRing.elimColMat_mul_inv`:
+  [IsDomain O]
+  [ValuationRing O]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain O] [ValuationRing O] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Portfolio/SCCLinearAndValuationRing.lean:228:8: automatically included section variable(s) unused in theorem `_private.Portfolio.SCCLinearAndValuationRing.0.Portfolio.SCCLinearAndValuationRing.elimColMat_mul_apply_zero`:
+  [IsDomain O]
+  [ValuationRing O]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain O] [ValuationRing O] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Portfolio/SCCLinearAndValuationRing.lean:241:17: This simp argument is unused:
+  Ne.symm hi0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Portfolio/SCCLinearAndValuationRing.lean:247:8: automatically included section variable(s) unused in theorem `_private.Portfolio.SCCLinearAndValuationRing.0.Portfolio.SCCLinearAndValuationRing.elimColMat_mul_apply_row0`:
+  [IsDomain O]
+  [ValuationRing O]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain O] [ValuationRing O] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Portfolio/SCCLinearAndValuationRing.lean:436:26: `Matrix.reindexAlgEquiv_apply` has been deprecated: Use `Matrix.coe_reindexAlgEquiv` instead
+
+Note: The updated constant has a different type:
+  ∀ {m : Type u_1} {n : Type u_2} (R : Type u_9) (A : Type u_10) [inst : CommSemiring R] [inst_1 : Fintype n]
+    [inst_2 : Fintype m] [inst_3 : DecidableEq m] [inst_4 : DecidableEq n] [inst_5 : Semiring A] [inst_6 : Algebra R A]
+    (e : m ≃ n), ⇑(reindexAlgEquiv R A e) = ⇑(reindex e e)
+instead of
+  ∀ {m : Type u_1} {n : Type u_2} (R : Type u_9) (A : Type u_10) [inst : CommSemiring R] [inst_1 : Fintype n]
+    [inst_2 : Fintype m] [inst_3 : DecidableEq m] [inst_4 : DecidableEq n] [inst_5 : Semiring A] [inst_6 : Algebra R A]
+    (e : m ≃ n) (M : Matrix m m A), (reindexAlgEquiv R A e) M = (reindex e e) M
+warning: src/Portfolio/SCCLinearAndValuationRing.lean:439:13: `Matrix.reindexAlgEquiv_apply` has been deprecated: Use `Matrix.coe_reindexAlgEquiv` instead
+
+Note: The updated constant has a different type:
+  ∀ {m : Type u_1} {n : Type u_2} (R : Type u_9) (A : Type u_10) [inst : CommSemiring R] [inst_1 : Fintype n]
+    [inst_2 : Fintype m] [inst_3 : DecidableEq m] [inst_4 : DecidableEq n] [inst_5 : Semiring A] [inst_6 : Algebra R A]
+    (e : m ≃ n), ⇑(reindexAlgEquiv R A e) = ⇑(reindex e e)
+instead of
+  ∀ {m : Type u_1} {n : Type u_2} (R : Type u_9) (A : Type u_10) [inst : CommSemiring R] [inst_1 : Fintype n]
+    [inst_2 : Fintype m] [inst_3 : DecidableEq m] [inst_4 : DecidableEq n] [inst_5 : Semiring A] [inst_6 : Algebra R A]
+    (e : m ≃ n) (M : Matrix m m A), (reindexAlgEquiv R A e) M = (reindex e e) M
+warning: src/Portfolio/SCCLinearAndValuationRing.lean:440:6: This simp argument is unused:
+  Equiv.apply_eq_iff_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [φ, Matrix.reindexAlgEquiv_apply, Matrix.reindex_apply, Matrix.diagonal_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9549/9896] Built New.Determinant.AuxiliaryForms.GridPaths (9.8s)
+✔ [9550/9896] Built New.Spanning.Frames.Depth (26s)
+✔ [9552/9896] Built New.Derivatives.FormalGroup.Resolution (12s)
+✔ [9554/9896] Built New.Appendix.DiscreteSeries.Periods (23s)
+⚠ [9558/9896] Replayed New.Congruences.FontaineLaffaille.O1UnconditionalExt1
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:71:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:119:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:171:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:302:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:303:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:743:29: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:745:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:780:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:814:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:814:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:825:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:825:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:560:37: This simp argument is unused:
+  one_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.sub_self, coeffC, one_mul] at h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:560:46: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.sub_self, coeffC, one_pow] at h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:583:38: This simp argument is unused:
+  hnext_ne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bFlat, ↓reduceIte, hnext]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:605:43: This simp argument is unused:
+  hnext_ne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bFlat, hj0, ↓reduceIte, hnext]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:899:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:1109:16: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:1336:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:1370:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:1404:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:1415:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:1602:12: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:1777:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:2114:10: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:2554:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:2758:8: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:2951:12: Unused tactic linter: `change c.1 • e₀ ∈ E.fil j` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:3071:33: This simp argument is unused:
+  A₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [FLModule.rankOneUnit]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:3576:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:3722:31: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.smul_apply, hne.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:4992:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5120:57: This simp argument is unused:
+  hne1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Q, Polynomial.coeff_X_pow, Polynomial.coeff_X, hne1.symm] at hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5186:26: `Submodule.linearProjOfIsCompl` has been deprecated: Use `Submodule.projectionOnto` instead
+
+Hint: Replace the deprecated name:
+  S̵u̵b̵m̵o̵d̵u̵l̵e̵.̵l̵i̵n̵e̵a̵r̵P̵r̵o̵j̵O̵f̵I̵s̵C̵o̵m̵p̵l̵p̲r̲o̲j̲e̲c̲t̲i̲o̲n̲O̲n̲t̲o̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5208:35: `Submodule.linearProjOfIsCompl_apply_left` has been deprecated: Use `Submodule.projectionOnto_apply_left` instead
+
+Hint: Replace the deprecated name:
+  S̵u̵b̵m̵o̵d̵u̵l̵e̵.̵l̵i̵n̵e̵a̵r̵P̵r̵o̵j̵O̵f̵I̵s̵C̵o̵m̵p̵l̵_̵a̵p̵p̵l̵y̵_̵l̵e̵f̵t̵p̲r̲o̲j̲e̲c̲t̲i̲o̲n̲O̲n̲t̲o̲_̲a̲p̲p̲l̲y̲_̲l̲e̲f̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5212:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Algebra.smul_def, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5255:16: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5260:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5261:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5614:20: This simp argument is unused:
+  ← map_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5736:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5737:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5858:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5859:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5950:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5951:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:5952:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:6216:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1UnconditionalExt1.lean:6242:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9563/9896] Built New.Congruences.Selmer.Mirror (31s)
+✔ [9564/9896] Built New.Reduction.Lattices.Colength (18s)
+✔ [9565/9896] Built New.Congruences.FirstOrder.KummerMaps (43s)
+✔ [9566/9896] Built New.Spanning.RemainingTerms.BorderedDeterminant (31s)
+⚠ [9571/9896] Built UnifiedHodgeheg.ClearingPeeling (10s)
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.Algebra.CharP.Frobenius` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.Analysis.Normed.Field.Ultra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.Data.Nat.Log` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.FieldTheory.IsAlgClosed.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.LinearAlgebra.Determinant` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.RingTheory.Length` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.FieldTheory.Separable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.RingTheory.Valuation.ValuationSubring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/UnifiedHodgeheg/ClearingPeeling.lean: imports `Mathlib.Topology.Algebra.Valued.NormedValued` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9572/9896] Built New.Spanning.Bessel.OpenCellBound (52s)
+✔ [9576/9896] Built New.Spanning.Frames.StandardLevel (43s)
+⚠ [9578/9896] Replayed New.Congruences.FontaineLaffaille.O3UnramifiedRealization
+warning: src/New/Congruences/FontaineLaffaille/O3UnramifiedRealization.lean: imports `Mathlib.RingTheory.WittVector.DiscreteValuationRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/Congruences/FontaineLaffaille/O3UnramifiedRealization.lean:949:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O3UnramifiedRealization.lean:1788:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O3UnramifiedRealization.lean:2183:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O3UnramifiedRealization.lean:2184:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9579/9896] Replayed New.Congruences.FontaineLaffaille.O1MixedWeightExt1
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:3101:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:3101:33: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:3114:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:3274:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:3274:32: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:3287:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:3490:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:3538:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:4570:96: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:4610:91: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:4619:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:4619:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1MixedWeightExt1.lean:4632:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [9582/9896] Built New.UpperBound.Objects.LiftLawsModuloN (102s)
+✔ [9584/9896] Built New.Appendix.DiscreteSeries.PositionGroup (25s)
+✔ [9585/9896] Built New.Congruences.Selmer.Descent (24s)
+✔ [9586/9896] Built New.Spanning.RemainingTerms.Data (8.3s)
+✔ [9587/9896] Built New.Spanning.RemainingTerms.OrthogonalLifts (18s)
+✔ [9596/9917] Built New.Spanning.Frames.Densities (50s)
+✔ [9598/9917] Built New.Spanning.RemainingTerms.OneRealPlace (60s)
+✔ [9601/9917] Built New.Spanning.Unfolding.ReducedPoints (32s)
+⚠ [9605/9917] Replayed New.Congruences.FontaineLaffaille.CyclicCartierDual
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:33:0: automatically included section variable(s) unused in theorem `New.Congruences.FontaineLaffaille.isPrimitivePeriod_dual`:
+  hp
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hp in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:61:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:76:8: automatically included section variable(s) unused in theorem `_private.New.Congruences.FontaineLaffaille.CyclicCartierDual.0.New.Congruences.FontaineLaffaille.dualRC_fun_smul`:
+  hp
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hp in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:129:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:153:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:96:39: Variable name `hperf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hperf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:176:16: This simp argument is unused:
+  uMStar.inv_val
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:215:40: This simp argument is unused:
+  uAStar.inv_val
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:307:19: This simp argument is unused:
+  LinearMap.mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [LinearMap.mem_ker]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:307:40: This simp argument is unused:
+  LinearMap.mem_ker
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [LinearMap.mem_range]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:319:18: This simp argument is unused:
+  MStar
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [FLModule.rankOneUnit, hle]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:355:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:367:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:371:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/CyclicCartierDual.lean:507:19: This simp argument is unused:
+  M
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [FLModule.rankOneUnit, le_refl, dite_true, LinearMap.coe_mk, AddHom.coe_mk, Nat.sub_self, pow_zero,
+    one_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9606/9917] Replayed New.Congruences.FontaineLaffaille.CyclicResidueTrace
+warning: src/New/Congruences/FontaineLaffaille/CyclicResidueTrace.lean: imports `Mathlib.FieldTheory.Finite.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9609/9917] Built New.Reduction.Lattices.TwistedLattice (23s)
+✔ [9610/9917] Built New.Spanning.Frames.FiberMeasures (19s)
+✔ [9611/9917] Built New.Spanning.Bessel.OpenCellPairing (40s)
+✔ [9612/9917] Built New.Spanning.Frames.BesselVector (36s)
+✔ [9613/9917] Built New.Spanning.Bessel.LargeFunction (54s)
+⚠ [9614/9917] Built Portfolio.TwoPhaseSelection (4.2s)
+warning: src/Portfolio/TwoPhaseSelection.lean:12:0: automatically included section variable(s) unused in theorem `Portfolio.SPADESHS.extend_until_deficiency`:
+  [Module.Finite ℂ V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Module.Finite ℂ V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Portfolio/TwoPhaseSelection.lean:12:63: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9615/9917] Built New.UpperBound.ElementaryDivisors.InvariantAverage (24s)
+✔ [9631/9920] Built New.UpperBound.ElementaryDivisors.TwistingData (21s)
+✔ [9632/9920] Built New.Spanning.Frames.OneFrame (68s)
+✔ [9633/9920] Built New.Spanning.MainTerm.FillingLevel (91s)
+⚠ [9636/9923] Replayed New.Congruences.FontaineLaffaille.CyclicRankOneExt
+warning: src/New/Congruences/FontaineLaffaille/CyclicRankOneExt.lean:2003:96: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/CyclicRankOneExt.lean:2053:91: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/New/Congruences/FontaineLaffaille/CyclicRankOneExt.lean:2062:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/CyclicRankOneExt.lean:2062:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/CyclicRankOneExt.lean:2080:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [9638/9923] Built New.UpperBound.ElementaryDivisors.PieriCone (18s)
+✔ [9639/9923] Built New.Spanning.RemainingTerms.LinkLattice (26s)
+✔ [9640/9923] Built New.Spanning.RemainingTerms.FrameCount (25s)
+✔ [9641/9923] Built New.Spanning.MainTerm.KloostermanSum (14s)
+✔ [9642/9923] Built New.Spanning.Unfolding.Packing (24s)
+✔ [9643/9923] Built New.Spanning.Frames.TopCorrelation (25s)
+⚠ [9644/9923] Built Portfolio.RawTerminalBudget (17s)
+warning: src/Portfolio/RawTerminalBudget.lean:80:29: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Portfolio/RawTerminalBudget.lean:80:54: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Portfolio/RawTerminalBudget.lean:80:69: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Portfolio/RawTerminalBudget.lean:80:73: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Portfolio/RawTerminalBudget.lean:80:73: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/Portfolio/RawTerminalBudget.lean:80:29: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Portfolio/RawTerminalBudget.lean:80:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [9645/9923] Built New.Spanning.Bessel.CutTailBound (21s)
+✔ [9647/9923] Built New.Spanning.Bessel.SchurBound (24s)
+✔ [9660/9924] Built New.Congruences.Selmer.StickelbergerSystems (15s)
+✔ [9662/9924] Built New.UpperBound.Seesaw.IntegralAsCosetSum (22s)
+✔ [9665/9924] Built New.UpperBound.ElementaryDivisors.Depth (30s)
+✔ [9666/9924] Built New.UpperBound.ElementaryDivisors.RootLemma (38s)
+✔ [9668/9940] Built New.Spanning.Frames.FiniteDepth (30s)
+⚠ [9669/9940] Replayed New.Congruences.FontaineLaffaille.O1GeneralExt1
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:222:8: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:238:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:367:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:191:61: This simp argument is unused:
+  Subtype.coe_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [valB, Submodule.coe_add, Submodule.coe_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:558:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:624:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:758:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:769:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:957:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:1078:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:1094:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:1109:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:1110:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:1186:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:1187:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:1194:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O1GeneralExt1.lean:1289:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9670/9940] Replayed New.Congruences.FontaineLaffaille.O6CrystallineBridge
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:26:47: Ambiguous namespace `Submodule`: it is interpreted as `_root_.New.Congruences.FontaineLaffaille.Submodule` because this `open` occurs inside `namespace New.Congruences.FontaineLaffaille`, while `_root_.Submodule` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.New.Congruences.FontaineLaffaille.Submodule`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:38:0: automatically included section variable(s) unused in theorem `New.Congruences.FontaineLaffaille.inClass_isCrystalline_of_top`:
+  [Module.Free ℤ_[p] O]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Module.Free ℤ_[p] O] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:92:0: automatically included section variable(s) unused in theorem `New.Congruences.FontaineLaffaille.crysCocycles_pair_toBcris_witness`:
+  [Module.Free ℤ_[p] O]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Module.Free ℤ_[p] O] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:398:33: Variable name `hY` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hY
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:398:56: Variable name `hL` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hL
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:519:33: Variable name `hY` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hY
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:519:56: Variable name `hL` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hL
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:1287:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:1289:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:1889:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:1892:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:2149:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:2152:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/Congruences/FontaineLaffaille/O6CrystallineBridge.lean:2165:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9671/9940] Built New.UpperBound.Seesaw.AdmissibleCombinations (49s)
+✔ [9672/9940] Built New.Derivatives.Vacuum.TightFrames (52s)
+✔ [9673/9940] Built New.Spanning.Frames.Gains (47s)
+✔ [9674/9940] Built New.Spanning.RemainingTerms.ColumnLattice (19s)
+✔ [9675/9940] Built New.Spanning.RemainingTerms.FrameParts (32s)
+⚠ [9678/9940] Replayed Lib.SiegelWeil.UnramifiedSeries.VacuumCoefficients
+warning: src/Lib/SiegelWeil/UnramifiedSeries/VacuumCoefficients.lean: imports `Mathlib.LinearAlgebra.Projectivization.Cardinality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9684/9940] Built Portfolio.MixedPhaseSelection (18s)
+warning: src/Portfolio/MixedPhaseSelection.lean:41:23: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Portfolio/MixedPhaseSelection.lean:41:43: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/Portfolio/MixedPhaseSelection.lean:41:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/Portfolio/MixedPhaseSelection.lean:41:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [9691/9940] Built New.Spanning.Frames.TopFloor (25s)
+✔ [9692/9940] Built New.Congruences.Selmer.StickelbergerLine (21s)
+✔ [9693/9940] Built New.UpperBound.ElementaryDivisors.Edges (17s)
+✔ [9694/9944] Built New.Spanning.Unfolding.CutoffIntegral (55s)
+✔ [9697/9944] Built New.UpperBound.ElementaryDivisors.DefectCount (22s)
+✔ [9698/9944] Built New.UpperBound.Objects.AuxiliaryPair (48s)
+✔ [9699/9944] Built New.UpperBound.ElementaryDivisors.FrobeniusFactors (25s)
+✔ [9700/9944] Built New.Derivatives.Vacuum.IntegralVacuum (29s)
+✔ [9707/9944] Built New.Spanning.Frames.Shells (14s)
+✔ [9710/9944] Built New.Derivatives.FormalGroup.ThetaProducts (40s)
+✔ [9711/9944] Built New.Spanning.RemainingTerms.FramesOverLattice (16s)
+✔ [9714/9944] Built New.Congruences.Selmer.Line (25s)
+✔ [9716/9944] Built New.UpperBound.Seesaw.StandardLines (21s)
+✔ [9717/9944] Built New.Determinant.Exchange.NegativeIndices (37s)
+✔ [9718/9944] Built New.OneLift.TestedForms (24s)
+✔ [9719/9944] Built New.Determinant.Norms.VectorKernel (20s)
+✔ [9720/9944] Built New.Derivatives.Vacuum.Scale (8.1s)
+✔ [9721/9944] Built New.Spanning.Unfolding.AmplitudeSums (59s)
+✔ [9724/9944] Built New.UpperBound.ElementaryDivisors.AveragingMap (12s)
+✔ [9725/9944] Built New.Derivatives.Vacuum.JetIntegrality (10s)
+✔ [9726/9944] Built New.Reduction.Data.AdmissibleData (15s)
+✔ [9731/9944] Built New.OneLift.FalseLifts.BottomOfTower (56s)
+✔ [9732/9944] Built New.Spanning.Frames.FiniteShells (24s)
+✔ [9734/9944] Built New.Determinant.Exchange.MatchingPartners (20s)
+✔ [9735/9947] Built New.Derivatives.Sharpness.OneCurve (20s)
+✔ [9737/9987] Built New.Spanning.Frames.RealShells (36s)
+✔ [9738/9987] Built New.Reduction.Zeros.PrimeNumberTheorem (13s)
+✔ [9739/9987] Built New.Congruences.Selmer.GeneralTheorem (14s)
+✔ [9740/9987] Built New.Derivatives.Divisibility.Count (30s)
+✔ [9741/9987] Built New.UpperBound.Seesaw.Sandwich (13s)
+✔ [9743/9987] Built New.Spanning.RemainingTerms.SchurTest (21s)
+✔ [9744/9987] Built New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem (35s)
+✔ [9745/9987] Built New.Spanning.Unfolding.Climbing (44s)
+✔ [9747/9987] Built New.Reduction.Data.Existence (27s)
+✔ [9748/9987] Built New.Reduction.Data.Magnitudes (28s)
+✔ [9749/9987] Built New.Congruences.LocalLoss.Basic (38s)
+✔ [9750/9987] Built New.OneLift.ComparisonOperator.OneExchange (29s)
+✔ [9751/9987] Built New.Spanning.MainTerm.GlobalToLocal (90s)
+✔ [9753/9987] Built New.Determinant.Chain.SquareLaw (15s)
+✔ [9755/9987] Built New.Determinant.Exchange.EquivariantDifference (29s)
+✔ [9756/9987] Built New.Derivatives.Sharpness.LeastValuation (28s)
+⚠ [9757/9987] Built Statements (10s)
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9758/9987] Built New.A31.ZeroDyadic (3.9s)
+warning: src/New/A31/ZeroDyadic.lean: imports `Mathlib.NumberTheory.Divisors` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/A31/ZeroDyadic.lean: imports `Mathlib.Data.Nat.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/A31/ZeroDyadic.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9760/9987] Built New.Determinant.Exchange.StableSpacesStandardData (45s)
+✔ [9762/9987] Built New.A30.AveragedIncidence (11s)
+✔ [9763/9987] Built New.Spanning.Frames.RealBandLimits (60s)
+✔ [9764/9987] Built New.Spanning.RemainingTerms.LatticesOfCorank (34s)
+✔ [9765/9987] Built New.Spanning.RemainingTerms.SchurOrbit (41s)
+✔ [9767/9987] Built New.UpperBound.Seesaw.GluedLevel (16s)
+✔ [9768/9987] Built New.Spanning.Unfolding.ReducedGroups (14s)
+✔ [9769/9987] Built New.Spanning.Unfolding.TermStructure (16s)
+✔ [9770/9987] Built New.Spanning.Frames.FixedLines (58s)
+✔ [9772/9987] Built New.Determinant.Exchange.ConeImage (20s)
+✔ [9775/9987] Built New.Derivatives.Field.ChosenPlaces (12s)
+✔ [9777/9987] Built New.Derivatives.Sharpness.Couplings (27s)
+✔ [9778/9987] Built New.Congruences.FirstOrder.FittingBlock (44s)
+✔ [9779/9987] Built New.OneLift.ComparisonOperator.GluedLattices (45s)
+✔ [9780/9987] Built New.Spanning.RemainingTerms.LinkVectors (12s)
+✔ [9783/9987] Built New.Spanning.RemainingTerms.Size (33s)
+✔ [9784/9987] Built New.Reduction.Data.LevelAndTwists (18s)
+✔ [9787/9987] Built New.Determinant.Exchange.LargeTriple (73s)
+✔ [9788/9987] Built New.Spanning.MainTerm.SiegelTopBound (65s)
+✔ [9789/9987] Built New.Derivatives.Vacuum.ShortVectors (22s)
+✔ [9790/9987] Built New.Congruences.FirstOrder.TateTwistCocycles (38s)
+✔ [9792/9987] Built New.OneLift.FalseLifts.HyperbolicPlaneStep (27s)
+✔ [9793/9987] Built New.OneLift.ComparisonOperator.GluedForms (32s)
+✔ [9794/9987] Built New.UpperBound.Objects.LabelsAndIndexTypes (11s)
+✔ [9795/9987] Built New.UpperBound.Objects.Weights (15s)
+✔ [9797/9987] Built New.Reduction.Data.Sizes (9.0s)
+✔ [9798/9987] Built New.Congruences.FirstOrder.RibetMatrices (73s)
+✔ [9799/9987] Built New.Spanning.RemainingTerms.Cut (37s)
+✔ [9800/9987] Built New.Congruences.FirstOrder.TrianglePrimes (27s)
+✔ [9801/9987] Built New.Determinant.Exchange.RemovingPlanes (40s)
+✔ [9802/9987] Built New.Determinant.Exchange.RealVectors (47s)
+✔ [9803/9987] Built New.Spanning.MainTerm.FiniteSieveSystem (31s)
+✔ [9805/9987] Built New.Congruences.FirstOrder.TiedTraces (65s)
+✔ [9806/9987] Built New.Derivatives.Vacuum.StandardDataProducts (29s)
+✔ [9807/9987] Built New.Spanning.MainTerm.BadTypes (23s)
+✔ [9808/9987] Built New.UpperBound.Kernels.JetConjugatesAndBounds (31s)
+✔ [9809/9987] Built New.OneLift.FalseLifts.PeriodsOfFalseLifts (44s)
+✔ [9810/9987] Built New.Reduction.PrimeSums (15s)
+✔ [9811/9987] Built New.Reduction.Data.CompletionHeight (8.2s)
+✔ [9812/9987] Built New.UpperBound.Objects.LiftChains (24s)
+✔ [9813/9987] Built New.UpperBound.Objects.Parameters (44s)
+✔ [9814/9987] Built New.Determinant.Exchange.VanishingDescends (10s)
+✔ [9816/9987] Built New.Congruences.FirstOrder.RibetLemma (41s)
+✔ [9817/9987] Built New.Spanning.MainTerm.EnergyEstimate (39s)
+✔ [9818/9987] Built New.Spanning.RemainingTerms.Gain (48s)
+✔ [9819/9987] Built New.Derivatives.Vacuum.Divisibility (16s)
+✔ [9820/9987] Built New.Determinant.AuxiliaryForms.RegularParameters (11s)
+✔ [9821/9987] Built New.OneLift.HeckeValues.CharacterLift (58s)
+✔ [9824/9987] Built New.Congruences.FirstOrder.AuxiliaryPrimeTie (92s)
+✔ [9825/9987] Built New.Determinant.Exchange.TheoremForPartners (49s)
+✔ [9828/9987] Built New.Spanning.RemainingTerms.Count (10s)
+✔ [9836/9987] Built New.UpperBound.Kernels.ThetaLiftGauge (25s)
+✔ [9843/9987] Built New.Spanning.RemainingTerms.Sum (29s)
+✔ [9844/9987] Built New.Determinant.Exchange.OneSquare (53s)
+✔ [9845/9987] Built New.UpperBound.Objects.Columns (114s)
+✔ [9846/9987] Built New.Congruences.LocalLoss.CrystallineCocycles (35s)
+✔ [9847/9987] Built New.Spanning.Unfolding.SquareExpansion (53s)
+✔ [9848/9987] Built New.UpperBound.Size.ShortColumns (57s)
+✔ [9849/9987] Built New.Determinant.AuxiliaryForms.DeepLevelPoincarePeriod (58s)
+✔ [9850/9987] Built New.UpperBound.Objects.Rows (62s)
+⚠ [9851/9987] Built New.Congruences.LocalLoss.CrystallineDefect (32s)
+warning: src/New/Congruences/LocalLoss/CrystallineDefect.lean:241:46: This simp argument is unused:
+  card_flatFq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [KummerChart.Letter, Nat.card_units, hζ.pow_eq_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9852/9987] Built New.Congruences.LocalLoss.TateDualBound (15s)
+✔ [9853/9987] Built New.Spanning.Unfolding.MomentBounds (15s)
+✔ [9854/9987] Built New.Derivatives.Sharpness.NearPairs (14s)
+✔ [9855/9987] Built New.UpperBound.Size.ClassCount (11s)
+✔ [9856/9987] Built New.Congruences.GaloisRepresentations.SelmerHypotheses (43s)
+✔ [9857/9987] Built New.OneLift.ComparisonOperator.ExchangeData (45s)
+✔ [9858/9987] Built New.Spanning.Bessel.FillingData (59s)
+✔ [9859/9987] Built New.Spanning.Unfolding.PoincareSeries (60s)
+✔ [9860/9987] Built New.UpperBound.Objects.RowChain (19s)
+✔ [9861/9987] Built New.Derivatives.Sharpness.Cases (25s)
+✔ [9862/9987] Built New.Spanning.Multiplicities.HeckeEigensystems (51s)
+✔ [9863/9987] Built New.UpperBound.Divisibility.JetExponent (31s)
+✔ [9864/9987] Built New.UpperBound.Size.Estimates (20s)
+✔ [9865/9987] Built New.Spanning.Unfolding.Moments (73s)
+✔ [9866/9987] Built New.UpperBound.Seesaw.EdgePairEvaluation (97s)
+✔ [9867/9987] Built New.Congruences.LocalLoss.LocalLattices (14s)
+✔ [9868/9987] Built New.Congruences.FirstOrder.HeckeStrings (22s)
+✔ [9869/9987] Built New.Spanning.Unfolding.FrameMass (15s)
+✔ [9870/9987] Built New.Determinant.Chain.TriangleNorms (21s)
+✔ [9871/9987] Built New.OneLift.ComparisonOperator.DeterminantProducts (41s)
+✔ [9872/9987] Built New.OneLift.ComparisonOperator.ThetaKernelEstimates (49s)
+✔ [9873/9987] Built New.Derivatives.Sharpness.BoundAttained (24s)
+✔ [9874/9987] Built New.Spanning.Unfolding.BesselFormula (63s)
+✔ [9875/9987] Built New.UpperBound.Divisibility.MarkedPrimes (23s)
+✔ [9876/9987] Built New.UpperBound.Seesaw.LevelIdeles (16s)
+✔ [9877/9987] Built New.UpperBound.Seesaw.Frequency (21s)
+✔ [9878/9987] Built New.UpperBound.Seesaw.NeighbourLattice (28s)
+✔ [9879/9987] Built New.UpperBound.Objects.PoincareMap (16s)
+✔ [9880/9987] Built New.Determinant.Norms.AdjointThetaLift (70s)
+✔ [9881/9987] Built New.UpperBound.Kernels.DefiniteKernelSize (32s)
+✔ [9882/9987] Built New.Determinant.Exchange.ExplicitMatching (44s)
+✔ [9883/9987] Built New.UpperBound.Objects.CharactersAtLevel (21s)
+✔ [9884/9987] Built New.Spanning.Unfolding.FillingAdmissible (68s)
+✔ [9885/9987] Built New.UpperBound.Divisibility.HeckeEdges (31s)
+✔ [9886/9987] Built New.OneLift.ComparisonOperator.LineCoordinates (64s)
+✔ [9887/9987] Built New.UpperBound.Seesaw.NeighbourVacuum (19s)
+✔ [9888/9987] Built New.UpperBound.Divisibility.ChainValuation (42s)
+✔ [9889/9987] Built New.UpperBound.Divisibility.SetupAtLevel (54s)
+✔ [9890/9987] Built New.OneLift.HeckeValues.PeriodAtOne (14s)
+✔ [9891/9987] Built New.OneLift.HeckeValues.CharacterLiftNorm (28s)
+✔ [9892/9987] Built New.Spanning.Multiplicities.EqualMultiplicities (43s)
+✔ [9893/9987] Built New.UpperBound.Divisibility.MarkOperator (20s)
+✔ [9894/9987] Built New.UpperBound.Seesaw.AdmissibleEvaluation (51s)
+✔ [9895/9987] Built New.Spanning.Unfolding.SeriesPeriod (76s)
+✔ [9896/9987] Built New.UpperBound.Seesaw.UnfoldingStages (101s)
+✔ [9897/9987] Built New.UpperBound.Divisibility.ValuationAtNonSplitPrimes (79s)
+✔ [9898/9987] Built New.UpperBound.Divisibility.ColengthAtLevel (27s)
+✔ [9899/9987] Built New.UpperBound.Divisibility.ChainDatumExpansion (50s)
+✔ [9900/9987] Built New.OneLift.HeckeValues.CentralAction (17s)
+✔ [9901/9987] Built New.Determinant.Twist.FitTwists (9.3s)
+✔ [9902/9987] Built New.UpperBound.Seesaw.Cut (19s)
+✔ [9903/9987] Built New.UpperBound.Seesaw.GoodDatum (30s)
+✔ [9904/9987] Built New.UpperBound.Size.ArchimedeanSize (30s)
+✔ [9905/9987] Built New.Determinant.AuxiliaryForms.PathData (26s)
+✔ [9906/9987] Built New.OneLift.HeckeValues.TwistedRatio (23s)
+✔ [9907/9987] Built New.OneLift.ComparisonOperator.FirstFactors (50s)
+✔ [9908/9987] Built New.UpperBound.Seesaw.SeesawIdentity (48s)
+✔ [9909/9987] Built New.Spanning.SecondMoment.SpanningTheorem (116s)
+✔ [9910/9987] Built New.UpperBound.Divisibility.ValuationAtLevel (96s)
+✔ [9911/9987] Built New.Determinant.Chain.TriangleLifts (21s)
+✔ [9912/9987] Built New.Determinant.AuxiliaryForms.DeepLevelVanishing (33s)
+✔ [9913/9987] Built New.Determinant.Chain.Moduli (22s)
+✔ [9914/9987] Built New.Congruences.GaloisRepresentations.AttachedRepresentations (27s)
+✔ [9915/9987] Built New.A30.LeviTrace (9.8s)
+✔ [9916/9987] Built New.Spanning.SecondMoment.TransversalPacking (23s)
+✔ [9917/9987] Built New.A30.Source (26s)
+✔ [9918/9987] Built New.A30.JointMinors (15s)
+✔ [9919/9987] Built New.OneLift.HeckeValues.AlgebraicPartIntegrality (57s)
+✔ [9920/9987] Built New.UpperBound.Divisibility.LocalDivisibility (32s)
+✔ [9921/9987] Built New.OneLift.ComparisonOperator.ThreeExchanges (88s)
+✔ [9922/9987] Built New.Determinant.AuxiliaryForms.Turns (35s)
+✔ [9923/9987] Built New.Congruences.Selmer.MainSummands (36s)
+✔ [9924/9987] Built New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels (32s)
+✔ [9925/9987] Built New.Determinant.Chain.ChainNorms (56s)
+✔ [9926/9987] Built New.Determinant.AuxiliaryForms.GridFirstColumns (67s)
+⚠ [9927/9987] Built New.A30.Mixed (18s)
+warning: src/New/A30/Mixed.lean:109:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/New/A30/Mixed.lean:109:21: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/A30/Mixed.lean:288:28: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [φ, Prod.ext_iff] at h
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: src/New/A30/Mixed.lean:288:28: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [φ, Prod.ext_iff] at h
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: src/New/A30/Mixed.lean:339:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/New/A30/Mixed.lean:339:21: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/A30/Mixed.lean:399:0: automatically included section variable(s) unused in theorem `New.translateSynthesis_apply_basis`:
+  [FiniteDimensional ℂ X]
+  [FiniteDimensional ℂ V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℂ X] [FiniteDimensional ℂ V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/New/A30/Mixed.lean:463:32: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: src/New/A30/Mixed.lean:464:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [9928/9987] Built New.OneLift.HeckeValues.AlgebraicPartSize (21s)
+✔ [9929/9987] Built New.Congruences.Selmer.ClassSums (48s)
+⚠ [9930/9987] Built New.OneLift.ComparisonOperator.ProductsSpan (66s)
+warning: src/New/OneLift/ComparisonOperator/ProductsSpan.lean:99:44: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9931/9987] Built New.Determinant.AuxiliaryForms.DiagonalTurns (57s)
+✔ [9932/9987] Built New.Congruences.FirstOrder.TraceRelations (83s)
+✔ [9933/9987] Built New.Determinant.Chain.NormOfChain (51s)
+✔ [9934/9987] Built New.Congruences.GaloisRepresentations.BaseLevelOfLabel (71s)
+✔ [9935/9987] Built New.Determinant.AuxiliaryForms.FirstPath (21s)
+✔ [9936/9987] Built New.Congruences.GaloisRepresentations.RowsFromEigensystems (57s)
+✔ [9937/9987] Built New.A30.ConvolutionTrace (22s)
+✔ [9938/9987] Built New.A30.SourceIdentity (30s)
+✔ [9939/9987] Built New.Congruences.Selmer.LValueSystems (31s)
+✔ [9940/9987] Built New.Determinant.AuxiliaryForms.LastPath (57s)
+✔ [9941/9987] Built New.Reduction.IntegralTargetForms (15s)
+✔ [9942/9987] Built New.OneLift.HeckeValues.TwistedValueHeights (69s)
+✔ [9943/9987] Built New.A30.LocalTracePrice (11s)
+✔ [9944/9987] Built New.Congruences.FirstOrder.RibetElement (55s)
+✔ [9945/9987] Built New.Congruences.Selmer.TwistingTheorem (24s)
+✔ [9946/9987] Built New.Reduction.RamifiedPoincare (36s)
+✔ [9947/9987] Built New.A30.SourceTracePrice (32s)
+✔ [9948/9987] Built New.Determinant.AuxiliaryForms.SpanningForms (71s)
+✔ [9949/9987] Built Portfolio.ActualRawTerminalBudget (24s)
+✔ [9950/9987] Built New.Congruences.FirstOrder.DenominatorBound (46s)
+✔ [9951/9987] Built New.Reduction.LogarithmicSelection (22s)
+✔ [9952/9987] Built New.A30.ConductorShell (36s)
+✔ [9953/9987] Built New.OneLift.ComparisonOperator.GluingMaps (136s)
+✔ [9954/9987] Built New.OneLift.LiftVolumeHeight (21s)
+✔ [9955/9987] Built New.Congruences.FitTwistsExist (61s)
+✔ [9956/9987] Built New.Determinant.Twist.LongForms (8.2s)
+⚠ [9957/9987] Built New.Reduction.MainInequality (5.9s)
+warning: src/New/Reduction/MainInequality.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9958/9987] Built New.Reduction.LogarithmicBudget (4.7s)
+✔ [9959/9987] Built New.Reduction.SparseBudget (6.5s)
+✔ [9960/9987] Built New.Reduction.OneSidedBound (5.3s)
+✔ [9961/9987] Built New.Main (4.1s)
+✔ [9962/9987] Built New.Reduction.LogarithmicSupply (4.2s)
+✔ [9963/9987] Built New.A30.Residual (3.6s)
+✔ [9964/9987] Built New.A30.Supply (3.0s)
+⚠ [9965/9987] Built New.A30.FlagSupply (5.0s)
+warning: src/New/A30/FlagSupply.lean:169:20: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/New/A30/FlagSupply.lean:169:16: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/A30/FlagSupply.lean:169:20: Unused tactic linter: `exact Subsingleton.elim _ _` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9966/9987] Built New.A30.LabelMass (4.7s)
+✔ [9967/9987] Built New.A30.Arithmetic (3.7s)
+✔ [9968/9987] Built New.A30.ConductorCut (7.7s)
+✔ [9969/9987] Built New.A31.CentralBudget (4.1s)
+⚠ [9970/9987] Built New.A31.ShellLocal (10s)
+warning: src/New/A31/ShellLocal.lean:65:6: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Pi.mulSingle_eq_of_ne hj]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: src/New/A31/ShellLocal.lean:92:23: This simp argument is unused:
+  Pi.mulSingle_eq_of_ne hw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [t, hw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9971/9987] Built New.A31.SourcePrice (6.4s)
+✔ [9972/9987] Built New.A31.Flag (6.7s)
+⚠ [9973/9987] Built New.A30.SharpBudget (7.2s)
+warning: src/New/A30/SharpBudget.lean:22:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9974/9987] Built New.A31.ShellEnergy (6.6s)
+warning: src/New/A31/ShellEnergy.lean:34:10: This simp argument is unused:
+  Fintype.expect_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/A31/ShellEnergy.lean:38:4: This simp argument is unused:
+  Fintype.card_pi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fintype.expect_eq_sum_div_card, Nat.cast_prod, Finset.prod_div_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/A31/ShellEnergy.lean:38:21: This simp argument is unused:
+  Nat.cast_prod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fintype.expect_eq_sum_div_card, Fintype.card_pi, Finset.prod_div_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/A31/ShellEnergy.lean:72:2: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [siteOffEnergy, S.siteMean_one, add_comm]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [9975/9987] Built New.A31.ShellCountPrice (6.6s)
+⚠ [9976/9987] Built New.A31.FlagTensor (6.5s)
+warning: src/New/A31/FlagTensor.lean: imports `Mathlib.Data.Matrix.Block` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/New/A31/FlagTensor.lean:22:62: This simp argument is unused:
+  mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.sum_add_distrib, nsmul_eq_mul, hp.ne', add_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/A31/FlagTensor.lean:22:71: This simp argument is unused:
+  add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.sum_add_distrib, nsmul_eq_mul, hp.ne', mul_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/A31/FlagTensor.lean:19:37: Unused tactic linter: `positivity` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9977/9987] Built New.A31.Calibration (7.0s)
+⚠ [9978/9987] Built New.A31.ShellOrbit (5.0s)
+warning: src/New/A31/ShellOrbit.lean:34:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/A31/ShellOrbit.lean:35:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9979/9987] Built New.A31.ZeroMixture (5.3s)
+⚠ [9980/9987] Built New.A31.FlagBlocks (5.9s)
+warning: src/New/A31/FlagBlocks.lean:20:0: automatically included section variable(s) unused in theorem `New.FlagBlocks.block_action`:
+  [Fintype G]
+  [Fintype k]
+  [DecidableEq k]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [Fintype k] [DecidableEq k] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/New/A31/FlagBlocks.lean:25:0: automatically included section variable(s) unused in theorem `New.FlagBlocks.block_dual`:
+  [Fintype G]
+  [Fintype k]
+  [DecidableEq k]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [Fintype k] [DecidableEq k] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9981/9987] Built New.A31.ZeroExclusion (4.1s)
+warning: src/New/A31/ZeroExclusion.lean:59:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9982/9987] Built New.A31.FlagProduct (4.5s)
+warning: src/New/A31/FlagProduct.lean:64:4: Unused tactic linter: `congr 1` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9983/9987] Built New.A31.FlagArithmetic (4.8s)
+warning: src/New/A31/FlagArithmetic.lean:15:0: automatically included section variable(s) unused in theorem `New.FlagBlocks.transportVector`:
+  [Fintype n]
+  [DecidableEq n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype n] [DecidableEq n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/New/A31/FlagArithmetic.lean:49:0: automatically included section variable(s) unused in theorem `New.Filling.det_minorFrame`:
+  [S.IsAdmissible]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [S.IsAdmissible] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/New/A31/FlagArithmetic.lean:58:0: automatically included section variable(s) unused in theorem `New.Filling.coord_nonzero`:
+  [S.IsAdmissible]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [S.IsAdmissible] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/New/A31/FlagArithmetic.lean:73:57: This simp argument is unused:
+  Units.smul_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.false_eq_true, ↓reduceIte, minorFrame] at hx ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/A31/FlagArithmetic.lean:76:62: This simp argument is unused:
+  Matrix.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [↓reduceIte, minorDual, minorFrame, Units.smul_def] at hx ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/New/A31/FlagArithmetic.lean:74:45: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/New/A31/FlagArithmetic.lean:77:45: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/New/A31/FlagArithmetic.lean:74:41: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/A31/FlagArithmetic.lean:74:45: Unused tactic linter: `try apply Subsingleton.elim` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/A31/FlagArithmetic.lean:77:41: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/A31/FlagArithmetic.lean:77:45: Unused tactic linter: `try apply Subsingleton.elim` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/A31/FlagArithmetic.lean:120:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9984/9987] Built New.A31.FlagJoint (6.1s)
+warning: src/New/A31/FlagJoint.lean:31:29: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [9985/9987] Built New.A31.FlagSieve (8.9s)
+⚠ [9986/9987] Built New.A31.FlagSixth (5.5s)
+warning: src/New/A31/FlagSixth.lean:33:55: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: src/New/A31/FlagSixth.lean:28:85: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/New/A31/FlagSixth.lean:28:85: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/A31/FlagSixth.lean:33:51: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/A31/FlagSixth.lean:33:55: Unused tactic linter: `congr 3` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: src/New/A31/FlagSixth.lean:79:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: src/New/A31/FlagSixth.lean:106:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Build completed successfully (9987 jobs).

@@ -1,6 +1,35 @@
 # External CI Verification Architecture
 
-> **Scope of this document.** The measurements and run identifiers below were taken on the v1.1.0 source tree (1,250 Lean modules, December 8, 2026). The current source tree adds the 89 modules of `src/New/Congruences/FontaineLaffaille/` to the second compilation stage and changes one further module; the comparison constants in `scripts/ci/` have been set to the values measured locally for the current source tree ([docs/VERIFICATION.md](docs/VERIFICATION.md)). The workflows are started by hand and have not yet been run on the integrated source tree, so no external run identifier for it exists.
+## Integrated source tree (December 21, 2026)
+
+[Run `50703607467`](https://github.com/nllerpark/riemann-hypothesis-grh/actions/runs/50703607467), attempt 1, passed full reproduction at `1ce27bc64eb177ef521241496175bc6197e80db8` on `ci/reproduction-fl-v2`. The frozen mathematical baseline is `016d66a5ae6ac471915c35715fb4942966540639`. The tested workflow is [`.github/workflows/verify.yml`](.github/workflows/verify.yml), using [`experimental-reproduction-build.yml`](.github/workflows/experimental-reproduction-build.yml) as its reusable build job and [`scripts/ci/reproduction/pipeline.py`](scripts/ci/reproduction/pipeline.py) for identity, build, audit, export, replay and certification.
+
+```text
+preflight → lib (496) → fl (596) → new (940) → grh (1,339)
+                                                 ├→ audit ─────────┐
+                                                 └→ export → replay ┤
+                                                                    ↓
+                                                                  certify
+```
+
+Each build count is cumulative. `fl` builds `+New.Congruences.FontaineLaffaille.LocalLossImport` and includes all 89 Fontaine–Laffaille modules. All build jobs start with the pinned Lean toolchain and official upstream Mathlib cache. The project build checkpoints are packed with their exact module inventory, tool hashes, source/run/attempt identity, archive hash and parent provenance. Every downstream stage verifies its parent before extraction into a fresh build directory. Audit performs the statement, closure, integrity and sequential three-endpoint `leanchecker` checks, while export and replay verify the exact two-root raw export. Replay installs only the toolchain and invokes `con-ron --verified --jobs=4` without the project libraries.
+
+Certification runs on all full-mode outcomes and requires success of preflight, all four builds, audit, export, replay and the same-attempt evidence download. The certifier verifies the entire evidence chain against the frozen baseline, including exact closure and export fingerprints. The original report is [certification.json](verification/external/50703607467/experimental-full-certification-1/certification.json). Large build/export artifacts expire after three days and small evidence artifacts after 90 days. The compact original evidence is preserved in the repository.
+
+### Dispatch and restart
+
+Use the registered `verify.yml` entrypoint with explicit full mode:
+
+```sh
+gh workflow run verify.yml --repo nllerpark/riemann-hypothesis-grh \
+  --ref ci/reproduction-fl-v2 -f mode=full
+```
+
+Select the promoted ref after promotion. The tested default is `receipt-only`. That mode performs preflight and historical receipt integrity checks and skips the live build, audit, export, replay and full certification. The full path supports `heavy_runner` and `heavy_swap_gib` for the preflight, export and replay resource checks. Each full reproduction requires a complete successful attempt; cross-run resume and recovery from a previous attempt are unsupported. Dispatch a new full run after a failed attempt. The legacy `kernel-replay.yml` and `con-ron-diagnostic.yml` workflows remain in the tree, but their old resume inputs and artifact formats are outside the integrated pipeline.
+
+## Historical v1.1.0 architecture (December 8–9, 2026)
+
+The following sections preserve the design, measurements and recovery mechanism of the 1,250-module v1.1.0 pipeline. Its run IDs, artifact formats, limits and resume inputs refer to that generation of CI. Current reproduction uses the integrated workflow above.
 
 This document specifies the redesigned GitHub Actions verification architecture for `nllerpark/riemann-hypothesis-grh` (v1.1.0). The mathematical proof tree (`1,250` Lean 4 source files, `1,261` frozen proof and build inputs) and verification standard are completely frozen; only the external execution infrastructure is redesigned.
 
@@ -17,11 +46,11 @@ Run [`48010785859`](https://github.com/nllerpark/riemann-hypothesis-grh/actions/
 
 ## 2. Redesigned 6-Stage Independently Recoverable Pipeline
 
-Following run [`48072144842`](https://github.com/nllerpark/riemann-hypothesis-grh/actions/runs/48072144842)—in which Stage 0, Stage 1 (`Lib`, 496 modules), Stage 2 (`GRH`, remaining 754 modules), `Statements.lean`, `Closure.lean`, and `audit.py graph` all passed externally, while the combined 3-module `leanchecker` invocation exited with `code 143` (`SIGTERM`) after 94 s due to concurrent `.olean` environment mapping (`26.33 GiB` measured max RSS vs. 8 GB runner RAM)—the workflow ([`.github/workflows/verify.yml`](.github/workflows/verify.yml)) is structured into **six independently recoverable stages**:
+Following run [`48072144842`](https://github.com/nllerpark/riemann-hypothesis-grh/actions/runs/48072144842)—in which Stage 0, Stage 1 (`Lib`, 496 modules), Stage 2 (`GRH`, remaining 754 modules), `Statements.lean`, `Closure.lean`, and `audit.py graph` all passed externally, while the combined 3-module `leanchecker` invocation exited with `code 143` (`SIGTERM`) after 94 s due to concurrent `.olean` environment mapping (`26.33 GiB` measured max RSS vs. 8 GB runner RAM)—the historical workflow was structured into **six independently recoverable stages**:
 
 ```text
 Stage 0: preflight (~20 s)
-  └─ Source freeze (1,350 inputs), SHA256SUMS integrity, receipt provenance
+  └─ Source freeze (1,261 inputs), SHA256SUMS integrity, receipt provenance
          │
          ▼
 Stage 1: stage-1-lib (~2–3.5 h on 2 vCPU; reusable via resume_stage1_run_id)
@@ -69,7 +98,7 @@ Packaging `.lake/build/lib/lean/` and `.lake/build/ir/{*.c,*.c.hash}` with `zstd
 Stage 5 ([`scripts/ci/certify.py`](scripts/ci/certify.py)) runs with `if: always()` and succeeds **only** if:
 
 1. `preflight`, `stage-3-audits` and `stage-4-leanchecker` succeeded, and `stage-1-lib` and `stage-2-grh-build` succeeded (or were explicitly skipped under a verified `resume_stage1_run_id` or `resume_stage2_run_id`).
-2. `source-integrity.json` confirms all `1,350` frozen inputs match `checked-inputs.sha256`.
+2. `source-integrity.json` confirms all `1,261` frozen inputs match `checked-inputs.sha256`.
 3. Stage 1 provenance matches the live source tree, toolchain, Mathlib revision, lockfile, and runner OS/arch.
 4. `theorems.log` verifies exact signatures `OrbitalMasses.riemannHypothesis : RiemannHypothesis` and `OrbitalMasses.generalizedRiemannHypothesis : DirichletLZerosOnLine`, zero `sorryAx`, and axioms strictly within `{Classical.choice, Quot.sound, propext}`.
 5. `statistics.json` (live `Closure.lean` + `audit.py graph`) confirms the exact roots, non-empty transitive closure, and zero unauthorized axioms.
@@ -77,16 +106,6 @@ Stage 5 ([`scripts/ci/certify.py`](scripts/ci/certify.py)) runs with `if: always
 
 Outputs conform to [`scripts/ci/certification-report.schema.json`](scripts/ci/certification-report.schema.json).
 
-## 6. Recovery and Restart Instructions
+## 6. Historical recovery mechanism (v1.1.0)
 
-If Stage 2 fails due to a transient runner interruption after Stage 1 has already uploaded `stage-1-lib-artifact` (retained for 14 days):
-
-1. Locate the completed run ID `<RUN_ID>` whose `stage-1-lib` job succeeded.
-2. Trigger **Lean Build, Statement & Axiom Audit** (or **Independent Kernel Replay**) via `workflow_dispatch` with input `resume_stage1_run_id=<RUN_ID>`:
-   ```bash
-   gh workflow run verify.yml \
-     --repo nllerpark/riemann-hypothesis-grh \
-     -f resume_stage1_run_id=<RUN_ID>
-   ```
-3. Stage 0 (`preflight`) still runs unconditionally. Stage 2 downloads `stage-1-lib-artifact` from `<RUN_ID>` and runs fail-closed `scripts/ci/provenance.py verify-and-unpack --expected-run-id <RUN_ID>`. Any mismatch in `math_source_tree_sha256`, `frozen_inputs_tree_sha256`, `lean_toolchain`, `mathlib_rev`, `lockfile_sha256`, `runner_os`, `runner_arch`, `runner_environment`, or `artifact_sha256` immediately aborts the job.
-4. Recovery can never bypass `preflight`, `Statements.lean`, `Closure.lean`, `audit.py graph`, `leanchecker`, `audit.py integrity`, or `certify`.
+The v1.1.0 workflow accepted `resume_stage1_run_id` and `resume_stage2_run_id` after a transient runner interruption. A new dispatch could use a prior successful stage's retained artifact (14 days), with unconditional preflight and `scripts/ci/provenance.py verify-and-unpack --expected-run-id <RUN_ID>` checking source, toolchain, Mathlib, lockfile, runner and artifact identities before extraction. Recovery still required the live statement, closure, graph, leanchecker, integrity and certification checks. These inputs do not exist in the integrated `verify.yml` entrypoint.

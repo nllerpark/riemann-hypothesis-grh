@@ -1,6 +1,6 @@
 # Verification: what is checked, how to reproduce it, and what it does not show
 
-This document describes the formal verification of the two public Lean theorems of this repository in its current source tree, which integrates the Fontaine–Laffaille development. All numbers below were measured on this source tree on December 14, 2026; the machine-readable records are in [`verification/receipts/`](../verification/receipts/).
+This document describes the formal verification of the two public Lean theorems of this repository in its current source tree, which integrates the Fontaine–Laffaille development. The local results in §4 were measured on December 14, 2026, and are preserved in [`verification/receipts/`](../verification/receipts/). The external reproduction of the same frozen inputs on December 21, 2026 is recorded in §5.
 
 ## 1. The statements that are checked
 
@@ -111,9 +111,33 @@ The build time was measured while other jobs were running on the same machine; i
 
 ## 5. External continuous integration
 
-The repository contains three GitHub Actions workflows, all started by hand: [`verify.yml`](../.github/workflows/verify.yml), [`kernel-replay.yml`](../.github/workflows/kernel-replay.yml) and [`con-ron-diagnostic.yml`](../.github/workflows/con-ron-diagnostic.yml). Their design and the measurements behind it are described in [CI_ARCHITECTURE.md](../CI_ARCHITECTURE.md), [CI_DEPENDENCY_DAG.md](../CI_DEPENDENCY_DAG.md), [CI_RUNTIME_AND_COST_ESTIMATE.md](../CI_RUNTIME_AND_COST_ESTIMATE.md) and [CI_TRUST_AND_PROVENANCE.md](../CI_TRUST_AND_PROVENANCE.md).
+On December 21, 2026, [GitHub Actions run `50703607467`](https://github.com/nllerpark/riemann-hypothesis-grh/actions/runs/50703607467), attempt 1, completed successfully in full-reproduction mode on GitHub-hosted `ubuntu-24.04` (Linux x86_64) runners. It tested [commit `1ce27bc64eb177ef521241496175bc6197e80db8`](https://github.com/nllerpark/riemann-hypothesis-grh/tree/1ce27bc64eb177ef521241496175bc6197e80db8), on branch `ci/reproduction-fl-v2`, through `.github/workflows/verify.yml`. The mathematical baseline is commit `016d66a5ae6ac471915c35715fb4942966540639`. All 1,350 frozen inputs (including the 1,339 mathematical Lean source files and the core verification programs) match the baseline recorded in §4.
 
-**The external runs recorded in those documents verified the previous release (v1.1.0), not the current source tree.** At the time of writing the workflows have not yet been run on the integrated source tree; the results in §4 are from one local machine. The constants the workflows compare against (source count, declaration count, export size and hash) have been set to the values of §4, so an external run on another platform would test whether these values reproduce there.
+| External verification obligation | Recorded result |
+|---|---|
+| Preflight integrity and actual import DAG | Passed; 1,350 frozen inputs |
+| Cumulative project builds (`Lib`, Fontaine–Laffaille endpoint, `New`, `GRH`) | Passed; 496, 596, 940 and 1,339 project modules respectively |
+| Theorem statement and axiom audit | Passed; theorem log matches the local receipt byte-for-byte; only `Classical.choice`, `Quot.sound`, `propext` |
+| Transitive closure | 229,785 constants, including 59,383 project declarations; graph SHA-256 `ccc82cd3ee31f369f882e1260ac484261bbebea3e55e181aab53dc1bc71dadc8` |
+| Sequential `leanchecker` | Exit 0 for each of the three endpoint modules |
+| Two-root `leanexport` | Exit 0; 5,086,968,352 bytes; SHA-256 `ca3842a5976bf929b6464f03b443b0d878d7e50cf24f9a4362de8c1c657367d1` |
+| Independent `con-ron --verified --jobs=4` | Exit 0; 226,313 declarations accepted |
+| Final certification | `status: pass`, `mode: full-reproduction`; GitHub conclusion `success` |
+
+The closure graph hash, theorem records, raw export size and SHA-256, and accepted declaration count match the December 14 local results. The project modules were compiled from frozen source using the pinned Lean 4.35.0 toolchain and official precompiled upstream Mathlib cache at `56a005855ea17e0b0958f73ec801ae140b0a1679`. Project checkpoints were produced and consumed within this run and attempt. The Rust replay ran on the exported terms without the project Lean libraries. The full workflow supports no cross-run resume. The separate local all-Fontaine–Laffaille-module `leanchecker` run in §4 remains a local result.
+
+The [external evidence directory](../verification/external/50703607467/) preserves the original small artifacts, [certification report](../verification/external/50703607467/experimental-full-certification-1/certification.json), GitHub metadata and checksums. Its audit is described in the [evidence README](../verification/external/50703607467/README.md). The evidence is bound to the exact tested SHA above, so a later documentation or promotion commit has its own identity.
+
+To request a new full run, use the registered [`verify.yml`](../.github/workflows/verify.yml) entrypoint and explicitly select `full` in the GitHub Actions dispatch form, or run:
+
+```sh
+gh workflow run verify.yml --repo nllerpark/riemann-hypothesis-grh \
+  --ref ci/reproduction-fl-v2 -f mode=full
+```
+
+After promotion, select the promoted ref instead. The tested workflow defaults to `receipt-only`, which checks frozen source and historical receipt integrity without live compilation or kernel replay. A successful receipt-only run does not certify a full reproduction. Full mode also exposes `heavy_runner` (default `ubuntu-24.04`) and `heavy_swap_gib` (default `0`); it checks the selected runner's real capacity before compilation and again before export and replay.
+
+The design and measured stages are described in [CI_ARCHITECTURE.md](../CI_ARCHITECTURE.md), [CI_DEPENDENCY_DAG.md](../CI_DEPENDENCY_DAG.md), [CI_RUNTIME_AND_COST_ESTIMATE.md](../CI_RUNTIME_AND_COST_ESTIMATE.md) and [CI_TRUST_AND_PROVENANCE.md](../CI_TRUST_AND_PROVENANCE.md). The v1.1.0 external runs and the legacy `kernel-replay.yml` and `con-ron-diagnostic.yml` paths documented there belong to the earlier CI architecture. The December 14 companion essay also predates this external run. Machine reproduction establishes the recorded formal verification scope; scholarly examination remains outstanding.
 
 ## 6. What these checks establish, and what they do not
 

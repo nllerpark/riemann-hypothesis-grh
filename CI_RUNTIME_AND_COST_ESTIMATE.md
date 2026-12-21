@@ -1,6 +1,24 @@
 # External Runner Evaluation, Runtime, and Cost Estimate
 
-> **Scope of this document.** The measurements and run identifiers below were taken on the v1.1.0 source tree (1,250 Lean modules, December 8, 2026). The current source tree adds the 89 modules of `src/New/Congruences/FontaineLaffaille/` to the second compilation stage and changes one further module; the comparison constants in `scripts/ci/` have been set to the values measured locally for the current source tree ([docs/VERIFICATION.md](docs/VERIFICATION.md)). The workflows are started by hand and have not yet been run on the integrated source tree, so no external run identifier for it exists. The added modules have not been timed on a hosted runner. In the recorded local build they account for 27,540 s of the 276,802 s of module compile time summed over all 1,339 project modules (longest single module: 1,625 s), so the Stage 2 estimates below understate the current tree, and whether Stage 2 completes within its 330-minute limit on a 2-vCPU runner has not been tested.
+## Measured integrated-tree run (December 21, 2026)
+
+[Run `50703607467`](https://github.com/nllerpark/riemann-hypothesis-grh/actions/runs/50703607467), attempt 1, at `1ce27bc64eb177ef521241496175bc6197e80db8`, passed full reproduction on GitHub-hosted Ubuntu 24.04 x86_64 runners. GitHub records 00:51:31–04:43:37 UTC (3 h 52 min 6 s elapsed). The original [metrics and build chains](verification/external/50703607467/) give the following command times and compressed project checkpoint sizes. Command times exclude job setup and artifact transfer.
+
+| Stage | Command time (s) | Compressed project checkpoint (bytes) |
+|---|---:|---:|
+| `lib` | 4,295.751 | 449,934,489 |
+| `fl` | 4,639.553 | 697,014,782 |
+| `new` | 2,788.172 | 1,025,119,072 |
+| `grh` | 748.550 | 1,093,017,105 |
+| Statement audit | 7.321 | — |
+| Closure command | 53.549 | — |
+| Three sequential `leanchecker` calls | 14.645 | — |
+| Raw export | 373.703 | — |
+| `con-ron --verified --jobs=4` | 273.932 | — |
+
+The compressed export payload was 821,947,995 bytes. Large checkpoints and export artifacts have three-day retention; the small evidence artifacts have 90-day retention. The workflow checks actual available memory, swap and disk for admission, export and replay. The run's receipts do not establish an actual billed cost, peak memory or a runtime guarantee on another runner. The older cost and quota projections below concern a different pipeline and runner configuration.
+
+## Historical v1.1.0 runner and cost estimates (December 8, 2026)
 
 All runtime projections below are grounded in two empirical baselines:
 

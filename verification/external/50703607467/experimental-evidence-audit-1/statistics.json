@@ -1,0 +1,32 @@
+{
+  "audit_source_files": 4,
+  "audit_source_lines": 219,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "core_audit_source_files": 3,
+  "core_audit_source_lines": 122,
+  "defining_modules": 5793,
+  "graph_sha256": "ccc82cd3ee31f369f882e1260ac484261bbebea3e55e181aab53dc1bc71dadc8",
+  "local_module_declarations": 80763,
+  "local_reachable": 59383,
+  "optional_proof_source_lines": 0,
+  "optional_proof_sources": 0,
+  "parallel_roots_outside_closure": [
+    "New.eventually_primeRemainder_real_logarithmic_totient",
+    "New.grh"
+  ],
+  "proof_source_files": 1339,
+  "proof_source_lines": 633376,
+  "roots": [
+    "OrbitalMasses.riemannHypothesis",
+    "OrbitalMasses.generalizedRiemannHypothesis"
+  ],
+  "single_orbit_dependencies": [
+    "OrbitalMasses.Nonvanishing.priced_cover",
+    "OrbitalMasses.SingleOrbit.local_supply"
+  ],
+  "transitive_declarations": 229785
+}
