@@ -1,574 +1,294 @@
-name: Lean Build, Statement & Axiom Audit
+name: Experimental frozen GRH reproduction
 on:
   workflow_dispatch:
     inputs:
-      resume_stage1_run_id:
-        description: "Optional: verified run ID from which to reuse Stage 1 (Lib) artifact"
-        required: false
-        default: ""
+      mode:
+        description: "Full live reproduction or historical receipt integrity only"
+        type: choice
+        options: [receipt-only, full]
+        default: receipt-only
+      heavy_runner:
+        description: "Existing x64 Ubuntu GitHub-hosted runner label for export and replay"
         type: string
-      resume_stage2_run_id:
-        description: "Optional: verified run ID from which to reuse Stage 2 (GRH delta) artifact (also requires resume_stage1_run_id if Stage 1 came from an earlier run)"
-        required: false
-        default: ""
-        type: string
+        default: ubuntu-24.04
+      heavy_swap_gib:
+        description: "Optional swap GiB on heavy jobs if required and space permits"
+        type: choice
+        options: ["0", "16", "24"]
+        default: "0"
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
-permissions:
-  contents: read
-  actions: read
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
 
 jobs:
   preflight:
-    name: Stage 0 — Source Freeze & Distribution Integrity
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    runs-on: ${{ inputs.mode == 'full' && inputs.heavy_runner || 'ubuntu-24.04' }}
+    timeout-minutes: 15
     steps:
+      - name: Require an x64 Linux hosted runner
+        run: test "$RUNNER_ENVIRONMENT" = github-hosted && test "$RUNNER_OS" = Linux && test "$RUNNER_ARCH" = X64
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.12"
-      - name: Verify frozen mathematical sources, checksums, and receipt provenance
-        shell: bash
+      - name: Check source, distribution, historical evidence and actual import DAG
+        env:
+          MODE: ${{ inputs.mode }}
         run: |
-          set -euo pipefail
-          mkdir -p .verification/preflight
-          python3 scripts/ci/check_source_freeze.py --out .verification/preflight/source-integrity.json
-          python3 verification/audit.py integrity
-          python3 verification/check_release_evidence.py
-      - name: Upload preflight receipts
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+          case "$MODE" in receipt-only|full) ;; *) exit 1 ;; esac
+          python3 -B scripts/ci/reproduction/pipeline.py preflight
+          python3 -B -m unittest discover -s scripts/ci/reproduction -p 'test_*.py'
+      - name: Check full-mode resource admission on the selected heavy runner
+        if: inputs.mode == 'full'
+        env:
+          SWAP_GIB: ${{ inputs.heavy_swap_gib }}
+        run: bash scripts/ci/reproduction/setup.sh admission "$SWAP_GIB"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: preflight-receipts
+          name: experimental-evidence-preflight-${{ github.run_attempt }}
+          path: .verification/reproduction/evidence/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
-          path: .verification/preflight/source-integrity.json
 
-  stage-1-lib:
-    name: Stage 1 — Compile Dependency-Closed Lib (496 modules)
-    needs: [preflight]
-    if: ${{ !(github.event_name == 'workflow_dispatch' && (inputs.resume_stage1_run_id != '' || inputs.resume_stage2_run_id != '')) }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 330
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: "3.12"
-      - name: Download preflight source integrity record
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: preflight-receipts
-          path: .verification/preflight
-      - name: Reserve disk space and ensure zstd
-        if: runner.environment == 'github-hosted'
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [ "$(df -Pk . | awk 'NR==2 {print $4}')" -lt 31457280 ]; then
-            sudo rm -rf -- /usr/local/lib/android/sdk /usr/share/dotnet
-          fi
-          command -v zstd >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq zstd)
-          df -h
-          findmnt -o TARGET,SOURCE,FSTYPE,AVAIL / /mnt 2>/dev/null || true
-          free -h
-      - name: Install elan and pinned Lean 4.35.0 toolchain
-        shell: bash
-        run: |
-          set -euo pipefail
-          tmp=$(mktemp -d)
-          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.2.4/elan-x86_64-unknown-linux-gnu.tar.gz -o "$tmp/elan.tgz"
-          echo "42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63  $tmp/elan.tgz" | sha256sum -c -
-          tar -xzf "$tmp/elan.tgz" -C "$tmp"
-          "$tmp/elan-init" -y --default-toolchain none
-          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Cache official upstream Mathlib dependencies (never GRH binaries)
-        uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809
-        with:
-          path: .lake/packages
-          key: mathlib-deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
-      - name: Fetch official pinned Mathlib oleans and compile Lib
-        shell: bash
-        run: |
-          set -euo pipefail
-          unset LEAN_PATH LEAN_SRC_PATH LEAN_SYSROOT
-          mkdir -p .verification/stage-1
-          lean --version | tee .verification/stage-1/toolchain.log
-          if [[ ! -e .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then
-            python3 scripts/ci/stage_runner.py \
-              --stage mathlib-cache \
-              --log .verification/stage-1/mathlib-cache.log \
-              --metrics .verification/stage-1/mathlib-cache-metrics.json \
-              --telemetry-interval 120 \
-              -- lake exe cache get
-          fi
-          python3 verification/audit.py environment
-          cp .verification/environment.json .verification/stage-1/environment.json
-          test ! -e .lake/build
-          python3 scripts/ci/stage_runner.py \
-            --stage stage-1-lib \
-            --log .verification/stage-1/stage-1-build.log \
-            --metrics .verification/stage-1/stage-1-build-metrics.json \
-            --telemetry-interval 120 \
-            -- lake build Lib
-      - name: Package Stage 1 build artifact with cryptographic provenance
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 scripts/ci/provenance.py pack \
-            --stage stage-1-lib \
-            --source-integrity .verification/preflight/source-integrity.json \
-            --archive .verification/stage-1-artifact/stage-1-lib-build.tar.zst \
-            --provenance .verification/stage-1-artifact/stage-1-provenance.json
-          cp .verification/stage-1-artifact/stage-1-provenance.json .verification/stage-1/stage-1-provenance.json
-      - name: Upload Stage 1 build artifact (7-day retention)
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: stage-1-lib-artifact
-          include-hidden-files: true
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 14
-          path: |
-            .verification/stage-1-artifact/stage-1-lib-build.tar.zst
-            .verification/stage-1-artifact/stage-1-provenance.json
-      - name: Upload Stage 1 logs and metrics
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: stage-1-receipts
-          include-hidden-files: true
-          if-no-files-found: warn
-          retention-days: 90
-          path: .verification/stage-1/
-
-  stage-2-grh-build:
-    name: Stage 2 — Compile Remaining GRH Modules (843 modules) & Publish Artifact
-    needs: [preflight, stage-1-lib]
-    if: >-
-      always() &&
-      needs.preflight.result == 'success' &&
-      !(github.event_name == 'workflow_dispatch' && inputs.resume_stage2_run_id != '') &&
-      (needs.stage-1-lib.result == 'success' ||
-       (github.event_name == 'workflow_dispatch' && inputs.resume_stage1_run_id != ''))
-    runs-on: ubuntu-24.04
-    timeout-minutes: 330
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: "3.12"
-      - name: Download preflight source integrity record
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: preflight-receipts
-          path: .verification/preflight
-      - name: Download Stage 1 artifact (current run)
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.resume_stage1_run_id != '') }}
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: stage-1-lib-artifact
-          path: .verification/stage-1-artifact
-      - name: Download Stage 1 artifact (verified cross-run recovery)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.resume_stage1_run_id != '' }}
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: stage-1-lib-artifact
-          path: .verification/stage-1-artifact
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: ${{ inputs.resume_stage1_run_id }}
-      - name: Reserve disk space and ensure zstd
-        if: runner.environment == 'github-hosted'
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [ "$(df -Pk . | awk 'NR==2 {print $4}')" -lt 31457280 ]; then
-            sudo rm -rf -- /usr/local/lib/android/sdk /usr/share/dotnet
-          fi
-          command -v zstd >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq zstd)
-          df -h
-          findmnt -o TARGET,SOURCE,FSTYPE,AVAIL / /mnt 2>/dev/null || true
-          free -h
-      - name: Install elan and pinned Lean 4.35.0 toolchain
-        shell: bash
-        run: |
-          set -euo pipefail
-          tmp=$(mktemp -d)
-          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.2.4/elan-x86_64-unknown-linux-gnu.tar.gz -o "$tmp/elan.tgz"
-          echo "42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63  $tmp/elan.tgz" | sha256sum -c -
-          tar -xzf "$tmp/elan.tgz" -C "$tmp"
-          "$tmp/elan-init" -y --default-toolchain none
-          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Cache official upstream Mathlib dependencies (never GRH binaries)
-        uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809
-        with:
-          path: .lake/packages
-          key: mathlib-deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
-      - name: Verify Stage 1 provenance, compile GRH, and pack Stage 2 delta artifact
-        shell: bash
-        run: |
-          set -euo pipefail
-          unset LEAN_PATH LEAN_SRC_PATH LEAN_SYSROOT
-          mkdir -p .verification/stage-2
-          lean --version | tee .verification/stage-2/toolchain.log
-          if [[ ! -e .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then
-            python3 scripts/ci/stage_runner.py \
-              --stage mathlib-cache \
-              --log .verification/stage-2/mathlib-cache.log \
-              --metrics .verification/stage-2/mathlib-cache-metrics.json \
-              --telemetry-interval 120 \
-              -- lake exe cache get
-          fi
-          python3 verification/audit.py environment
-          cp .verification/environment.json .verification/stage-2/environment.json
-          test ! -e .lake/build
-          python3 scripts/ci/provenance.py verify-and-unpack \
-            --source-integrity .verification/preflight/source-integrity.json \
-            --archive .verification/stage-1-artifact/stage-1-lib-build.tar.zst \
-            --provenance .verification/stage-1-artifact/stage-1-provenance.json \
-            --expected-run-id "${{ inputs.resume_stage1_run_id }}"
-          cp .verification/stage-1-artifact/stage-1-provenance.json .verification/stage-2/consumed-stage-1-provenance.json
-
-          python3 scripts/ci/stage_runner.py \
-            --stage stage-2-grh \
-            --log .verification/stage-2/stage-2-build.log \
-            --metrics .verification/stage-2/stage-2-build-metrics.json \
-            --telemetry-interval 120 \
-            -- lake build GRH
-
-          python3 scripts/ci/provenance.py pack \
-            --stage stage-2-grh \
-            --source-integrity .verification/preflight/source-integrity.json \
-            --archive .verification/stage-2-artifact/stage-2-grh-build.tar.zst \
-            --provenance .verification/stage-2-artifact/stage-2-provenance.json \
-            --exclude-archive .verification/stage-1-artifact/stage-1-lib-build.tar.zst \
-            --parent-provenance .verification/stage-1-artifact/stage-1-provenance.json
-          cp .verification/stage-2-artifact/stage-2-provenance.json .verification/stage-2/stage-2-provenance.json
-      - name: Upload Stage 2 GRH delta artifact (7-day retention)
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: stage-2-grh-artifact
-          include-hidden-files: true
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 14
-          path: |
-            .verification/stage-2-artifact/stage-2-grh-build.tar.zst
-            .verification/stage-2-artifact/stage-2-provenance.json
-      - name: Upload Stage 2 build logs and metrics
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: stage-2-receipts
-          include-hidden-files: true
-          if-no-files-found: warn
-          retention-days: 90
-          path: .verification/stage-2/
-
-  stage-3-audits:
-    name: Stage 3 — Statements, Axioms, Transitive Closure & Source Integrity
-    needs: [preflight, stage-1-lib, stage-2-grh-build]
-    if: >-
-      always() &&
-      needs.preflight.result == 'success' &&
-      (needs.stage-2-grh-build.result == 'success' ||
-       (github.event_name == 'workflow_dispatch' && inputs.resume_stage2_run_id != ''))
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: "3.12"
-      - name: Download preflight source integrity record
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: preflight-receipts
-          path: .verification/preflight
-      - name: Download Stage 1 artifact (current run)
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.resume_stage1_run_id != '') }}
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: stage-1-lib-artifact
-          path: .verification/stage-1-artifact
-      - name: Download Stage 1 artifact (verified cross-run recovery)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.resume_stage1_run_id != '' }}
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: stage-1-lib-artifact
-          path: .verification/stage-1-artifact
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: ${{ inputs.resume_stage1_run_id }}
-      - name: Download Stage 2 artifact (current run)
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.resume_stage2_run_id != '') }}
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: stage-2-grh-artifact
-          path: .verification/stage-2-artifact
-      - name: Download Stage 2 artifact (verified cross-run recovery)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.resume_stage2_run_id != '' }}
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: stage-2-grh-artifact
-          path: .verification/stage-2-artifact
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: ${{ inputs.resume_stage2_run_id }}
-      - name: Reserve disk space and ensure zstd
-        if: runner.environment == 'github-hosted'
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [ "$(df -Pk . | awk 'NR==2 {print $4}')" -lt 31457280 ]; then
-            sudo rm -rf -- /usr/local/lib/android/sdk
-          fi
-          command -v zstd >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq zstd)
-      - name: Install elan and pinned Lean 4.35.0 toolchain
-        shell: bash
-        run: |
-          set -euo pipefail
-          tmp=$(mktemp -d)
-          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.2.4/elan-x86_64-unknown-linux-gnu.tar.gz -o "$tmp/elan.tgz"
-          echo "42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63  $tmp/elan.tgz" | sha256sum -c -
-          tar -xzf "$tmp/elan.tgz" -C "$tmp"
-          "$tmp/elan-init" -y --default-toolchain none
-          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Cache official upstream Mathlib dependencies
-        uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809
-        with:
-          path: .lake/packages
-          key: mathlib-deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
-      - name: Verify Stage 1 & Stage 2 artifacts and run statement, axiom, closure, and integrity audits
-        shell: bash
-        run: |
-          set -euo pipefail
-          unset LEAN_PATH LEAN_SRC_PATH LEAN_SYSROOT
-          mkdir -p .verification/stage-3
-          if [[ ! -e .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then
-            lake exe cache get
-          fi
-          python3 verification/audit.py environment
-          cp .verification/environment.json .verification/stage-3/environment.json
-
-          test ! -e .lake/build
-          python3 scripts/ci/provenance.py verify-and-unpack \
-            --source-integrity .verification/preflight/source-integrity.json \
-            --archive .verification/stage-1-artifact/stage-1-lib-build.tar.zst \
-            --provenance .verification/stage-1-artifact/stage-1-provenance.json \
-            --expected-run-id "${{ inputs.resume_stage1_run_id }}"
-          python3 scripts/ci/provenance.py verify-and-unpack \
-            --source-integrity .verification/preflight/source-integrity.json \
-            --archive .verification/stage-2-artifact/stage-2-grh-build.tar.zst \
-            --provenance .verification/stage-2-artifact/stage-2-provenance.json \
-            --expected-run-id "${{ inputs.resume_stage2_run_id }}" \
-            --parent-provenance .verification/stage-1-artifact/stage-1-provenance.json
-          cp .verification/stage-1-artifact/stage-1-provenance.json .verification/stage-3/consumed-stage-1-provenance.json
-          cp .verification/stage-2-artifact/stage-2-provenance.json .verification/stage-3/consumed-stage-2-provenance.json
-
-          prefix=$(lean --print-prefix)
-          python3 scripts/ci/stage_runner.py \
-            --stage stage-3-statements \
-            --log .verification/theorems.log \
-            --metrics .verification/stage-3/stage-3-statements-metrics.json \
-            --telemetry-interval 15 \
-            -- lake env lean verification/Statements.lean
-
-          "$prefix/bin/lean" -c .verification/closure.c verification/Closure.lean
-          "$prefix/bin/leanc" -O2 -o .verification/closure .verification/closure.c
-          python3 scripts/ci/stage_runner.py \
-            --stage stage-3-closure \
-            --log .verification/closure.log \
-            --metrics .verification/stage-3/stage-3-closure-metrics.json \
-            --telemetry-interval 15 \
-            -- lake env .verification/closure "$prefix" .verification GRH
-
-          python3 verification/audit.py graph
-          python3 verification/audit.py integrity
-          python3 scripts/ci/check_source_freeze.py --out .verification/stage-3/post-audit-source-integrity.json
-
-          cp .verification/theorems.log .verification/stage-3/theorems.log
-          cp .verification/closure.log .verification/stage-3/closure.log
-          cp .verification/statistics.json .verification/stage-3/statistics.json
-          cp .verification/reachable-modules.tsv .verification/stage-3/reachable-modules.tsv
-      - name: Upload Stage 3 audit receipts
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: stage-3-receipts
-          include-hidden-files: true
-          if-no-files-found: warn
-          retention-days: 90
-          path: .verification/stage-3/
-
-  stage-4-leanchecker:
-    name: Stage 4 — Independent leanchecker Kernel Replay (3 endpoint modules)
-    needs: [preflight, stage-1-lib, stage-2-grh-build]
-    if: >-
-      always() &&
-      needs.preflight.result == 'success' &&
-      (needs.stage-2-grh-build.result == 'success' ||
-       (github.event_name == 'workflow_dispatch' && inputs.resume_stage2_run_id != ''))
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: "3.12"
-      - name: Download preflight source integrity record
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: preflight-receipts
-          path: .verification/preflight
-      - name: Download Stage 1 artifact (current run)
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.resume_stage1_run_id != '') }}
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: stage-1-lib-artifact
-          path: .verification/stage-1-artifact
-      - name: Download Stage 1 artifact (verified cross-run recovery)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.resume_stage1_run_id != '' }}
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: stage-1-lib-artifact
-          path: .verification/stage-1-artifact
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: ${{ inputs.resume_stage1_run_id }}
-      - name: Download Stage 2 artifact (current run)
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.resume_stage2_run_id != '') }}
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: stage-2-grh-artifact
-          path: .verification/stage-2-artifact
-      - name: Download Stage 2 artifact (verified cross-run recovery)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.resume_stage2_run_id != '' }}
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: stage-2-grh-artifact
-          path: .verification/stage-2-artifact
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: ${{ inputs.resume_stage2_run_id }}
-      - name: Reserve disk space, ensure zstd, and log host memory
-        if: runner.environment == 'github-hosted'
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [ "$(df -Pk . | awk 'NR==2 {print $4}')" -lt 31457280 ]; then
-            sudo rm -rf -- /usr/local/lib/android/sdk /usr/share/dotnet
-          fi
-          command -v zstd >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq zstd)
-          df -h
-          findmnt -o TARGET,SOURCE,FSTYPE,AVAIL / /mnt 2>/dev/null || true
-          if [ "$(free -m | awk '/^Swap:/ {print $2}')" -lt 4096 ] && [ "$(df -Pk . | awk 'NR==2 {print $4}')" -ge 10485760 ] && [ -d /mnt ]; then
-            sudo fallocate -l 4G /mnt/ci-swapfile && sudo chmod 600 /mnt/ci-swapfile && sudo mkswap /mnt/ci-swapfile && sudo swapon /mnt/ci-swapfile || true
-          fi
-          df -h .
-          free -h
-      - name: Install elan and pinned Lean 4.35.0 toolchain
-        shell: bash
-        run: |
-          set -euo pipefail
-          tmp=$(mktemp -d)
-          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.2.4/elan-x86_64-unknown-linux-gnu.tar.gz -o "$tmp/elan.tgz"
-          echo "42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63  $tmp/elan.tgz" | sha256sum -c -
-          tar -xzf "$tmp/elan.tgz" -C "$tmp"
-          "$tmp/elan-init" -y --default-toolchain none
-          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Cache official upstream Mathlib dependencies
-        uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809
-        with:
-          path: .lake/packages
-          key: mathlib-deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
-      - name: Verify Stage 1 & Stage 2 artifacts and replay each endpoint module sequentially with leanchecker
-        shell: bash
-        run: |
-          set -euo pipefail
-          unset LEAN_PATH LEAN_SRC_PATH LEAN_SYSROOT
-          mkdir -p .verification/stage-4
-          if [[ ! -e .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then
-            lake exe cache get
-          fi
-          test ! -e .lake/build
-          python3 scripts/ci/provenance.py verify-and-unpack \
-            --source-integrity .verification/preflight/source-integrity.json \
-            --archive .verification/stage-1-artifact/stage-1-lib-build.tar.zst \
-            --provenance .verification/stage-1-artifact/stage-1-provenance.json \
-            --expected-run-id "${{ inputs.resume_stage1_run_id }}"
-          python3 scripts/ci/provenance.py verify-and-unpack \
-            --source-integrity .verification/preflight/source-integrity.json \
-            --archive .verification/stage-2-artifact/stage-2-grh-build.tar.zst \
-            --provenance .verification/stage-2-artifact/stage-2-provenance.json \
-            --expected-run-id "${{ inputs.resume_stage2_run_id }}" \
-            --parent-provenance .verification/stage-1-artifact/stage-1-provenance.json
-          cp .verification/stage-1-artifact/stage-1-provenance.json .verification/stage-4/consumed-stage-1-provenance.json
-          cp .verification/stage-2-artifact/stage-2-provenance.json .verification/stage-4/consumed-stage-2-provenance.json
-
-          : > .verification/stage-4/leanchecker.log
-          for mod in OrbitalMasses.GeneralizedRiemannHypothesis OrbitalMasses.RiemannHypothesis GRH; do
-            python3 scripts/ci/stage_runner.py \
-              --stage "leanchecker-${mod}" \
-              --log ".verification/stage-4/leanchecker-${mod}.log" \
-              --metrics ".verification/stage-4/leanchecker-${mod}-metrics.json" \
-              --telemetry-interval 10 \
-              -- lake env leanchecker --verbose "$mod"
-            cat ".verification/stage-4/leanchecker-${mod}.log" >> .verification/stage-4/leanchecker.log
-          done
-          free -h
-          df -h .
-      - name: Upload Stage 4 leanchecker receipts
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: stage-4-receipts
-          include-hidden-files: true
-          if-no-files-found: warn
-          retention-days: 90
-          path: .verification/stage-4/
-
-  certify:
-    name: Stage 5 — Fail-Closed Final Certification
-    needs: [preflight, stage-1-lib, stage-2-grh-build, stage-3-audits, stage-4-leanchecker]
-    if: always()
+  receipt-only:
+    if: inputs.mode == 'receipt-only'
+    needs: preflight
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
-          python-version: "3.12"
-      - name: Download all verification receipt artifacts
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          path: .verification/downloaded
-          pattern: "*-receipts"
-      - name: Run fail-closed certification
-        shell: bash
+          persist-credentials: false
+      - name: Verify historical receipts
         run: |
-          set -euo pipefail
-          python3 scripts/ci/certify.py \
-            --artifacts-dir .verification/downloaded \
-            --preflight-result "${{ needs.preflight.result }}" \
-            --stage1-result "${{ needs.stage-1-lib.result }}" \
-            --stage2-result "${{ needs.stage-2-grh-build.result }}" \
-            --stage3-result "${{ needs.stage-3-audits.result }}" \
-            --stage4-result "${{ needs.stage-4-leanchecker.result }}" \
-            --resume-stage1-run-id "${{ inputs.resume_stage1_run_id }}" \
-            --resume-stage2-run-id "${{ inputs.resume_stage2_run_id }}" \
-            --out-json .verification/certification/certification-report.json \
-            --out-md .verification/certification/CERTIFICATION_REPORT.md
-          cat .verification/certification/CERTIFICATION_REPORT.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Upload final certification report
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+          python3 -B scripts/ci/reproduction/pipeline.py receipt-only
+          echo "Historical receipt integrity passed (receipt-only mode)." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: final-certification
+          name: experimental-receipt-only-${{ github.run_attempt }}
+          path: .verification/reproduction/evidence/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
-          path: .verification/certification/
+
+  lib:
+    if: inputs.mode == 'full'
+    needs: preflight
+    uses: ./.github/workflows/experimental-reproduction-build.yml
+    with:
+      stage: lib
+      parent: ""
+
+  fl:
+    needs: lib
+    uses: ./.github/workflows/experimental-reproduction-build.yml
+    with:
+      stage: fl
+      parent: lib
+
+  new:
+    needs: fl
+    uses: ./.github/workflows/experimental-reproduction-build.yml
+    with:
+      stage: new
+      parent: fl
+
+  grh:
+    needs: new
+    uses: ./.github/workflows/experimental-reproduction-build.yml
+    with:
+      stage: grh
+      parent: new
+
+  audit:
+    needs: grh
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - run: bash scripts/ci/reproduction/setup.sh libraries
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: experimental-build-grh-${{ github.run_attempt }}
+          path: .verification/reproduction/incoming
+      - name: Live statement, closure, graph, integrity and sequential leanchecker
+        run: python3 -B scripts/ci/reproduction/pipeline.py audit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: experimental-evidence-audit-${{ github.run_attempt }}
+          path: .verification/reproduction/evidence/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+      - name: Upload diagnostic logs on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: experimental-failure-audit-${{ github.run_attempt }}
+          path: |
+            .verification/reproduction/setup/
+            .verification/reproduction/evidence/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+
+  export:
+    needs: grh
+    runs-on: ${{ inputs.heavy_runner }}
+    timeout-minutes: 180
+    steps:
+      - name: Require an x64 Linux hosted runner
+        run: test "$RUNNER_ENVIRONMENT" = github-hosted && test "$RUNNER_OS" = Linux && test "$RUNNER_ARCH" = X64
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - run: bash scripts/ci/reproduction/setup.sh libraries
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: experimental-build-grh-${{ github.run_attempt }}
+          path: .verification/reproduction/incoming
+      - name: Check or provision real memory, swap and filesystem capacity
+        env:
+          SWAP_GIB: ${{ inputs.heavy_swap_gib }}
+        run: bash scripts/ci/reproduction/setup.sh heavy "$SWAP_GIB" 17
+      - name: Export the two roots and verify frozen raw stream
+        run: |
+          python3 -B scripts/ci/stage_runner.py --stage experimental-export \
+            --log .verification/reproduction/setup/export.log \
+            --metrics .verification/reproduction/setup/export-metrics.json \
+            -- python3 -B scripts/ci/reproduction/pipeline.py export
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: experimental-export-${{ github.run_attempt }}
+          path: .verification/reproduction/artifact/
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: experimental-evidence-export-${{ github.run_attempt }}
+          path: .verification/reproduction/evidence/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+      - name: Upload diagnostic export logs on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: experimental-failure-export-${{ github.run_attempt }}
+          path: |
+            .verification/reproduction/setup/
+            .verification/reproduction/evidence/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+
+  replay:
+    needs: export
+    runs-on: ${{ inputs.heavy_runner }}
+    timeout-minutes: 240
+    steps:
+      - name: Require an x64 Linux hosted runner
+        run: test "$RUNNER_ENVIRONMENT" = github-hosted && test "$RUNNER_OS" = Linux && test "$RUNNER_ARCH" = X64
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Install toolchain only
+        run: bash scripts/ci/reproduction/setup.sh lean
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: experimental-export-${{ github.run_attempt }}
+          path: .verification/reproduction/incoming
+      - name: Check or provision real memory, swap and filesystem capacity
+        env:
+          SWAP_GIB: ${{ inputs.heavy_swap_gib }}
+        run: bash scripts/ci/reproduction/setup.sh heavy "$SWAP_GIB" 7
+      - name: Verify export and run independent Rust kernel
+        run: python3 -B scripts/ci/reproduction/pipeline.py replay
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: experimental-evidence-replay-${{ github.run_attempt }}
+          path: .verification/reproduction/evidence/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+      - name: Upload diagnostic replay logs on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: experimental-failure-replay-${{ github.run_attempt }}
+          path: .verification/reproduction/evidence/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+
+  certify:
+    if: always() && inputs.mode == 'full'
+    needs: [preflight, lib, fl, new, grh, audit, export, replay]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Download same-attempt evidence only
+        id: download
+        if: >-
+          needs.preflight.result == 'success' && needs.lib.result == 'success' &&
+          needs.fl.result == 'success' &&
+          needs.new.result == 'success' && needs.grh.result == 'success' &&
+          needs.audit.result == 'success' && needs.export.result == 'success' &&
+          needs.replay.result == 'success'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: experimental-evidence-*-${{ github.run_attempt }}
+          path: .verification/reproduction/received
+      - name: Certify all live obligations
+        if: always()
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+          DOWNLOAD_RESULT: ${{ steps.download.outcome }}
+        run: |
+          mkdir -p .verification/reproduction/downloaded
+          for job in preflight lib fl new grh audit export replay; do
+            dir=".verification/reproduction/received/experimental-evidence-$job-$GITHUB_RUN_ATTEMPT"
+            if [[ -d "$dir" ]]; then
+              mv "$dir" ".verification/reproduction/downloaded/$job"
+            fi
+          done
+          results=$(python3 -c 'import json,os; print(json.dumps({**{k:v["result"] for k,v in json.loads(os.environ["RESULTS"]).items()}, "download":os.environ["DOWNLOAD_RESULT"]}))')
+          python3 -B scripts/ci/reproduction/pipeline.py certify --results "$results"
+      - name: Upload full certification report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: experimental-full-certification-${{ github.run_attempt }}
+          path: .verification/reproduction/certification.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
